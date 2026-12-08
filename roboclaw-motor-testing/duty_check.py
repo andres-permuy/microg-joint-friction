@@ -5,8 +5,11 @@ Read-only by default. No controller settings are written. Independent stop requi
 import argparse
 import csv
 import math
-import queue
-import threading
+import os
+import select
+import termios
+import tty
+from collections import deque
 import sys
 import time
 from datetime import datetime
@@ -51,72 +54,104 @@ def parse_command(line, limit):
 
 
 class CommandReader:
-    """Single blocking stdin owner. Stop/quit takes priority over pending duty."""
+    """Single-owner terminal input; no buffered stdin or competing threads."""
     def __init__(self, limit):
         self.limit = limit
-        self.commands = queue.Queue()
-        self.stop_requested = threading.Event()
-        self.quit_requested = threading.Event()
-        self.lock = threading.Lock()
+        self.commands = deque()
+        self.stop_requested = False
+        self.quit_requested = False
         self.input_fault = None
+        self.buffer = ''
+        self.fd = sys.stdin.fileno()
+        self.saved = None
+        self.prompt_enabled = True
+
+    def __enter__(self):
+        self.saved = termios.tcgetattr(self.fd)
+        tty.setcbreak(self.fd)
+        self.redraw()
+        return self
+
+    def __exit__(self, *args):
+        if self.saved is not None:
+            termios.tcsetattr(self.fd, termios.TCSAFLUSH, self.saved)
+        print('\r\x1b[2K', end='', flush=True)
+
+    def redraw(self):
+        if self.prompt_enabled:
+            print('\r\x1b[2KDuty %: ' + self.buffer, end='', flush=True)
+
+    def message(self, text):
+        print('\r\x1b[2K' + text, flush=True)
+        self.redraw()
 
     def submit(self, line):
+        if not line.strip():
+            return
         try:
-            command = parse_command(line, self.limit) if line else 'quit'
+            command = parse_command(line, self.limit)
         except DutyRangeError as exc:
-            with self.lock:
-                self.input_fault = str(exc)
-                self.stop_requested.set()
-                self.quit_requested.set()
-                self.clear()
+            self.input_fault = f'{exc} Received {line!r}'
+            self.stop_requested = self.quit_requested = True
+            self.commands.clear()
             return
         except ValueError as exc:
-            print(f'\n{exc}', flush=True)
+            self.message(f'{exc} Received {line!r}')
             return
-        with self.lock:
-            if command == 'quit' or command == 0:
-                self.stop_requested.set()
-                if command == 'quit':
-                    self.quit_requested.set()
-                self.clear()
-            elif self.stop_requested.is_set() or self.quit_requested.is_set():
-                print('Stop pending; re-enter duty after stationary verification.', flush=True)
-            else:
-                self.commands.put(command)
+        if command == 'quit' or command == 0:
+            self.stop_requested = True
+            self.quit_requested |= command == 'quit'
+            self.commands.clear()
+        elif self.stop_requested or self.quit_requested:
+            self.message('Stop pending; re-enter duty after stationary verification.')
+        else:
+            self.commands.append(command)
 
-    def clear(self):
-        while True:
-            try:
-                self.commands.get_nowait()
-            except queue.Empty:
-                return
+    def poll(self):
+        # Bound work per control iteration; read bytes directly from the fd.
+        for _ in range(4):
+            if not select.select([self.fd], [], [], 0)[0]:
+                break
+            raw = os.read(self.fd, 256)
+            if not raw:
+                self.submit('q')
+                break
+            for byte in raw:
+                if byte in (10, 13):
+                    line, self.buffer = self.buffer, ''
+                    self.message('Duty %: ' + line)
+                    self.submit(line)
+                elif byte in (8, 127):
+                    self.buffer = self.buffer[:-1]
+                elif byte == 21:  # Ctrl+U
+                    self.buffer = ''
+                elif byte == 4:  # Ctrl+D
+                    self.submit('q')
+                elif 32 <= byte <= 126:
+                    if len(self.buffer) >= 64:
+                        self.input_fault = 'Input line too long'
+                        self.stop_requested = self.quit_requested = True
+                        self.commands.clear()
+                    else:
+                        self.buffer += chr(byte)
+            self.redraw()
 
     def take(self):
-        with self.lock:
-            if self.quit_requested.is_set():
-                return 'quit'
-            if self.stop_requested.is_set():
-                return 0.0
-            try:
-                return self.commands.get_nowait()
-            except queue.Empty:
-                return None
+        self.poll()
+        if self.quit_requested:
+            return 'quit'
+        if self.stop_requested:
+            return 0.0
+        return self.commands.popleft() if self.commands else None
 
     def rearm(self):
-        with self.lock:
-            self.clear()
-            if not self.quit_requested.is_set():
-                self.stop_requested.clear()
-
-    def read_loop(self):
-        while not self.quit_requested.is_set():
-            try:
-                line = sys.stdin.readline()
-            except Exception:
-                line = ''
-            self.submit(line)
-            if not line:
-                return
+        self.commands.clear()
+        self.buffer = ''
+        termios.tcflush(self.fd, termios.TCIFLUSH)
+        if not self.quit_requested:
+            self.stop_requested = False
+        self.prompt_enabled = True
+        self.redraw()
 
 
 def observe(c):
@@ -148,9 +183,13 @@ def check(sample, *, stopping=False):
         raise RuntimeError('Telemetry transaction gap exceeded 250 ms')
 
 
-def display_sample(sample, duty, elapsed, phase):
+def display_sample(sample, duty, elapsed, phase, reader=None):
     _, d, speed, _, _ = sample
-    print(f'\nt = {elapsed:g}s | {phase} | Duty={duty:g}% | Speed={speed*60/CPR:.2f} RPM | I={d["current"]:+.2f} A | V={d["voltage"]:.1f} V', flush=True)
+    text = f't = {elapsed:g}s | {phase} | Duty={duty:g}% | Speed={speed*60/CPR:.2f} RPM | I={d["current"]:+.2f} A | V={d["voltage"]:.1f} V'
+    if reader is None:
+        print(text, flush=True)
+    else:
+        reader.message(text)
 
 
 def stop(c, writer, start, powered_at=None, next_display=None):
@@ -212,8 +251,7 @@ def run(c, limit):
         writer.writerow(['time_s','phase','duty_percent','pwm','counts_s','rpm','encoder','current_A','voltage_V','status','telemetry_ms'])
         print(f'Log: {path}\nEnter 0–{limit:g}% then Enter; 0 stops and returns to prompt; q or Ctrl+C exits. Out-of-range duty aborts and exits.\nExtended mode: runs until 0, q, Ctrl+C, or fault. Short mode: 0.5 s limit.', flush=True)
         reader = CommandReader(limit)
-        threading.Thread(target=reader.read_loop, daemon=True).start()
-        print('Duty %: ', end='', flush=True)
+        reader.__enter__()
         next_refresh = 0.0
         next_display = None
         last = time.monotonic()
@@ -244,7 +282,8 @@ def run(c, limit):
                     print('\nQUIT COMMAND ACCEPTED', flush=True)
                     break
                 if new == 0:
-                    print('\nSTOP COMMAND ACCEPTED', flush=True)
+                    reader.prompt_enabled = False
+                    reader.message('STOP COMMAND ACCEPTED')
                     if attempted:
                         verified = stop(c, writer, start, powered_at, next_display)
                         attempted = False
@@ -258,13 +297,13 @@ def run(c, limit):
                     next_refresh = 0.0
                     f.flush()
                     reader.rearm()
-                    print('Duty %: ', end='', flush=True)
                     continue
                 if new is not None:
                     changed = True
                     duty = new
                 # Recheck stop before issuing a nonzero command, including refreshes.
-                if reader.stop_requested.is_set():
+                reader.poll()
+                if reader.stop_requested:
                     continue
                 now = time.monotonic()
                 if attempted and now-last > GAP:
@@ -283,9 +322,9 @@ def run(c, limit):
                         raise RuntimeError('Duty transaction exceeded 250 ms')
                     next_refresh = t+REFRESH
                     if changed:
-                        print(f"\nCommand acknowledged by controller: {duty:g}%\nDuty %: ", end="", flush=True)
+                        reader.message(f"Command acknowledged by controller: {duty:g}%")
                 if attempted and next_display is not None and sample[0] >= next_display:
-                    display_sample(sample, duty, next_display-powered_at, 'DRIVE')
+                    display_sample(sample, duty, next_display-powered_at, 'DRIVE', reader)
                     next_display = powered_at + (math.floor((sample[0]-powered_at)/DISPLAY_INTERVAL)+1)*DISPLAY_INTERVAL
                     f.flush()
                 time.sleep(POLL)
@@ -296,12 +335,16 @@ def run(c, limit):
             print(f'\nFAULT: {exc}; no further powered commands.', flush=True)
             print('Use independent disconnect if state is uncertain.', flush=True)
         finally:
-            if attempted:
-                reader.stop_requested.set()
-                verified = stop(c, writer, start, powered_at, next_display)
-            if reader.input_fault is not None:
-                fault = True
-            f.flush()
+            reader.prompt_enabled = False
+            try:
+                if attempted:
+                    reader.stop_requested = True
+                    verified = stop(c, writer, start, powered_at, next_display)
+                if reader.input_fault is not None:
+                    fault = True
+                f.flush()
+            finally:
+                reader.__exit__(None, None, None)
     print(f'\nLog: {path} | Fault: {fault} | Shutdown: {"verified" if verified and ever_attempted else "unverified" if ever_attempted else "no drive commanded"}')
     return int(fault or not verified)
 
