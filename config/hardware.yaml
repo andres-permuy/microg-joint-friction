@@ -33,6 +33,14 @@ imu:
   gyroscope_scale_deg_s_per_count: 0.00875
   configured_odr_hz: 104
 
+# Nominal latch positions, measured from shaft pointing upward.
+# Matching is diagnostic, not a motor safety interlock.
+fixture:
+  nominal_angles_deg: [0, 30, 60, 90]
+  match_tolerance_deg: 2.0
+  min_specific_force_g: 0.95
+  max_specific_force_g: 1.05
+
 thermistor:
   adc_resolution_bits: 12
   nominal_resistance_ohm: 10000

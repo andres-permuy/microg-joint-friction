@@ -37,6 +37,10 @@ SCHEMAS = {
             "accelerometer_scale_g_per_count": NUMBER,
             "gyroscope_scale_deg_s_per_count": NUMBER, "configured_odr_hz": NUMBER,
         },
+        "fixture": {
+            "nominal_angles_deg": list, "match_tolerance_deg": NUMBER,
+            "min_specific_force_g": NUMBER, "max_specific_force_g": NUMBER,
+        },
         "thermistor": {
             "adc_resolution_bits": int, "nominal_resistance_ohm": NUMBER,
             "fixed_resistance_ohm": NUMBER, "nominal_temperature_c": NUMBER,
@@ -67,6 +71,7 @@ SCHEMAS = {
             "accelerometer_bias_g": OPTIONAL_VECTOR,
             "gyroscope_bias_deg_s": OPTIONAL_VECTOR,
             "shaft_axis_imu": OPTIONAL_VECTOR,
+            "fixture_zero_specific_force_g": OPTIONAL_VECTOR,
         },
         "thermistor": {
             "fixed_resistance_ohm": OPTIONAL_NUMBER,
@@ -199,6 +204,18 @@ def _validate_hardware(data: dict) -> None:
     if thermistor["adc_resolution_bits"] != 12 or thermistor["nominal_temperature_c"] <= -273.15:
         raise ConfigError("hardware.thermistor: invalid ADC resolution or reference temperature")
 
+    # Check distinct, ordered latch angles and nonoverlapping match windows.
+    fixture = data["fixture"]
+    angles = fixture["nominal_angles_deg"]
+    tolerance = fixture["match_tolerance_deg"]
+    if (len(angles) < 2 or any(type(a) not in NUMBER or not math.isfinite(a)
+                               or not 0 <= a <= 180 for a in angles)
+            or angles[0] != 0 or tolerance <= 0
+            or any(b - a <= 2 * tolerance for a, b in zip(angles, angles[1:]))):
+        raise ConfigError("hardware.fixture: invalid or overlapping latch angles")
+    if not 0 < fixture["min_specific_force_g"] < 1 < fixture["max_specific_force_g"]:
+        raise ConfigError("hardware.fixture: force window must contain 1 g")
+
     # Phase 0 is read-only; YAML cannot authorize motor movement.
     if safety["allow_motor_motion"]:
         raise ConfigError("hardware.safety.allow_motor_motion must remain false in Phase 0")
@@ -253,6 +270,8 @@ def validate_config(name: str, data: dict) -> None:
                 continue
             if len(vector) != 3 or any(type(v) not in NUMBER or not math.isfinite(v) for v in vector):
                 raise ConfigError(f"calibration.imu.{key}: expected three finite numbers")
+            if key == "fixture_zero_specific_force_g" and not 0 < math.hypot(*vector) < math.inf:
+                raise ConfigError("calibration.imu.fixture_zero_specific_force_g: expected nonzero finite vector")
             if key == "shaft_axis_imu" and not math.isclose(math.hypot(*vector), 1.0, abs_tol=1e-6):
                 raise ConfigError("calibration.imu.shaft_axis_imu: expected a unit vector")
 

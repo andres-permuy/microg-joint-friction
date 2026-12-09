@@ -109,6 +109,10 @@ class ConfigTests(unittest.TestCase):
             ("teensy", "usb_vid", 65536), ("teensy", "serial_timeout_s", 0),
             ("motor", "nominal_counts_per_revolution", 0),
             ("imu", "configured_odr_hz", float("nan")),
+            ("fixture", "nominal_angles_deg", [0, 30, 30, 90]),
+            ("fixture", "nominal_angles_deg", [0, True, 90]),
+            ("fixture", "match_tolerance_deg", 15),
+            ("fixture", "min_specific_force_g", 1.1),
             ("thermistor", "adc_resolution_bits", 10),
             ("thermistor", "fixed_resistance_ohm", -10),
         )
@@ -152,6 +156,8 @@ class ConfigTests(unittest.TestCase):
         # Synthetic invalid calibration must fail without falling back to nominal values.
         cases = (("motor", "current_gain", 0), ("motor", "counts_per_revolution", -1),
                  ("imu", "shaft_axis_imu", [0, 0, 0]),
+                 ("imu", "fixture_zero_specific_force_g", [0, 0, 0]),
+                 ("imu", "fixture_zero_specific_force_g", [1, 2]),
                  ("imu", "gyroscope_bias_deg_s", [1, 2]),
                  ("imu", "accelerometer_bias_g", [1, False, 0]),
                  ("imu", "gyroscope_bias_deg_s", [0, 0, float("nan")]),

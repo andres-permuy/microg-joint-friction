@@ -44,7 +44,7 @@ for name in ('Open', 'close', 'ReadVersion', 'ReadEncM1', 'ReadSpeedM1',
         raise SystemExit(f'Missing SDK method: {name}')
 print('Required SDK API: PASS')
 PY
-.venv/bin/python roboclaw-motor-testing/motor_velocity_trial_v8_1.py --self-test
+.venv/bin/python legacy_code/roboclaw-motor-testing/motor_velocity_trial_v8_1.py --self-test
 printf '\nSoftware checks complete. No hardware settings were changed.\n'
 printf 'With motor independently disarmed, run read-only V8.1 preflight:\n'
-printf '  .venv/bin/python roboclaw-motor-testing/motor_velocity_trial_v8_1.py\n'
+printf '  .venv/bin/python legacy_code/roboclaw-motor-testing/motor_velocity_trial_v8_1.py\n'
