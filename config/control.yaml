@@ -43,3 +43,16 @@ rpm_targeting:
 command_dispatch:
   refresh_interval_s: 0.1
   acknowledgement_budget_s: 0.05
+
+# Retrospective/synthetic plateau criteria; not qualified live settings.
+steady_state:
+  window_s: 1.0
+  confirmation_s: 0.5
+  measurement_s: 1.0
+  min_samples: 15
+  max_gap_s: 0.15
+  min_rpm: 5.0
+  abs_sd_rpm: 1.0
+  rel_sd_percent: 1.0
+  max_slope_rpm_s: 2.0
+  pwm_tolerance_raw: 1

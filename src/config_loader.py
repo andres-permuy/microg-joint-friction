@@ -67,6 +67,12 @@ SCHEMAS = {
             "release_timeout_s": NUMBER, "coast_timeout_s": NUMBER,
             "freewheel_dwell_s": NUMBER, "stationary_dwell_s": NUMBER,
         },
+        "steady_state": {
+            "window_s": NUMBER, "confirmation_s": NUMBER, "measurement_s": NUMBER,
+            "min_samples": int, "max_gap_s": NUMBER, "min_rpm": NUMBER,
+            "abs_sd_rpm": NUMBER, "rel_sd_percent": NUMBER,
+            "max_slope_rpm_s": NUMBER, "pwm_tolerance_raw": int,
+        },
         "command_dispatch": {
             "refresh_interval_s": NUMBER, "acknowledgement_budget_s": NUMBER,
         },
@@ -286,6 +292,16 @@ def validate_config(name: str, data: dict) -> None:
                 or simulation["release_timeout_s"] <= simulation["freewheel_dwell_s"]
                 or simulation["coast_timeout_s"] <= simulation["stationary_dwell_s"]):
             raise ConfigError("control.simulation: timeout must exceed corresponding dwell")
+
+        plateau = data["steady_state"]
+        _positive(plateau, tuple(k for k in plateau if k != "pwm_tolerance_raw"),
+                  "control.steady_state")
+        if (plateau["min_samples"] < 3 or not 0 <= plateau["pwm_tolerance_raw"] <= 32767
+                or plateau["max_gap_s"] >= plateau["window_s"]
+                or plateau["rel_sd_percent"] >= 100
+                or plateau["window_s"] + plateau["confirmation_s"] + plateau["measurement_s"]
+                >= data["rpm_targeting"]["simulation_drive_duration_s"]):
+            raise ConfigError("control.steady_state: invalid observation or measurement limits")
 
         # Check synthetic dispatch timings; these do not authorize motion.
         dispatch = data["command_dispatch"]
