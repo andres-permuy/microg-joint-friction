@@ -1,0 +1,4770 @@
+{
+  "label": "stationary_100hz_gc_normal",
+  "created_utc": "2026-12-09T09:40:25.457389+00:00",
+  "requested_hz": 100.0,
+  "requested_duration_s": 120.0,
+  "outcome": "timing_misses",
+  "error": null,
+  "configs": {
+    "hardware": {
+      "roboclaw": {
+        "port": "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00",
+        "address": 128,
+        "baud_rate": 38400,
+        "expected_firmware": "USB Roboclaw 2x7A v4.4.9",
+        "motor_channel": 1,
+        "expected_m1_current_limits_ca": [
+          178,
+          199
+        ],
+        "expected_main_voltage_limits_dv": [
+          207,
+          244,
+          0
+        ],
+        "expected_pwm_idle": [
+          0.0,
+          false,
+          1.0,
+          false
+        ],
+        "expected_timeout_s": 1.0,
+        "expected_encoder_modes": [
+          0,
+          0
+        ],
+        "expected_pin_functions": [
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        "expected_idle_status": 50331648
+      },
+      "motor": {
+        "manufacturer": "Pittman",
+        "model": "9236S009-SP",
+        "nominal_voltage_v": 24.0,
+        "nominal_current_a": 1.8,
+        "nominal_torque_constant_nm_per_a": 0.04583,
+        "nominal_counts_per_revolution": 2000
+      },
+      "teensy": {
+        "usb_vid": 5824,
+        "usb_pid": 1155,
+        "baud_rate": 115200,
+        "serial_timeout_s": 2.0
+      },
+      "imu": {
+        "accelerometer_scale_g_per_count": 6.1e-05,
+        "gyroscope_scale_deg_s_per_count": 0.00875,
+        "configured_odr_hz": 104
+      },
+      "fixture": {
+        "nominal_angles_deg": [
+          0,
+          30,
+          60,
+          90
+        ],
+        "match_tolerance_deg": 2.0,
+        "min_specific_force_g": 0.95,
+        "max_specific_force_g": 1.05
+      },
+      "thermistor": {
+        "adc_resolution_bits": 12,
+        "nominal_resistance_ohm": 10000,
+        "fixed_resistance_ohm": 10000,
+        "nominal_temperature_c": 25.0,
+        "beta_k": 3988
+      },
+      "safety": {
+        "allow_motor_motion": false,
+        "motor_current_limit_a": 1.78,
+        "regen_current_limit_a": 0.99,
+        "min_bus_voltage_v": 21.7,
+        "max_bus_voltage_v": 24.4,
+        "idle_current_tolerance_a": 0.05,
+        "max_telemetry_gap_s": 0.25
+      }
+    },
+    "calibration": {
+      "motor": {
+        "counts_per_revolution": null,
+        "current_offset_a": null,
+        "current_gain": null,
+        "torque_constant_nm_per_a": null,
+        "flywheel_inertia_kg_m2": null
+      },
+      "imu": {
+        "accelerometer_bias_g": null,
+        "gyroscope_bias_deg_s": [
+          -0.97290375,
+          -3.59988125,
+          -0.05994916666666667
+        ],
+        "shaft_axis_imu": null,
+        "fixture_zero_specific_force_g": [
+          0.009160065,
+          -0.009628341666666667,
+          -1.0028343066666667
+        ]
+      },
+      "thermistor": {
+        "fixed_resistance_ohm": null,
+        "temperature_offset_c": null
+      }
+    },
+    "testing": {
+      "acquisition": {
+        "motor_frequency_hz": 100,
+        "imu_frequency_hz": 100,
+        "temperature_frequency_hz": 10,
+        "display_frequency_hz": 2
+      },
+      "tests": {
+        "duration_s": 10.0,
+        "benchmark_frames": 1000
+      }
+    },
+    "control": {
+      "simulation": {
+        "duty_raw": 655,
+        "max_pwm_raw": 1000,
+        "max_rpm": 300.0,
+        "preflight_timeout_s": 2.0,
+        "drive_duration_s": 1.0,
+        "release_timeout_s": 2.0,
+        "coast_timeout_s": 5.0,
+        "freewheel_dwell_s": 0.1,
+        "stationary_dwell_s": 0.3
+      },
+      "rpm_targeting": {
+        "historical_cpr": 2000,
+        "calibration_points": [
+          [
+            5,
+            222.8447368421
+          ],
+          [
+            10,
+            488.9447368421
+          ],
+          [
+            20,
+            998.0368421053
+          ],
+          [
+            35,
+            1766.0257894737
+          ],
+          [
+            45,
+            2276.3684210526
+          ],
+          [
+            65,
+            3299.3731578947
+          ],
+          [
+            75,
+            3802.0436842105
+          ],
+          [
+            85,
+            4291.6010526316
+          ]
+        ],
+        "simulation_max_pwm_raw": 2621,
+        "simulation_max_rpm": 450.0,
+        "simulation_drive_duration_s": 12.0,
+        "default_target_rpm": 300.0,
+        "target_abs_rpm": 15.0,
+        "target_rel_percent": 1.0,
+        "trim_gain_percent_per_rpm": 0.005,
+        "max_trim_percent": 0.25,
+        "speed_window_s": 1.0,
+        "trim_interval_s": 2.0,
+        "max_slope_rpm_s": 2.0
+      },
+      "command_dispatch": {
+        "refresh_interval_s": 0.1,
+        "acknowledgement_budget_s": 0.05
+      },
+      "steady_state": {
+        "window_s": 1.0,
+        "confirmation_s": 0.5,
+        "measurement_s": 1.0,
+        "min_samples": 15,
+        "max_gap_s": 0.15,
+        "min_rpm": 5.0,
+        "abs_sd_rpm": 1.0,
+        "rel_sd_percent": 1.0,
+        "max_slope_rpm_s": 2.0,
+        "pwm_tolerance_raw": 1
+      }
+    }
+  },
+  "method": "stationary sequential polling; host timing proxies, not simultaneous or freshness proof",
+  "git_commit": "8777e80af6933faf8d2b10ed3982f1d3ea27258e",
+  "git_status": "?? results/phase7_combined_20261209T091655Z_3a9d0aad/\n?? results/phase7_combined_20261209T091712Z_ae448b24/\n?? results/phase7_combined_20261209T092548Z_b073930f/\n?? results/phase7_combined_20261209T092803Z_270ffb3d/\n?? sources/combined_acquisition_audit.md\n?? sources/extended_acquisition_timing_audit.md\n?? src/acquisition.py\n?? src/tests/check_combined.py\n?? src/tests/test_acquisition.py\n?? src/tests/test_gc_diagnostic.py",
+  "gc_diagnostic": {
+    "mode": "normal",
+    "originally_enabled": true,
+    "thresholds": [
+      700,
+      10,
+      10
+    ],
+    "peak_rss_before_kib": 17880,
+    "events": [
+      {
+        "generation": 0,
+        "start_ns": 12735246759049,
+        "end_ns": 12735247401785,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12735434161046,
+        "end_ns": 12735434295786,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12735619435689,
+        "end_ns": 12735619574873,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12735809082949,
+        "end_ns": 12735809218467,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12735994203113,
+        "end_ns": 12735994333260,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12736184707626,
+        "end_ns": 12736184852717,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12736374329108,
+        "end_ns": 12736374462107,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12736559385198,
+        "end_ns": 12736559523327,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12736749071792,
+        "end_ns": 12736749195625,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12736936790901,
+        "end_ns": 12736936940659,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12737124134920,
+        "end_ns": 12737126086628,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12737314339788,
+        "end_ns": 12737314480047,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12737499227399,
+        "end_ns": 12737499364528,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12737689207436,
+        "end_ns": 12737689330676,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12737874105826,
+        "end_ns": 12737874243548,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12738064539602,
+        "end_ns": 12738064677230,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12738254539806,
+        "end_ns": 12738254680935,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12738439148606,
+        "end_ns": 12738439284364,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12738629343679,
+        "end_ns": 12738629482196,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12738814789473,
+        "end_ns": 12738814932621,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12739004722606,
+        "end_ns": 12739004853771,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12739193794892,
+        "end_ns": 12739193918058,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12739404482206,
+        "end_ns": 12739405643068,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12739619179472,
+        "end_ns": 12739619330564,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12739834659956,
+        "end_ns": 12739834816029,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12740054164911,
+        "end_ns": 12740054314502,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12740269127343,
+        "end_ns": 12740269274435,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12740483868573,
+        "end_ns": 12740484099701,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12740704587372,
+        "end_ns": 12740704739408,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12740919387547,
+        "end_ns": 12740919540824,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12741134183778,
+        "end_ns": 12741134331000,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12741354294415,
+        "end_ns": 12741354446914,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12741570839226,
+        "end_ns": 12741570988744,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12741783917397,
+        "end_ns": 12741784070137,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12742004285052,
+        "end_ns": 12742005617968,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12742218811750,
+        "end_ns": 12742218959897,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12742434447939,
+        "end_ns": 12742434592179,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12742654056859,
+        "end_ns": 12742654203895,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12742870090195,
+        "end_ns": 12742870245972,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12743084327359,
+        "end_ns": 12743084474802,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12743304308629,
+        "end_ns": 12743304452776,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12743519419398,
+        "end_ns": 12743519572119,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12743734668037,
+        "end_ns": 12743734814128,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12743953935277,
+        "end_ns": 12743954119905,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12744169100972,
+        "end_ns": 12744169246249,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12744383786338,
+        "end_ns": 12744383939152,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12744603172133,
+        "end_ns": 12744604448438,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12744818849789,
+        "end_ns": 12744818998954,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12745033901690,
+        "end_ns": 12745034066671,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12745253788075,
+        "end_ns": 12745253930945,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12745468980050,
+        "end_ns": 12745469150253,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12745684312950,
+        "end_ns": 12745684472078,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12745903972968,
+        "end_ns": 12745904141115,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12746118929464,
+        "end_ns": 12746119097648,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12746334043014,
+        "end_ns": 12746334199254,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12746553964697,
+        "end_ns": 12746554131251,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12746769988112,
+        "end_ns": 12746770207462,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12746984154819,
+        "end_ns": 12746984301374,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12747204565629,
+        "end_ns": 12747205934749,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12747419804347,
+        "end_ns": 12747419955661,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12747633696852,
+        "end_ns": 12747633844018,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12747853998239,
+        "end_ns": 12747854160515,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12748069101922,
+        "end_ns": 12748069253958,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12748283929996,
+        "end_ns": 12748284090494,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12748503902810,
+        "end_ns": 12748504074142,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12748718950272,
+        "end_ns": 12748719126715,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12748934396454,
+        "end_ns": 12748934556231,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12749154586009,
+        "end_ns": 12749154745749,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12749368924718,
+        "end_ns": 12749369095753,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12749584185382,
+        "end_ns": 12749584338826,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12749803974201,
+        "end_ns": 12749805306950,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12750019016313,
+        "end_ns": 12750019172442,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12750233941204,
+        "end_ns": 12750234104499,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12750455383325,
+        "end_ns": 12750455554935,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12750669458945,
+        "end_ns": 12750669607851,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12750884875334,
+        "end_ns": 12750885058517,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12751103723994,
+        "end_ns": 12751103867122,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12751318909514,
+        "end_ns": 12751319075272,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12751533875239,
+        "end_ns": 12751534034219,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12751754351925,
+        "end_ns": 12751754515813,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12751969097950,
+        "end_ns": 12751969244152,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12752183542662,
+        "end_ns": 12752183681846,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12752404126051,
+        "end_ns": 12752405467042,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12752618995945,
+        "end_ns": 12752619163852,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12752833987784,
+        "end_ns": 12752834164913,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12753053863255,
+        "end_ns": 12753054020439,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12753268923093,
+        "end_ns": 12753269090796,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12753483772637,
+        "end_ns": 12753483919413,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12753704098567,
+        "end_ns": 12753704252622,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12753918887539,
+        "end_ns": 12753919060223,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12754134163414,
+        "end_ns": 12754134320487,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12754353788406,
+        "end_ns": 12754353933516,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12754568790098,
+        "end_ns": 12754568933134,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12754784070048,
+        "end_ns": 12754784236047,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12755003917225,
+        "end_ns": 12755005240531,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 2,
+        "start_ns": 12755223766162,
+        "end_ns": 12755254260683,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12755429066554,
+        "end_ns": 12755429227905,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12755614090890,
+        "end_ns": 12755614261574,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12755804052931,
+        "end_ns": 12755804225319,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12755994128935,
+        "end_ns": 12755994297489,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12756179226585,
+        "end_ns": 12756179432287,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12756368976665,
+        "end_ns": 12756369197849,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12756553930706,
+        "end_ns": 12756554148260,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12756744278801,
+        "end_ns": 12756744429300,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12756934747469,
+        "end_ns": 12756934907690,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12757119053182,
+        "end_ns": 12757119185237,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12757309109224,
+        "end_ns": 12757309237816,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12757494281598,
+        "end_ns": 12757495909697,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12757684360936,
+        "end_ns": 12757684500157,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12757874376498,
+        "end_ns": 12757874519553,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12758059085876,
+        "end_ns": 12758059224616,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12758248921662,
+        "end_ns": 12758249067105,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12758434135758,
+        "end_ns": 12758434269739,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12758624208153,
+        "end_ns": 12758624346874,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12758814435418,
+        "end_ns": 12758814566991,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12758999247908,
+        "end_ns": 12758999391796,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12759189163564,
+        "end_ns": 12759189292248,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12759394896552,
+        "end_ns": 12759395073328,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12759614948955,
+        "end_ns": 12759615102750,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12759829289178,
+        "end_ns": 12759830527429,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12760044512433,
+        "end_ns": 12760044655894,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12760264240414,
+        "end_ns": 12760264384264,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12760479107226,
+        "end_ns": 12760479262891,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12760694517979,
+        "end_ns": 12760694676682,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12760914616755,
+        "end_ns": 12760914763273,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12761129034313,
+        "end_ns": 12761129182775,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12761344448141,
+        "end_ns": 12761344598492,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12761564232364,
+        "end_ns": 12761564375289,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12761779180807,
+        "end_ns": 12761779326547,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12761994641711,
+        "end_ns": 12761994796135,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12762214335528,
+        "end_ns": 12762214490027,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12762429497841,
+        "end_ns": 12762430849276,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12762644631802,
+        "end_ns": 12762644785394,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12762864070993,
+        "end_ns": 12762864218455,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12763078956828,
+        "end_ns": 12763079108827,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12763296996584,
+        "end_ns": 12763297229268,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12763514222569,
+        "end_ns": 12763514374846,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12763729240237,
+        "end_ns": 12763729404291,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12763944777327,
+        "end_ns": 12763944925752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12764164888163,
+        "end_ns": 12764165068532,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12764379374928,
+        "end_ns": 12764379530408,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12764594347967,
+        "end_ns": 12764594496855,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12764814499044,
+        "end_ns": 12764814645099,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12765029215031,
+        "end_ns": 12765030530558,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12765244503254,
+        "end_ns": 12765244657197,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12765464256427,
+        "end_ns": 12765464404926,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12765679342615,
+        "end_ns": 12765679487892,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12765894415397,
+        "end_ns": 12765894561618,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12766114251978,
+        "end_ns": 12766114395681,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12766329470073,
+        "end_ns": 12766329622906,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12766544321042,
+        "end_ns": 12766544483689,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12766764033125,
+        "end_ns": 12766764179679,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12766979181352,
+        "end_ns": 12766979356351,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12767194980574,
+        "end_ns": 12767195165703,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12767414178254,
+        "end_ns": 12767414324512,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12767629322536,
+        "end_ns": 12767630699953,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12767844522931,
+        "end_ns": 12767844676115,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12768064276256,
+        "end_ns": 12768064426200,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12768280318367,
+        "end_ns": 12768280480755,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12768524325946,
+        "end_ns": 12768524471889,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12768744277529,
+        "end_ns": 12768744425399,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12768959337834,
+        "end_ns": 12768959490425,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12769174933097,
+        "end_ns": 12769175112244,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12769394567702,
+        "end_ns": 12769394713683,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12769609413527,
+        "end_ns": 12769609562470,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12769824976532,
+        "end_ns": 12769825168179,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12770044142050,
+        "end_ns": 12770044289567,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12770259623778,
+        "end_ns": 12770260893251,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12770474203476,
+        "end_ns": 12770474358605,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12770694384746,
+        "end_ns": 12770694539041,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12770908816372,
+        "end_ns": 12770908962001,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12771125374780,
+        "end_ns": 12771125533371,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12771343897821,
+        "end_ns": 12771344051653,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12771558914851,
+        "end_ns": 12771559087183,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12771773733364,
+        "end_ns": 12771773875085,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12771994645742,
+        "end_ns": 12771994821704,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12772209056740,
+        "end_ns": 12772209227887,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12772424209899,
+        "end_ns": 12772424367250,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12772643830750,
+        "end_ns": 12772643978175,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12772858772264,
+        "end_ns": 12772860122254,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12773074860955,
+        "end_ns": 12773075018306,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12773293795256,
+        "end_ns": 12773293937958,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12773508950935,
+        "end_ns": 12773509125749,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12773724846887,
+        "end_ns": 12773725030516,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12773943528025,
+        "end_ns": 12773943666431,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12774158966055,
+        "end_ns": 12774159135313,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12774376654199,
+        "end_ns": 12774376822679,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12774593742792,
+        "end_ns": 12774593889939,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12774808964621,
+        "end_ns": 12774809136398,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12775024378579,
+        "end_ns": 12775024536578,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12775244375171,
+        "end_ns": 12775244521707,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12775514154671,
+        "end_ns": 12775515542920,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12775788873340,
+        "end_ns": 12775789067468,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12776064244597,
+        "end_ns": 12776064421800,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12776339066322,
+        "end_ns": 12776339251987,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12776614815132,
+        "end_ns": 12776615026186,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12776889161473,
+        "end_ns": 12776889335750,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12777164562843,
+        "end_ns": 12777164741731,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12777439455069,
+        "end_ns": 12777439634512,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12777714853606,
+        "end_ns": 12777715062253,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12777989522817,
+        "end_ns": 12777989704760,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12778265503333,
+        "end_ns": 12778265709498,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12778539404456,
+        "end_ns": 12778539588862,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12778814281500,
+        "end_ns": 12778815926525,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12779089282246,
+        "end_ns": 12779089457078,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12779364480010,
+        "end_ns": 12779364666324,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12779639118834,
+        "end_ns": 12779639282092,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12779914944410,
+        "end_ns": 12779915163390,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12780189250089,
+        "end_ns": 12780189431921,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12780464227152,
+        "end_ns": 12780464404318,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12780739526659,
+        "end_ns": 12780739701842,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12781014598741,
+        "end_ns": 12781014782722,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12781289412993,
+        "end_ns": 12781289595047,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12781564822962,
+        "end_ns": 12781565029053,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12781839417494,
+        "end_ns": 12781839597993,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12782114574949,
+        "end_ns": 12782116311473,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12782389406350,
+        "end_ns": 12782389589330,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12782665057727,
+        "end_ns": 12782665255429,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12782939409985,
+        "end_ns": 12782939583206,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12783214040055,
+        "end_ns": 12783214213591,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12783489262955,
+        "end_ns": 12783489433695,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12783764607633,
+        "end_ns": 12783764786724,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12784039289742,
+        "end_ns": 12784039459908,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12784314572773,
+        "end_ns": 12784314749272,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12784589453177,
+        "end_ns": 12784589622713,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12784864399304,
+        "end_ns": 12784864576766,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12785139489968,
+        "end_ns": 12785139676763,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12785414380058,
+        "end_ns": 12785416169435,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 2,
+        "start_ns": 12785689289797,
+        "end_ns": 12785734273871,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12785909192664,
+        "end_ns": 12785909379792,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12786099265832,
+        "end_ns": 12786099456257,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12786284365702,
+        "end_ns": 12786284520479,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12786474394167,
+        "end_ns": 12786474561554,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12786664453502,
+        "end_ns": 12786664651019,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12786849084987,
+        "end_ns": 12786849317615,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12787039049065,
+        "end_ns": 12787039258508,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12787224427989,
+        "end_ns": 12787224583655,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12787414349937,
+        "end_ns": 12787414491955,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12787604296218,
+        "end_ns": 12787604441625,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12787789177203,
+        "end_ns": 12787789318665,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12787979180318,
+        "end_ns": 12787980835214,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12788164523374,
+        "end_ns": 12788164669373,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12788354494211,
+        "end_ns": 12788354640784,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12788544218884,
+        "end_ns": 12788544352050,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12788729403960,
+        "end_ns": 12788729541663,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12788919236744,
+        "end_ns": 12788919374725,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12789104827021,
+        "end_ns": 12789104979761,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12789294660102,
+        "end_ns": 12789294799693,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12789484281277,
+        "end_ns": 12789484417239,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12789669507927,
+        "end_ns": 12789669644537,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12789879553534,
+        "end_ns": 12789879701922,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12790094318275,
+        "end_ns": 12790094476940,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12790314568829,
+        "end_ns": 12790315815895,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12790529172757,
+        "end_ns": 12790529322459,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12790744487809,
+        "end_ns": 12790744631938,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12790964147592,
+        "end_ns": 12790964297461,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12791179295220,
+        "end_ns": 12791179461941,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12791394452497,
+        "end_ns": 12791394607810,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12791614494591,
+        "end_ns": 12791614640071,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12791829365686,
+        "end_ns": 12791829522055,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12792044165114,
+        "end_ns": 12792044317094,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12792265933012,
+        "end_ns": 12792266130678,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12792479373247,
+        "end_ns": 12792479521783,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12792694606895,
+        "end_ns": 12792694764357,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12792914591955,
+        "end_ns": 12792915932853,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12793129205127,
+        "end_ns": 12793129352978,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12793344185389,
+        "end_ns": 12793344330684,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12793564488336,
+        "end_ns": 12793564641390,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12793779376840,
+        "end_ns": 12793779534302,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12793993745385,
+        "end_ns": 12793993893884,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12794214083666,
+        "end_ns": 12794214241924,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12794429525926,
+        "end_ns": 12794429673351,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12794644137099,
+        "end_ns": 12794644292635,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12794865859261,
+        "end_ns": 12794866020056,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12795079588608,
+        "end_ns": 12795079744255,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12795294033061,
+        "end_ns": 12795294199468,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12795513743589,
+        "end_ns": 12795515104209,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12795728950056,
+        "end_ns": 12795729118518,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12795944236468,
+        "end_ns": 12795944389855,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12796163702239,
+        "end_ns": 12796163848701,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12796378894762,
+        "end_ns": 12796379061391,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12796596210123,
+        "end_ns": 12796596402196,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12796814167443,
+        "end_ns": 12796814305701,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12797028926748,
+        "end_ns": 12797029092821,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12797243972052,
+        "end_ns": 12797244136495,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12797465376367,
+        "end_ns": 12797465534606,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12797679026680,
+        "end_ns": 12797679174920,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12797894162651,
+        "end_ns": 12797894312076,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12798115176618,
+        "end_ns": 12798116464646,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12798329110041,
+        "end_ns": 12798329255836,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12798544720434,
+        "end_ns": 12798544899711,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12798763584362,
+        "end_ns": 12798763726953,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12798978946758,
+        "end_ns": 12798979116201,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12799194446061,
+        "end_ns": 12799194613800,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12799413677245,
+        "end_ns": 12799413823744,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12799628942327,
+        "end_ns": 12799629113937,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12799843853672,
+        "end_ns": 12799844017486,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12800063999537,
+        "end_ns": 12800064167795,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12800279052288,
+        "end_ns": 12800279207583,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12800494156373,
+        "end_ns": 12800494314353,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12800714086610,
+        "end_ns": 12800715436693,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12800928861235,
+        "end_ns": 12800928996178,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12801143912506,
+        "end_ns": 12801144081468,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12801363874503,
+        "end_ns": 12801364043594,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12801579240624,
+        "end_ns": 12801579393882,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12801794309211,
+        "end_ns": 12801794466265,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12802015825550,
+        "end_ns": 12802015979771,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12802229295148,
+        "end_ns": 12802229451369,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12802444400031,
+        "end_ns": 12802444552900,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12802664286770,
+        "end_ns": 12802664433566,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12802879669783,
+        "end_ns": 12802879807300,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12803093996173,
+        "end_ns": 12803094157079,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12803314021597,
+        "end_ns": 12803315315014,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12803529209074,
+        "end_ns": 12803529357832,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12803744693197,
+        "end_ns": 12803744843900,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12803964705771,
+        "end_ns": 12803964865178,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12804179254235,
+        "end_ns": 12804179410956,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12804394418102,
+        "end_ns": 12804394564360,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12804614524916,
+        "end_ns": 12804614673748,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12804829222398,
+        "end_ns": 12804829368286,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12805044158453,
+        "end_ns": 12805044303286,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12805264728951,
+        "end_ns": 12805264867894,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12805479436674,
+        "end_ns": 12805479594043,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12805699228158,
+        "end_ns": 12805699376732,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12805974283041,
+        "end_ns": 12805975733050,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12806249141629,
+        "end_ns": 12806249330146,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12806524505398,
+        "end_ns": 12806524681175,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12806799054415,
+        "end_ns": 12806799231617,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12807074434148,
+        "end_ns": 12807074605851,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12807349135591,
+        "end_ns": 12807349312571,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12807624120660,
+        "end_ns": 12807624299585,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12807899275879,
+        "end_ns": 12807899450285,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12808174145636,
+        "end_ns": 12808174327153,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12808449228207,
+        "end_ns": 12808449399465,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12808724911829,
+        "end_ns": 12808725117643,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12808999162370,
+        "end_ns": 12808999342388,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12809274343238,
+        "end_ns": 12809276202318,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12809549103868,
+        "end_ns": 12809549284237,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12809824145275,
+        "end_ns": 12809824321830,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12810099184998,
+        "end_ns": 12810099369441,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12810374251942,
+        "end_ns": 12810374428848,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12810649386312,
+        "end_ns": 12810649559385,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12810924622794,
+        "end_ns": 12810924806959,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12811199032392,
+        "end_ns": 12811199209335,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12811474451891,
+        "end_ns": 12811474658779,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12811749149803,
+        "end_ns": 12811749330135,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12812024280269,
+        "end_ns": 12812024456786,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12812299240735,
+        "end_ns": 12812299410753,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12812574312460,
+        "end_ns": 12812576203448,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12812849324687,
+        "end_ns": 12812849510519,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12813124256341,
+        "end_ns": 12813124440321,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12813399395141,
+        "end_ns": 12813399578955,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12813674218592,
+        "end_ns": 12813674395498,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12813949308246,
+        "end_ns": 12813949489449,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12814224493566,
+        "end_ns": 12814224676121,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12814499263741,
+        "end_ns": 12814499438888,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12814774658412,
+        "end_ns": 12814774839745,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12815049249534,
+        "end_ns": 12815049425737,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12815324335968,
+        "end_ns": 12815324516022,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12815599316254,
+        "end_ns": 12815599492438,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12815874914926,
+        "end_ns": 12815876814080,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 2,
+        "start_ns": 12816149018849,
+        "end_ns": 12816207494653,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12816384321871,
+        "end_ns": 12816384531203,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12816569176922,
+        "end_ns": 12816569354199,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12816759176458,
+        "end_ns": 12816759331735,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12816944615710,
+        "end_ns": 12816944787746,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12817134755523,
+        "end_ns": 12817134951059,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12817324475820,
+        "end_ns": 12817324692652,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12817509870758,
+        "end_ns": 12817510137571,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12817699184558,
+        "end_ns": 12817699323520,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12817884610053,
+        "end_ns": 12817884757922,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12818074309944,
+        "end_ns": 12818074446406,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12818263872021,
+        "end_ns": 12818264034538,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12818449433051,
+        "end_ns": 12818451187817,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12818639425977,
+        "end_ns": 12818639573532,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12818823990867,
+        "end_ns": 12818824168292,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12819014099553,
+        "end_ns": 12819014241700,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12819204348422,
+        "end_ns": 12819204495569,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12819388951034,
+        "end_ns": 12819389103385,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12819578991442,
+        "end_ns": 12819579152386,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12819764597122,
+        "end_ns": 12819764752695,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12819954177572,
+        "end_ns": 12819954317867,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12820144583886,
+        "end_ns": 12820144738311,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12820354383920,
+        "end_ns": 12820354543826,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12820599053253,
+        "end_ns": 12820599199030,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12820814035235,
+        "end_ns": 12820815262949,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12821033793443,
+        "end_ns": 12821033941405,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12821248818498,
+        "end_ns": 12821248963238,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12821464527919,
+        "end_ns": 12821464674732,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12821684440089,
+        "end_ns": 12821684594940,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12821899035482,
+        "end_ns": 12821899195203,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12822113952427,
+        "end_ns": 12822114113686,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12822334089393,
+        "end_ns": 12822334246244,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12822548904081,
+        "end_ns": 12822549082598,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12822763868601,
+        "end_ns": 12822764036489,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12822983995643,
+        "end_ns": 12822984164086,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12823198833312,
+        "end_ns": 12823198980256,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12823414084554,
+        "end_ns": 12823415440563,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12823634036800,
+        "end_ns": 12823634199151,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12823848904230,
+        "end_ns": 12823849075062,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12824064213120,
+        "end_ns": 12824064374971,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12824284122312,
+        "end_ns": 12824284276293,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12824498844947,
+        "end_ns": 12824498993964,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12824714593501,
+        "end_ns": 12824714754259,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12824934452010,
+        "end_ns": 12824934605675,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12825149113405,
+        "end_ns": 12825149263923,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12825364785442,
+        "end_ns": 12825364954886,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12825583967937,
+        "end_ns": 12825584218658,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12825799115238,
+        "end_ns": 12825799261348,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12826014182354,
+        "end_ns": 12826015501864,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12826234342177,
+        "end_ns": 12826234499842,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12826449255812,
+        "end_ns": 12826449402774,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12826664286800,
+        "end_ns": 12826664438280,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12826884582178,
+        "end_ns": 12826884740862,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12827099251131,
+        "end_ns": 12827099399649,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12827314484526,
+        "end_ns": 12827314639358,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12827534087372,
+        "end_ns": 12827534232019,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12827749508006,
+        "end_ns": 12827749663375,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12827964619069,
+        "end_ns": 12827964775623,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12828184268175,
+        "end_ns": 12828184428785,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12828399083055,
+        "end_ns": 12828399241442,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12828614597652,
+        "end_ns": 12828615939050,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12828834642349,
+        "end_ns": 12828834796403,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12829049713302,
+        "end_ns": 12829049872042,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12829264779848,
+        "end_ns": 12829264940106,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12829484383196,
+        "end_ns": 12829484540862,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12829699294114,
+        "end_ns": 12829699460113,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12829914208347,
+        "end_ns": 12829914356235,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12830134264453,
+        "end_ns": 12830134413211,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12830349273704,
+        "end_ns": 12830349420222,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12830564373714,
+        "end_ns": 12830564525546,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12830784662134,
+        "end_ns": 12830784817244,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12830999446665,
+        "end_ns": 12830999604127,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12831214265270,
+        "end_ns": 12831215706390,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12831434267545,
+        "end_ns": 12831434430710,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12831649274741,
+        "end_ns": 12831649421777,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12831864278939,
+        "end_ns": 12831864430605,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12832084449417,
+        "end_ns": 12832084604712,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12832299151117,
+        "end_ns": 12832299301060,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12832514281277,
+        "end_ns": 12832514434591,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12832734497848,
+        "end_ns": 12832734647458,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12832949379214,
+        "end_ns": 12832949536083,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12833164310710,
+        "end_ns": 12833164459376,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12833384243450,
+        "end_ns": 12833384389412,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12833599358018,
+        "end_ns": 12833599512221,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12833815401823,
+        "end_ns": 12833816835424,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12834034159109,
+        "end_ns": 12834034306515,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12834249227401,
+        "end_ns": 12834249371807,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12834464259194,
+        "end_ns": 12834464399730,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12834684170824,
+        "end_ns": 12834684389878,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12834899310599,
+        "end_ns": 12834899469783,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12835114322781,
+        "end_ns": 12835114482206,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12835334486911,
+        "end_ns": 12835334636428,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12835549223003,
+        "end_ns": 12835549380335,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12835764183687,
+        "end_ns": 12835764338815,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12835984359206,
+        "end_ns": 12835984517150,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12836204142544,
+        "end_ns": 12836204295802,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12836479197213,
+        "end_ns": 12836480587518,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12836754191550,
+        "end_ns": 12836754368808,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12837029207220,
+        "end_ns": 12837029389627,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12837304470575,
+        "end_ns": 12837304661814,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12837579276562,
+        "end_ns": 12837579458468,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12837854953600,
+        "end_ns": 12837855177598,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12838129390035,
+        "end_ns": 12838129576145,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12838404278060,
+        "end_ns": 12838404453911,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12838679342177,
+        "end_ns": 12838679527565,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12838954475850,
+        "end_ns": 12838954656645,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12839229410691,
+        "end_ns": 12839229594783,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12839504221366,
+        "end_ns": 12839504401606,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12839779235874,
+        "end_ns": 12839780886363,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12840054865620,
+        "end_ns": 12840055082007,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12840329222892,
+        "end_ns": 12840329406557,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12840604196068,
+        "end_ns": 12840604373492,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12840879196263,
+        "end_ns": 12840879368151,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12841154201366,
+        "end_ns": 12841154380698,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12841429129654,
+        "end_ns": 12841429294894,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12841704923956,
+        "end_ns": 12841705157269,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12841979258157,
+        "end_ns": 12841979441952,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12842254374409,
+        "end_ns": 12842254559704,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12842529209977,
+        "end_ns": 12842529387272,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12842804200397,
+        "end_ns": 12842804377803,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12843079290558,
+        "end_ns": 12843080984620,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12843354526903,
+        "end_ns": 12843354717661,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12843629391509,
+        "end_ns": 12843629571286,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12843904535208,
+        "end_ns": 12843904722596,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12844179278187,
+        "end_ns": 12844179463927,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12844454223647,
+        "end_ns": 12844454404071,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12844729310735,
+        "end_ns": 12844729500827,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12845004492028,
+        "end_ns": 12845004685860,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12845279399767,
+        "end_ns": 12845279574377,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12845554423931,
+        "end_ns": 12845554609004,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12845829292745,
+        "end_ns": 12845829465522,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12846105492736,
+        "end_ns": 12846105690772,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12846379364817,
+        "end_ns": 12846381343581,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 2,
+        "start_ns": 12846654660166,
+        "end_ns": 12846723629613,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12846899527145,
+        "end_ns": 12846899750754,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12847089061844,
+        "end_ns": 12847089254121,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12847274486479,
+        "end_ns": 12847274650348,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12847464030512,
+        "end_ns": 12847464194215,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12847654682223,
+        "end_ns": 12847654882796,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12847839165216,
+        "end_ns": 12847839378771,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12848029199562,
+        "end_ns": 12848029421598,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12848214474198,
+        "end_ns": 12848214627957,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12848403976973,
+        "end_ns": 12848404126324,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12848594356409,
+        "end_ns": 12848594498297,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12848779267438,
+        "end_ns": 12848779412826,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12848969258951,
+        "end_ns": 12848970996032,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12849154596922,
+        "end_ns": 12849154744439,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12849344592583,
+        "end_ns": 12849344735212,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12849534745688,
+        "end_ns": 12849534895595,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12849719320738,
+        "end_ns": 12849719477108,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12849909351993,
+        "end_ns": 12849909494196,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12850094422948,
+        "end_ns": 12850094559688,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12850284626331,
+        "end_ns": 12850284769534,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12850474610512,
+        "end_ns": 12850474752456,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12850659178415,
+        "end_ns": 12850659317784,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12850869214149,
+        "end_ns": 12850869362407,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12851084516441,
+        "end_ns": 12851084676032,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12851304723422,
+        "end_ns": 12851305957525,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12851519601680,
+        "end_ns": 12851519753957,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12851734247625,
+        "end_ns": 12851734401938,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12851954436700,
+        "end_ns": 12851954593810,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12852169641716,
+        "end_ns": 12852169807974,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12852384601085,
+        "end_ns": 12852384758473,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12852604476995,
+        "end_ns": 12852604628791,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12852819302626,
+        "end_ns": 12852819451662,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12853034559587,
+        "end_ns": 12853034717808,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12853254692515,
+        "end_ns": 12853254841200,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12853469404554,
+        "end_ns": 12853469558886,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12853684410369,
+        "end_ns": 12853684561349,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 1,
+        "start_ns": 12853905035851,
+        "end_ns": 12853906468434,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12854119583170,
+        "end_ns": 12854119753002,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12854333857546,
+        "end_ns": 12854334021915,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12854554100437,
+        "end_ns": 12854554256992,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12854768921588,
+        "end_ns": 12854769089476,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12854983837498,
+        "end_ns": 12854983984405,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "generation": 0,
+        "start_ns": 12855205615066,
+        "end_ns": 12855205796139,
+        "collected": 0,
+        "uncollectable": 0
+      }
+    ],
+    "enabled_during_capture": true,
+    "enabled_after_capture": true,
+    "peak_rss_after_kib": 81624
+  },
+  "controller_configuration": {
+    "expected_firmware": "USB Roboclaw 2x7A v4.4.9",
+    "expected_m1_current_limits_ca": [
+      178,
+      199
+    ],
+    "expected_main_voltage_limits_dv": [
+      207,
+      244,
+      0
+    ],
+    "expected_pwm_idle": [
+      0.0,
+      false,
+      1.0,
+      false
+    ],
+    "expected_timeout_s": 1.0,
+    "expected_encoder_modes": [
+      0,
+      0
+    ],
+    "expected_pin_functions": [
+      0,
+      0,
+      20,
+      0,
+      0
+    ]
+  },
+  "teensy_protocol": {
+    "PING": "PONG",
+    "STATUS": "TEENSY_OK",
+    "IMU_STATUS": "IMU_OK"
+  },
+  "teensy_port": "/dev/ttyACM1",
+  "schedule": {
+    "scheduled_slots": 12000,
+    "acquired": 11977,
+    "missed_slots": 23,
+    "unattempted_slots": 0,
+    "failed": false,
+    "period_ns": 10000000
+  },
+  "frames": 11977,
+  "gc_summary": {
+    "mode": "normal",
+    "collection_count": 537,
+    "collections_by_generation": {
+      "0": 489,
+      "1": 44,
+      "2": 4
+    },
+    "max_collection_ms": 68.969447,
+    "long_events": [
+      {
+        "generation": 1,
+        "start_ns": 12737124134920,
+        "end_ns": 12737126086628,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.951708,
+        "overlapping_capture_slots": [
+          188
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12739404482206,
+        "end_ns": 12739405643068,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.160862,
+        "overlapping_capture_slots": [
+          416
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12742004285052,
+        "end_ns": 12742005617968,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.332916,
+        "overlapping_capture_slots": [
+          676
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12744603172133,
+        "end_ns": 12744604448438,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.276305,
+        "overlapping_capture_slots": [
+          936
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12747204565629,
+        "end_ns": 12747205934749,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.36912,
+        "overlapping_capture_slots": [
+          1196
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12749803974201,
+        "end_ns": 12749805306950,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.332749,
+        "overlapping_capture_slots": [
+          1456
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12752404126051,
+        "end_ns": 12752405467042,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.340991,
+        "overlapping_capture_slots": [
+          1716
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12755003917225,
+        "end_ns": 12755005240531,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.323306,
+        "overlapping_capture_slots": [
+          1976
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 2,
+        "start_ns": 12755223766162,
+        "end_ns": 12755254260683,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 30.494521,
+        "overlapping_capture_slots": [
+          1998
+        ],
+        "overlapping_overrun_slots": [
+          1998
+        ]
+      },
+      {
+        "generation": 1,
+        "start_ns": 12757494281598,
+        "end_ns": 12757495909697,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.628099,
+        "overlapping_capture_slots": [
+          2225
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12759829289178,
+        "end_ns": 12759830527429,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.238251,
+        "overlapping_capture_slots": [
+          2459
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12762429497841,
+        "end_ns": 12762430849276,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.351435,
+        "overlapping_capture_slots": [
+          2719
+        ],
+        "overlapping_overrun_slots": [
+          2719
+        ]
+      },
+      {
+        "generation": 1,
+        "start_ns": 12765029215031,
+        "end_ns": 12765030530558,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.315527,
+        "overlapping_capture_slots": [
+          2979
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12767629322536,
+        "end_ns": 12767630699953,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.377417,
+        "overlapping_capture_slots": [
+          3239
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12770259623778,
+        "end_ns": 12770260893251,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.269473,
+        "overlapping_capture_slots": [
+          3502
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12772858772264,
+        "end_ns": 12772860122254,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.34999,
+        "overlapping_capture_slots": [
+          3762
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12775514154671,
+        "end_ns": 12775515542920,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.388249,
+        "overlapping_capture_slots": [
+          4027
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12778814281500,
+        "end_ns": 12778815926525,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.645025,
+        "overlapping_capture_slots": [
+          4357
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12782114574949,
+        "end_ns": 12782116311473,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.736524,
+        "overlapping_capture_slots": [
+          4687
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12785414380058,
+        "end_ns": 12785416169435,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.789377,
+        "overlapping_capture_slots": [
+          5017
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 2,
+        "start_ns": 12785689289797,
+        "end_ns": 12785734273871,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 44.984074,
+        "overlapping_capture_slots": [
+          5045
+        ],
+        "overlapping_overrun_slots": [
+          5045
+        ]
+      },
+      {
+        "generation": 1,
+        "start_ns": 12787979180318,
+        "end_ns": 12787980835214,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.654896,
+        "overlapping_capture_slots": [
+          5274
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12790314568829,
+        "end_ns": 12790315815895,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.247066,
+        "overlapping_capture_slots": [
+          5507
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12792914591955,
+        "end_ns": 12792915932853,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.340898,
+        "overlapping_capture_slots": [
+          5767
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12795513743589,
+        "end_ns": 12795515104209,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.36062,
+        "overlapping_capture_slots": [
+          6027
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12798115176618,
+        "end_ns": 12798116464646,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.288028,
+        "overlapping_capture_slots": [
+          6287
+        ],
+        "overlapping_overrun_slots": [
+          6287
+        ]
+      },
+      {
+        "generation": 1,
+        "start_ns": 12800714086610,
+        "end_ns": 12800715436693,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.350083,
+        "overlapping_capture_slots": [
+          6547
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12803314021597,
+        "end_ns": 12803315315014,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.293417,
+        "overlapping_capture_slots": [
+          6807
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12805974283041,
+        "end_ns": 12805975733050,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.450009,
+        "overlapping_capture_slots": [
+          7073
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12809274343238,
+        "end_ns": 12809276202318,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.85908,
+        "overlapping_capture_slots": [
+          7403
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12812574312460,
+        "end_ns": 12812576203448,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.890988,
+        "overlapping_capture_slots": [
+          7733
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12815874914926,
+        "end_ns": 12815876814080,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.899154,
+        "overlapping_capture_slots": [
+          8063
+        ],
+        "overlapping_overrun_slots": [
+          8063
+        ]
+      },
+      {
+        "generation": 2,
+        "start_ns": 12816149018849,
+        "end_ns": 12816207494653,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 58.475804,
+        "overlapping_capture_slots": [
+          8091
+        ],
+        "overlapping_overrun_slots": [
+          8091
+        ]
+      },
+      {
+        "generation": 1,
+        "start_ns": 12818449433051,
+        "end_ns": 12818451187817,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.754766,
+        "overlapping_capture_slots": [
+          8321
+        ],
+        "overlapping_overrun_slots": [
+          8321
+        ]
+      },
+      {
+        "generation": 1,
+        "start_ns": 12820814035235,
+        "end_ns": 12820815262949,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.227714,
+        "overlapping_capture_slots": [
+          8557
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12823414084554,
+        "end_ns": 12823415440563,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.356009,
+        "overlapping_capture_slots": [
+          8817
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12826014182354,
+        "end_ns": 12826015501864,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.31951,
+        "overlapping_capture_slots": [
+          9077
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12828614597652,
+        "end_ns": 12828615939050,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.341398,
+        "overlapping_capture_slots": [
+          9337
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12831214265270,
+        "end_ns": 12831215706390,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.44112,
+        "overlapping_capture_slots": [
+          9597
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12833815401823,
+        "end_ns": 12833816835424,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.433601,
+        "overlapping_capture_slots": [
+          9857
+        ],
+        "overlapping_overrun_slots": [
+          9857
+        ]
+      },
+      {
+        "generation": 1,
+        "start_ns": 12836479197213,
+        "end_ns": 12836480587518,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.390305,
+        "overlapping_capture_slots": [
+          10124
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12839779235874,
+        "end_ns": 12839780886363,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.650489,
+        "overlapping_capture_slots": [
+          10454
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12843079290558,
+        "end_ns": 12843080984620,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.694062,
+        "overlapping_capture_slots": [
+          10784
+        ],
+        "overlapping_overrun_slots": [
+          10784
+        ]
+      },
+      {
+        "generation": 1,
+        "start_ns": 12846379364817,
+        "end_ns": 12846381343581,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.978764,
+        "overlapping_capture_slots": [
+          11114
+        ],
+        "overlapping_overrun_slots": [
+          11114
+        ]
+      },
+      {
+        "generation": 2,
+        "start_ns": 12846654660166,
+        "end_ns": 12846723629613,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 68.969447,
+        "overlapping_capture_slots": [
+          11141
+        ],
+        "overlapping_overrun_slots": [
+          11141
+        ]
+      },
+      {
+        "generation": 1,
+        "start_ns": 12848969258951,
+        "end_ns": 12848970996032,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.737081,
+        "overlapping_capture_slots": [
+          11373
+        ],
+        "overlapping_overrun_slots": [
+          11373
+        ]
+      },
+      {
+        "generation": 1,
+        "start_ns": 12851304723422,
+        "end_ns": 12851305957525,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.234103,
+        "overlapping_capture_slots": [
+          11606
+        ],
+        "overlapping_overrun_slots": []
+      },
+      {
+        "generation": 1,
+        "start_ns": 12853905035851,
+        "end_ns": 12853906468434,
+        "collected": 0,
+        "uncollectable": 0,
+        "duration_ms": 1.432583,
+        "overlapping_capture_slots": [
+          11866
+        ],
+        "overlapping_overrun_slots": [
+          11866
+        ]
+      }
+    ],
+    "peak_rss_before_kib": 17880,
+    "peak_rss_after_kib": 81624
+  },
+  "summary": {
+    "accepted_frames": 11977,
+    "rejected_frames": 0,
+    "capture_latency_ms": {
+      "mean": 7.911086948651582,
+      "min": 6.501085,
+      "max": 77.178615,
+      "p99": 9.679361,
+      "sample_std": 1.0562662256183815
+    },
+    "start_lateness_ms": {
+      "mean": 0.10853316464891041,
+      "min": 0.011759,
+      "max": 9.984611,
+      "p99": 0.188253,
+      "sample_std": 0.18627748977030797
+    },
+    "deadline_overruns": 93,
+    "host_midpoint_skew_ms": {
+      "mean": 4.946670403606913,
+      "min": 4.042686,
+      "max": 62.993847,
+      "p99": 6.263088,
+      "sample_std": 0.7477863343669818
+    },
+    "effective_hz": 99.80824823680783,
+    "host_interval_ms": {
+      "mean": 10.019212015698063,
+      "min": 6.664621,
+      "max": 77.627742,
+      "p99": 10.069189,
+      "sample_std": 1.0114116173363792
+    },
+    "device_interval_ms": {
+      "mean": 10.019197311289245,
+      "min": 6.641,
+      "max": 77.161,
+      "p99": 11.458,
+      "sample_std": 1.112246078371176
+    },
+    "identical_adjacent_imu_raw_fraction": 0.0008350033400133601,
+    "bus_voltage_v": {
+      "mean": 24.201294147115302,
+      "min": 24.2,
+      "max": 24.3,
+      "p99": 24.3,
+      "sample_std": 0.011302679376955952
+    },
+    "m1_reported_current_a": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p99": 0.0,
+      "sample_std": 0.0
+    },
+    "temperature_c_estimate": {
+      "mean": 30.323934453440387,
+      "min": 29.286460573134207,
+      "max": 31.43746002857023,
+      "p99": 30.63018700927239,
+      "sample_std": 0.1199272605541108
+    },
+    "accel_g": [
+      {
+        "mean": 0.009139981881940385,
+        "min": 0.000732,
+        "max": 0.0183,
+        "p99": 0.015067,
+        "sample_std": 0.002613601487199253
+      },
+      {
+        "mean": -0.010236642397929364,
+        "min": -0.020496,
+        "max": -0.000976,
+        "p99": -0.0040869999999999995,
+        "sample_std": 0.00270412262165045
+      },
+      {
+        "mean": -1.002950270601987,
+        "min": -1.007659,
+        "max": -0.997899,
+        "p99": -0.99979,
+        "sample_std": 0.0013349505940953757
+      }
+    ],
+    "gyro_deg_s": [
+      {
+        "mean": -0.06368158021624795,
+        "min": -0.2433462500000001,
+        "max": 0.08915374999999992,
+        "p99": 0.03665374999999982,
+        "sample_std": 0.04510600908494408
+      },
+      {
+        "mean": -0.11035399254821762,
+        "min": -0.34636875000000034,
+        "max": 0.1261312499999998,
+        "p99": 0.038631249999999895,
+        "sample_std": 0.06620872518728341
+      },
+      {
+        "mean": -0.033056385641924806,
+        "min": -0.15005083333333336,
+        "max": 0.08619916666666667,
+        "p99": 0.04244916666666667,
+        "sample_std": 0.032029850338234016
+      }
+    ],
+    "accel_norm_g": {
+      "mean": 1.0030512215660907,
+      "min": 0.9980411516821338,
+      "max": 1.0077129510044018,
+      "p99": 1.005964503062608,
+      "sample_std": 0.0013207697475606304
+    },
+    "fixture_orientation": {
+      "estimated_fixture_angle_deg": 0.03470321831879406,
+      "matched_nominal_angle_deg": 0,
+      "nearest_nominal_angle_deg": 0,
+      "error_to_nearest_deg": 0.03470321831879406
+    },
+    "orientation_note": "Assumes operator-held stationary fixture; prior reference, not absolute shaft calibration"
+  }
+}

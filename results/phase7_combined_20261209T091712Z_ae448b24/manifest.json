@@ -1,0 +1,380 @@
+{
+  "label": "stationary_100hz",
+  "created_utc": "2026-12-09T09:17:12.482784+00:00",
+  "requested_hz": 100.0,
+  "requested_duration_s": 30.0,
+  "outcome": "timing_misses",
+  "error": null,
+  "configs": {
+    "hardware": {
+      "roboclaw": {
+        "port": "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00",
+        "address": 128,
+        "baud_rate": 38400,
+        "expected_firmware": "USB Roboclaw 2x7A v4.4.9",
+        "motor_channel": 1,
+        "expected_m1_current_limits_ca": [
+          178,
+          199
+        ],
+        "expected_main_voltage_limits_dv": [
+          207,
+          244,
+          0
+        ],
+        "expected_pwm_idle": [
+          0.0,
+          false,
+          1.0,
+          false
+        ],
+        "expected_timeout_s": 1.0,
+        "expected_encoder_modes": [
+          0,
+          0
+        ],
+        "expected_pin_functions": [
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        "expected_idle_status": 50331648
+      },
+      "motor": {
+        "manufacturer": "Pittman",
+        "model": "9236S009-SP",
+        "nominal_voltage_v": 24.0,
+        "nominal_current_a": 1.8,
+        "nominal_torque_constant_nm_per_a": 0.04583,
+        "nominal_counts_per_revolution": 2000
+      },
+      "teensy": {
+        "usb_vid": 5824,
+        "usb_pid": 1155,
+        "baud_rate": 115200,
+        "serial_timeout_s": 2.0
+      },
+      "imu": {
+        "accelerometer_scale_g_per_count": 6.1e-05,
+        "gyroscope_scale_deg_s_per_count": 0.00875,
+        "configured_odr_hz": 104
+      },
+      "fixture": {
+        "nominal_angles_deg": [
+          0,
+          30,
+          60,
+          90
+        ],
+        "match_tolerance_deg": 2.0,
+        "min_specific_force_g": 0.95,
+        "max_specific_force_g": 1.05
+      },
+      "thermistor": {
+        "adc_resolution_bits": 12,
+        "nominal_resistance_ohm": 10000,
+        "fixed_resistance_ohm": 10000,
+        "nominal_temperature_c": 25.0,
+        "beta_k": 3988
+      },
+      "safety": {
+        "allow_motor_motion": false,
+        "motor_current_limit_a": 1.78,
+        "regen_current_limit_a": 0.99,
+        "min_bus_voltage_v": 21.7,
+        "max_bus_voltage_v": 24.4,
+        "idle_current_tolerance_a": 0.05,
+        "max_telemetry_gap_s": 0.25
+      }
+    },
+    "calibration": {
+      "motor": {
+        "counts_per_revolution": null,
+        "current_offset_a": null,
+        "current_gain": null,
+        "torque_constant_nm_per_a": null,
+        "flywheel_inertia_kg_m2": null
+      },
+      "imu": {
+        "accelerometer_bias_g": null,
+        "gyroscope_bias_deg_s": [
+          -0.97290375,
+          -3.59988125,
+          -0.05994916666666667
+        ],
+        "shaft_axis_imu": null,
+        "fixture_zero_specific_force_g": [
+          0.009160065,
+          -0.009628341666666667,
+          -1.0028343066666667
+        ]
+      },
+      "thermistor": {
+        "fixed_resistance_ohm": null,
+        "temperature_offset_c": null
+      }
+    },
+    "testing": {
+      "acquisition": {
+        "motor_frequency_hz": 100,
+        "imu_frequency_hz": 100,
+        "temperature_frequency_hz": 10,
+        "display_frequency_hz": 2
+      },
+      "tests": {
+        "duration_s": 10.0,
+        "benchmark_frames": 1000
+      }
+    },
+    "control": {
+      "simulation": {
+        "duty_raw": 655,
+        "max_pwm_raw": 1000,
+        "max_rpm": 300.0,
+        "preflight_timeout_s": 2.0,
+        "drive_duration_s": 1.0,
+        "release_timeout_s": 2.0,
+        "coast_timeout_s": 5.0,
+        "freewheel_dwell_s": 0.1,
+        "stationary_dwell_s": 0.3
+      },
+      "rpm_targeting": {
+        "historical_cpr": 2000,
+        "calibration_points": [
+          [
+            5,
+            222.8447368421
+          ],
+          [
+            10,
+            488.9447368421
+          ],
+          [
+            20,
+            998.0368421053
+          ],
+          [
+            35,
+            1766.0257894737
+          ],
+          [
+            45,
+            2276.3684210526
+          ],
+          [
+            65,
+            3299.3731578947
+          ],
+          [
+            75,
+            3802.0436842105
+          ],
+          [
+            85,
+            4291.6010526316
+          ]
+        ],
+        "simulation_max_pwm_raw": 2621,
+        "simulation_max_rpm": 450.0,
+        "simulation_drive_duration_s": 12.0,
+        "default_target_rpm": 300.0,
+        "target_abs_rpm": 15.0,
+        "target_rel_percent": 1.0,
+        "trim_gain_percent_per_rpm": 0.005,
+        "max_trim_percent": 0.25,
+        "speed_window_s": 1.0,
+        "trim_interval_s": 2.0,
+        "max_slope_rpm_s": 2.0
+      },
+      "command_dispatch": {
+        "refresh_interval_s": 0.1,
+        "acknowledgement_budget_s": 0.05
+      },
+      "steady_state": {
+        "window_s": 1.0,
+        "confirmation_s": 0.5,
+        "measurement_s": 1.0,
+        "min_samples": 15,
+        "max_gap_s": 0.15,
+        "min_rpm": 5.0,
+        "abs_sd_rpm": 1.0,
+        "rel_sd_percent": 1.0,
+        "max_slope_rpm_s": 2.0,
+        "pwm_tolerance_raw": 1
+      }
+    }
+  },
+  "method": "stationary sequential polling; host timing proxies, not simultaneous or freshness proof",
+  "git_commit": "8777e80af6933faf8d2b10ed3982f1d3ea27258e",
+  "git_status": "?? results/phase7_combined_20261209T091655Z_3a9d0aad/\n?? src/acquisition.py\n?? src/tests/check_combined.py\n?? src/tests/test_acquisition.py",
+  "controller_configuration": {
+    "expected_firmware": "USB Roboclaw 2x7A v4.4.9",
+    "expected_m1_current_limits_ca": [
+      178,
+      199
+    ],
+    "expected_main_voltage_limits_dv": [
+      207,
+      244,
+      0
+    ],
+    "expected_pwm_idle": [
+      0.0,
+      false,
+      1.0,
+      false
+    ],
+    "expected_timeout_s": 1.0,
+    "expected_encoder_modes": [
+      0,
+      0
+    ],
+    "expected_pin_functions": [
+      0,
+      0,
+      20,
+      0,
+      0
+    ]
+  },
+  "teensy_protocol": {
+    "PING": "PONG",
+    "STATUS": "TEENSY_OK",
+    "IMU_STATUS": "IMU_OK"
+  },
+  "teensy_port": "/dev/ttyACM1",
+  "schedule": {
+    "scheduled_slots": 3000,
+    "acquired": 2998,
+    "missed_slots": 2,
+    "unattempted_slots": 0,
+    "failed": false,
+    "period_ns": 10000000
+  },
+  "frames": 2998,
+  "summary": {
+    "accepted_frames": 2998,
+    "rejected_frames": 0,
+    "capture_latency_ms": {
+      "mean": 7.90603379119413,
+      "min": 6.496592,
+      "max": 38.944182,
+      "p99": 9.914527,
+      "sample_std": 0.7215333503010611
+    },
+    "start_lateness_ms": {
+      "mean": 0.11593393729152769,
+      "min": 0.010055,
+      "max": 9.224645,
+      "p99": 0.422412,
+      "sample_std": 0.2438991195029297
+    },
+    "deadline_overruns": 38,
+    "host_midpoint_skew_ms": {
+      "mean": 4.948373172781855,
+      "min": 4.061072,
+      "max": 36.4573,
+      "p99": 6.385093,
+      "sample_std": 0.6678773874675056
+    },
+    "effective_hz": 99.9330420608931,
+    "host_interval_ms": {
+      "mean": 10.006700280280281,
+      "min": 6.666295,
+      "max": 39.132089,
+      "p99": 10.126267,
+      "sample_std": 0.5568260152041099
+    },
+    "device_interval_ms": {
+      "mean": 10.006732732732733,
+      "min": 6.638,
+      "max": 40.203,
+      "p99": 11.574,
+      "sample_std": 0.6956851568223015
+    },
+    "identical_adjacent_imu_raw_fraction": 0.001668335001668335,
+    "bus_voltage_v": {
+      "mean": 24.203535690460306,
+      "min": 24.2,
+      "max": 24.3,
+      "p99": 24.3,
+      "sample_std": 0.01847110560079466
+    },
+    "m1_reported_current_a": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p99": 0.0,
+      "sample_std": 0.0
+    },
+    "temperature_c_estimate": {
+      "mean": 30.23499459596266,
+      "min": 29.39955725542086,
+      "max": 31.229107812822633,
+      "p99": 30.53842804902547,
+      "sample_std": 0.11945578198603968
+    },
+    "accel_g": [
+      {
+        "mean": 0.009177447965310207,
+        "min": 0.000793,
+        "max": 0.017751,
+        "p99": 0.015311,
+        "sample_std": 0.0027191779449846024
+      },
+      {
+        "mean": -0.010269506671114075,
+        "min": -0.019947,
+        "max": -0.001464,
+        "p99": -0.003965,
+        "sample_std": 0.0028391563535533075
+      },
+      {
+        "mean": -1.002906676784523,
+        "min": -1.007293,
+        "max": -0.9986309999999999,
+        "p99": -0.999668,
+        "sample_std": 0.0013489131036366147
+      }
+    ],
+    "gyro_deg_s": [
+      {
+        "mean": -0.06184066294196145,
+        "min": -0.2170962500000002,
+        "max": 0.10665374999999988,
+        "p99": 0.045403749999999854,
+        "sample_std": 0.04679342757806303
+      },
+      {
+        "mean": -0.10538184206137446,
+        "min": -0.32886875000000027,
+        "max": 0.09113124999999966,
+        "p99": 0.04738124999999993,
+        "sample_std": 0.06766373152171187
+      },
+      {
+        "mean": -0.0324541021792306,
+        "min": -0.13255083333333334,
+        "max": 0.07744916666666668,
+        "p99": 0.04244916666666667,
+        "sample_std": 0.03134775373642301
+      }
+    ],
+    "accel_norm_g": {
+      "mean": 1.003008966347607,
+      "min": 0.9987632231199745,
+      "max": 1.0073267132673491,
+      "p99": 1.005996385550664,
+      "sample_std": 0.0013316220509184782
+    },
+    "fixture_orientation": {
+      "estimated_fixture_angle_deg": 0.036597133002068065,
+      "matched_nominal_angle_deg": 0,
+      "nearest_nominal_angle_deg": 0,
+      "error_to_nearest_deg": 0.036597133002068065
+    },
+    "orientation_note": "Assumes operator-held stationary fixture; prior reference, not absolute shaft calibration"
+  }
+}
