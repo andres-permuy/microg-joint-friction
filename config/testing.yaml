@@ -1,0 +1,10 @@
+# Initial development targets. Actual acquisition rates must be measured.
+acquisition:
+  motor_frequency_hz: 100
+  imu_frequency_hz: 100
+  temperature_frequency_hz: 10
+  display_frequency_hz: 2
+
+tests:
+  duration_s: 10.0
+  benchmark_frames: 1000

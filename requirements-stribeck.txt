@@ -1,0 +1,4 @@
+# Install into the existing repository-local virtual environment.
+basicmicro==2.0.10
+pyserial==3.5
+PyYAML==6.0.3

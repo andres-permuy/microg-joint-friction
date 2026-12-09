@@ -1,180 +1,112 @@
-# Microgravity Joint Friction Experiment
+# Microgravity Joint Friction — Stribeck Testing
 
-This repository provides the electrical design, firmware, and supporting software for Columbia University's Microgravity Experiment Design project on gravity-dependent motor/joint friction.
+Modular Python development package for the Columbia Microgravity Experiment
+Design course. The experiment compares rotary motor losses at matched speeds
+under different gravity-induced bearing loading directions. Earth-based
+orientation tests do not change the magnitude of gravity.
 
-The experiment uses a brushed DC motor and a balanced flywheel to characterize how gravity-induced mechanical loading affects friction. Motor effort and angular velocity will be measured at different operating conditions and used to identify Stribeck-type friction parameters.
+## Repository organization
 
-A Teensy 4.0 handles hardware interfacing and data acquisition, while a Raspberry Pi serves as the development and data logging host. The two communicate over USB Serial. Early motor testing is being developed around the RoboClaw motor controller.
-
----
-
-## Table of Contents
-
-- [Repository Layout](#repository-layout)
-- [Requirements](#requirements)
-- [Installation & Package Setup](#installation--package-setup)
-- [Usage](#usage)
-- [Important Notes](#important-notes)
-
----
-
-## Repository Layout
+New development takes place at the repository root on `stribeck_testing`.
 
 ```text
-microg-joint-friction/
-├── electrical/                  # Electrical design and documentation
-├── teensy_motor_testing/        # Preliminary firmware and communication tests
-│   ├── platformio.ini           # Board, framework, and compiler configuration
-│   ├── src/
-│   │   └── main.cpp             # Firmware running on the Teensy
-│   └── teensy_template.py       # Python script running on the host
-├── setup_platformio.sh          # One-time development environment setup
-├── .gitignore
-└── README.md
+config/                    YAML hardware, calibration and test parameters
+src/                       Reusable Python modules
+src/tests/                 Offline tests and later hardware validation scripts
+results/                   Raw data, calibration records, and generated analysis
+sources/                   Reference documents and protocol notes
+requirements-stribeck.txt  Pinned Python runtime dependencies
 ```
 
-## Requirements
+The existing `setup_platformio.sh`, `setup_roboclaw.sh`, `teensy_motor_testing/`,
+`roboclaw-motor-testing/`, and hardware/reference folders remain available during
+migration. Do not delete them until their functionality and installer references
+have been migrated and any raw data is backed up. A branch is not a separate
+repository; tracked deletions will propagate when merged.
 
-- Ubuntu 24.04 (development laptop or Raspberry Pi 5)
-- Teensy 4.0 and a USB data cable for hardware testing
-- Internet access and `sudo` permissions for the initial setup
-- Git and access to the GitHub repository
+## Environment
 
-PlatformIO Core 6.2.0, Teensy platform 6.0.0, Teensyduino 1.62, and PySerial 3.5 are the versions used during the initial Pi development and communication tests. No Arduino IDE or VS Code installation is required.
+Known-working Pi baseline: Ubuntu 24.04.5 ARM64, Python 3.12.3,
+BasicMicro 2.0.10, PySerial 3.5, RoboClaw firmware 4.4.9, PlatformIO 6.2.0,
+Teensy platform 6.0.0. The Teensy sensor application supports PING, STATUS,
+IMU_STATUS, and SAMPLE (14 CSV fields). Phase 0 adds PyYAML 6.0.3 only;
+this pin is validated offline, pending installation and checks on the Pi.
 
----
-
-## Installation & Package Setup
-
-### Clone the Repository
-
-```bash
-git clone git@github.com:andres-permuy/microg-joint-friction.git
-cd microg-joint-friction
-```
-
-For SSH authentication, use a GitHub SSH key configured on your development machine. See [GitHub SSH setup](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) if needed.
-
-### Initial Setup
-
-Run the setup script once from the repository root as your normal user:
-
-```bash
-bash setup_platformio.sh
-```
-
-This installs the required Linux packages, creates a local Python virtual environment (`.venv/`), installs PlatformIO and PySerial, downloads the Teensy development packages, and configures USB permissions. The Teensy does not need to be connected, and the script does not upload firmware.
-
-Log out and back in (or reconnect SSH) after the initial setup to apply new group permissions. Unplug and reconnect the Teensy if it was already connected.
-
-### Development Environment
-
-From the repository root, activate the environment in each new terminal:
+From the repository root, reuse the existing environment:
 
 ```bash
 source .venv/bin/activate
+python -m pip show PyYAML
+python -m pip install -r requirements-stribeck.txt
+python -m pip check
+python -m unittest discover -s src/tests -p 'test_config.py' -v
 ```
 
-The setup script does not need to be rerun for every development session.
+The install command requires package availability (Internet or a local wheel
+cache). Do not use system Python, `sudo pip`, or upgrade existing packages.
+Phase 0 neither accesses hardware nor changes firmware or controller settings.
+If a fresh Pi needs setup, use the existing installers while their legacy
+paths remain intact, then install the requirements above.
 
-The experiment Raspberry Pi has already been configured. Connect to the apparatus router, then use the existing environment instead of running setup again:
+## Configuration contract
 
-```bash
-ssh stribeck@192.168.8.10
-cd ~/microg_project/microg-joint-friction
-source ../.venv/bin/activate
+- `hardware.yaml`: documented nominal physical values and verified December 8
+  controller readbacks. The current/voltage guard values reproduce the last
+  clean V8.1 preflight; they are not authorization for powered tests.
+- `testing.yaml`: requested acquisition rates and initial diagnostic duration.
+  Actual measurement freshness, synchronization and throughput are unverified.
+- `calibration.yaml`: independent calibration values. `null` means unknown,
+  not zero or unity. Populate only with measured values and retain evidence.
+  Current gain may include a sign correction when independently validated.
+
+Use `from src.config_loader import load_config` when running from the repository
+root, for example:
+
+```python
+from src.config_loader import load_config
+
+hardware = load_config("hardware")
+calibration = load_config("calibration")
+testing = load_config("testing")
 ```
 
----
+The default YAML directory is resolved relative to the loader, not the working
+directory. An optional explicit `config_dir` supports isolated tests and future
+run snapshots. Missing keys, unknown keys, duplicate keys, wrong types, nonfinite
+values and selected inconsistent bounds raise `ConfigError`. Add new fields and
+the corresponding validation/tests together. The loader is not a hardware
+interlock; Phase 0 explicitly rejects enabling motion in YAML.
 
-## Usage
+## Development conventions
 
-### Teensy Firmware Development
+Use PEP 8 naming, type hints where useful, short docstrings with Args/Returns/
+Raises when applicable, and concise comments explaining logical steps. Avoid
+unused helpers and unnecessary abstractions. Keep one serial owner per device;
+IMU and thermistor processing must share the same Teensy interface. Preserve
+raw signed current, counts, status and timestamps alongside converted values.
+Use actual units in field names. Use Python's standard library where sufficient.
 
-From the repository root with the virtual environment active:
+Run offline tests before hardware tests. Store each live run in a distinct
+results directory with configuration, timestamps, commit and outcome. Preserve
+raw logs and failures; inspect staged files before committing and back up data
+off the Pi. No automatic firmware flash, settings write, or motor command is
+performed by this foundation.
 
-```bash
-cd teensy_motor_testing
-```
+## Roadmap
 
-`src/main.cpp` is the firmware entry point. `setup()` runs once at startup, and `loop()` runs repeatedly. Modify these functions to add Teensy-side logic. Add any firmware library dependencies to `platformio.ini` using `lib_deps` rather than manually installing them on each computer.
+0. Configuration and package foundation (this phase).
+1. Read-only RoboClaw and Teensy interfaces.
+2. IMU characterization.
+3. Thermistor characterization.
+4. Motor instrumentation and independent calibration.
+5. Motor control and qualified stopping.
+6. Steady-state detection.
+7. Combined acquisition and timing.
+8. Friction analysis with measurement uncertainty.
+9. Automated experiment lifecycle.
+10. Final `experiment_scripts/` entry points using the reusable modules.
 
-Compile the firmware (no Teensy required):
-
-```bash
-pio run
-```
-
-Connect the Teensy directly to the machine running PlatformIO (the laptop or Pi) using its USB data cable. Verify the connection:
-
-```bash
-pio device list
-```
-
-**Physically disconnect or independently disarm the motor before uploading test firmware.** Uploading replaces the application firmware currently running on the Teensy:
-
-```bash
-pio run -t upload
-```
-
-If the uploader waits for the board, briefly press the Teensy's Program button once. The built-in bootloader does not need to be installed again. Only upload when changing firmware or preparing a board that does not have the required application firmware.
-
-### Python Communication
-
-The Python script runs on the host, not on the Teensy. The starter firmware accepts newline-terminated commands and returns one response line per command:
-
-| Command | Response |
-|---|---|
-| `PING` | `PONG` |
-| `STATUS` | `TEENSY_OK` |
-| Unrecognized command | `UNKNOWN_COMMAND` |
-
-With the matching firmware running, execute:
-
-```bash
-python teensy_template.py
-```
-
-The script detects a single Teensy USB Serial device automatically. Expected output:
-
-```text
-PING -> PONG
-STATUS -> TEENSY_OK
-```
-
-If more than one Teensy is connected, list available serial ports and specify the desired one:
-
-```bash
-python -m serial.tools.list_ports -v
-ls -l /dev/serial/by-id/
-python teensy_template.py --port /dev/ttyACM0
-```
-
-For the experiment software, prefer the appropriate persistent `/dev/serial/by-id/` path over a fixed `ttyACM` number.
-
-Copy `teensy_template.py` when creating new host-side tests. Add matching command handlers in `src/main.cpp` when new Teensy-side behavior is needed. If only the Python script changes, no firmware upload is required.
-
-For interactive serial debugging, run:
-
-```bash
-pio device monitor
-```
-
-Close the monitor (`Ctrl+C`) before running Python or uploading firmware. Only one program should use the Teensy's serial interface at a time.
-
----
-
-> ## Important Notes
->
-> - The starter firmware and Python template only test USB communication; they do not actuate the motor or implement sensor acquisition, safety interlocks, or a control loop.
-> - Keep the motor independently disarmed during preliminary software testing. Do not upload test firmware during an active experiment.
-> - A Teensy powered separately from USB must be wired to avoid backfeeding the host; verify the board's VIN/VUSB arrangement before connecting both supplies.
-> - The `.venv/` and `.pio/` directories are machine-specific and should not be committed. PlatformIO manages its compiler, framework, and upload tools separately.
-> - The setup script uses PlatformIO's standard Linux udev rules, which grant local users access to supported USB development devices. No `sudo` is required for normal firmware uploads or serial communication.
-> - This initial setup targets Ubuntu 24.04; other operating systems have not been validated.
-
-### References
-
-- [PlatformIO: Teensy development platform](https://docs.platformio.org/en/stable/platforms/teensy.html)
-- [PlatformIO: Linux USB permissions](https://docs.platformio.org/en/stable/core/installation/udev-rules.html)
-- [PySerial documentation](https://pyserial.readthedocs.io/en/latest/)
+Motor-on work requires independent isolation, guarding, clamp/stop qualification
+and lab approval. Current sign/accuracy, encoder calibration, high-speed release,
+and the small bus-voltage margin remain open issues. Do not interpret raw bus
+or uncalibrated controller current as verified shaft torque.

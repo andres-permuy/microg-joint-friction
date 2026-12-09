@@ -1,0 +1,285 @@
+"""Load and validate the experiment's YAML configuration files."""
+
+import math
+from pathlib import Path
+
+import yaml
+
+
+CONFIG_DIR = Path(__file__).resolve().parents[1] / "config"
+NUMBER = (int, float)
+OPTIONAL_NUMBER = (int, float, type(None))
+OPTIONAL_VECTOR = (list, type(None))
+
+# Define required keys and expected types separately from configuration values.
+SCHEMAS = {
+    "hardware": {
+        "roboclaw": {
+            "port": str, "address": int, "baud_rate": int,
+            "expected_firmware": str, "motor_channel": int,
+            "expected_m1_current_limits_ca": list,
+            "expected_main_voltage_limits_dv": list,
+            "expected_pwm_idle": list, "expected_timeout_s": NUMBER,
+            "expected_encoder_modes": list, "expected_pin_functions": list,
+            "expected_idle_status": int,
+        },
+        "motor": {
+            "manufacturer": str, "model": str, "nominal_voltage_v": NUMBER,
+            "nominal_current_a": NUMBER,
+            "nominal_torque_constant_nm_per_a": NUMBER,
+            "nominal_counts_per_revolution": int,
+        },
+        "teensy": {
+            "usb_vid": int, "usb_pid": int, "baud_rate": int,
+            "serial_timeout_s": NUMBER,
+        },
+        "imu": {
+            "accelerometer_scale_g_per_count": NUMBER,
+            "gyroscope_scale_deg_s_per_count": NUMBER, "configured_odr_hz": NUMBER,
+        },
+        "thermistor": {
+            "adc_resolution_bits": int, "nominal_resistance_ohm": NUMBER,
+            "fixed_resistance_ohm": NUMBER, "nominal_temperature_c": NUMBER,
+            "beta_k": NUMBER,
+        },
+        "safety": {
+            "allow_motor_motion": bool, "motor_current_limit_a": NUMBER,
+            "regen_current_limit_a": NUMBER, "min_bus_voltage_v": NUMBER,
+            "max_bus_voltage_v": NUMBER, "idle_current_tolerance_a": NUMBER,
+            "max_telemetry_gap_s": NUMBER,
+        },
+    },
+    "testing": {
+        "acquisition": {
+            "motor_frequency_hz": NUMBER, "imu_frequency_hz": NUMBER,
+            "temperature_frequency_hz": NUMBER, "display_frequency_hz": NUMBER,
+        },
+        "tests": {"duration_s": NUMBER, "benchmark_frames": int},
+    },
+    "calibration": {
+        "motor": {
+            "counts_per_revolution": (int, type(None)),
+            "current_offset_a": OPTIONAL_NUMBER, "current_gain": OPTIONAL_NUMBER,
+            "torque_constant_nm_per_a": OPTIONAL_NUMBER,
+            "flywheel_inertia_kg_m2": OPTIONAL_NUMBER,
+        },
+        "imu": {
+            "accelerometer_bias_g": OPTIONAL_VECTOR,
+            "gyroscope_bias_deg_s": OPTIONAL_VECTOR,
+            "shaft_axis_imu": OPTIONAL_VECTOR,
+        },
+        "thermistor": {
+            "fixed_resistance_ohm": OPTIONAL_NUMBER,
+            "temperature_offset_c": OPTIONAL_NUMBER,
+        },
+    },
+}
+
+
+class ConfigError(ValueError):
+    """Indicate that a configuration cannot be safely interpreted."""
+
+
+class UniqueKeyLoader(yaml.SafeLoader):
+    """Reject duplicate YAML keys instead of silently overwriting values."""
+
+    def construct_mapping(self, node, deep=False):
+        """Construct a mapping after checking for duplicate keys.
+
+        Args:
+            node: PyYAML mapping node.
+            deep: Whether to construct nested objects immediately.
+
+        Returns:
+            Dictionary with unique keys.
+        """
+        # Inspect each key before SafeLoader constructs the final dictionary.
+        seen = set()
+        for key_node, _ in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            if not isinstance(key, str):
+                raise ConfigError("Configuration mapping keys must be strings")
+            if key in seen:
+                raise ConfigError(f"Duplicate YAML key: {key}")
+            seen.add(key)
+        return super().construct_mapping(node, deep=deep)
+
+
+def _validate_schema(data: dict, schema: dict, path: str) -> None:
+    """Check required keys, unexpected keys, and field types recursively.
+
+    Args:
+        data: Parsed configuration mapping.
+        schema: Required structure and allowed types.
+        path: Dotted name used in diagnostic messages.
+    """
+    # Reject missing sections and unknown fields, including spelling mistakes.
+    if not isinstance(data, dict):
+        raise ConfigError(f"{path}: expected a mapping")
+    if any(not isinstance(key, str) for key in data):
+        raise ConfigError(f"{path}: mapping keys must be strings")
+    missing = schema.keys() - data.keys()
+    unknown = data.keys() - schema.keys()
+    if missing or unknown:
+        raise ConfigError(f"{path}: missing={sorted(missing)}, unknown={sorted(unknown)}")
+
+    # Exact type checks prevent YAML booleans from passing as integers.
+    for key, expected in schema.items():
+        value = data[key]
+        field = f"{path}.{key}"
+        if isinstance(expected, dict):
+            _validate_schema(value, expected, field)
+        else:
+            types = expected if isinstance(expected, tuple) else (expected,)
+            if type(value) not in types:
+                names = ", ".join(item.__name__ for item in types)
+                raise ConfigError(f"{field}: expected {names}, got {type(value).__name__}")
+            if type(value) is float and not math.isfinite(value):
+                raise ConfigError(f"{field}: must be finite")
+            if isinstance(value, str) and not value.strip():
+                raise ConfigError(f"{field}: must not be empty")
+
+
+def _positive(section: dict, fields: tuple, path: str) -> None:
+    """Check that specified non-null numeric fields are strictly positive.
+
+    Args:
+        section: Validated configuration section.
+        fields: Names of fields that must be positive when populated.
+        path: Dotted section name for error messages.
+    """
+    # Calibration fields can be null until independent measurements exist.
+    for field in fields:
+        value = section[field]
+        if value is not None and value <= 0:
+            raise ConfigError(f"{path}.{field}: must be positive")
+
+
+def _validate_hardware(data: dict) -> None:
+    """Check hardware parameters and consistency of conservative guards.
+
+    Args:
+        data: Structurally validated hardware configuration.
+    """
+    rc, motor, teensy = data["roboclaw"], data["motor"], data["teensy"]
+    imu, thermistor, safety = data["imu"], data["thermistor"], data["safety"]
+
+    # Validate serial addressing and the single supported motor channel.
+    if not 128 <= rc["address"] <= 135 or rc["motor_channel"] != 1:
+        raise ConfigError("hardware.roboclaw: invalid address or unsupported motor channel")
+    if not Path(rc["port"]).is_absolute():
+        raise ConfigError("hardware.roboclaw.port: expected absolute device path")
+    _positive(rc, ("baud_rate", "expected_timeout_s"), "hardware.roboclaw")
+    _positive(teensy, ("baud_rate", "serial_timeout_s"), "hardware.teensy")
+    if not all(0 <= teensy[key] <= 65535 for key in ("usb_vid", "usb_pid")):
+        raise ConfigError("hardware.teensy: USB IDs must fit 16 bits")
+
+    # Preserve the raw controller readback shapes for later comparison.
+    for key, length in (("expected_m1_current_limits_ca", 2),
+                        ("expected_main_voltage_limits_dv", 3),
+                        ("expected_encoder_modes", 2), ("expected_pin_functions", 5)):
+        values = rc[key]
+        if len(values) != length or any(type(v) is not int or v < 0 for v in values):
+            raise ConfigError(f"hardware.roboclaw.{key}: expected {length} nonnegative integers")
+    idle = rc["expected_pwm_idle"]
+    if (len(idle) != 4 or any(type(idle[i]) not in NUMBER or not math.isfinite(idle[i])
+                              or idle[i] < 0 for i in (0, 2))
+            or any(type(idle[i]) is not bool for i in (1, 3))):
+        raise ConfigError("hardware.roboclaw.expected_pwm_idle: expected number/bool pairs")
+    if not 0 <= rc["expected_idle_status"] <= 0xFFFFFFFF:
+        raise ConfigError("hardware.roboclaw.expected_idle_status: expected 32-bit status")
+
+    # Reject invalid physical parameters before they enter unit conversions.
+    _positive(motor, ("nominal_voltage_v", "nominal_current_a",
+                      "nominal_torque_constant_nm_per_a", "nominal_counts_per_revolution"),
+              "hardware.motor")
+    _positive(imu, tuple(imu), "hardware.imu")
+    _positive(thermistor, ("nominal_resistance_ohm", "fixed_resistance_ohm", "beta_k"),
+              "hardware.thermistor")
+    if thermistor["adc_resolution_bits"] != 12 or thermistor["nominal_temperature_c"] <= -273.15:
+        raise ConfigError("hardware.thermistor: invalid ADC resolution or reference temperature")
+
+    # Phase 0 is read-only; YAML cannot authorize motor movement.
+    if safety["allow_motor_motion"]:
+        raise ConfigError("hardware.safety.allow_motor_motion must remain false in Phase 0")
+    _positive(safety, ("motor_current_limit_a", "regen_current_limit_a",
+                       "min_bus_voltage_v", "max_bus_voltage_v", "idle_current_tolerance_a",
+                       "max_telemetry_gap_s"), "hardware.safety")
+    motor_limit, regen_limit = rc["expected_m1_current_limits_ca"]
+    low, high, _ = rc["expected_main_voltage_limits_dv"]
+    if not low / 10 <= safety["min_bus_voltage_v"] < safety["max_bus_voltage_v"] <= high / 10:
+        raise ConfigError("hardware.safety: voltage window exceeds or conflicts with expected limits")
+    if (safety["motor_current_limit_a"] > min(motor_limit / 100, motor["nominal_current_a"])
+            or safety["regen_current_limit_a"] > regen_limit / 100
+            or safety["idle_current_tolerance_a"] > min(safety["motor_current_limit_a"],
+                                                         safety["regen_current_limit_a"])):
+        raise ConfigError("hardware.safety: current limits conflict with expected limits")
+
+
+def validate_config(name: str, data: dict) -> None:
+    """Validate the structure and relevant constraints of a named configuration.
+
+    Args:
+        name: Configuration name without the .yaml extension.
+        data: Parsed YAML mapping.
+
+    Raises:
+        ConfigError: If any required field or constraint is invalid.
+    """
+    # Apply the schema before reading nested values.
+    if name not in SCHEMAS:
+        raise ConfigError(f"Unknown configuration: {name}")
+    _validate_schema(data, SCHEMAS[name], name)
+
+    # Apply configuration-specific consistency checks.
+    if name == "hardware":
+        _validate_hardware(data)
+    elif name == "testing":
+        acquisition, tests = data["acquisition"], data["tests"]
+        _positive(acquisition, tuple(acquisition), "testing.acquisition")
+        _positive(tests, tuple(tests), "testing.tests")
+        if acquisition["temperature_frequency_hz"] > acquisition["imu_frequency_hz"]:
+            raise ConfigError("testing.acquisition: temperature rate exceeds combined sensor polling rate")
+    elif name == "calibration":
+        _positive(data["motor"], ("counts_per_revolution", "torque_constant_nm_per_a",
+                                 "flywheel_inertia_kg_m2"), "calibration.motor")
+        _positive(data["thermistor"], ("fixed_resistance_ohm",), "calibration.thermistor")
+        if data["motor"]["current_gain"] == 0:
+            raise ConfigError("calibration.motor.current_gain: must be nonzero when calibrated")
+
+        # Validate three-axis calibration vectors without inventing default biases.
+        for key, vector in data["imu"].items():
+            if vector is None:
+                continue
+            if len(vector) != 3 or any(type(v) not in NUMBER or not math.isfinite(v) for v in vector):
+                raise ConfigError(f"calibration.imu.{key}: expected three finite numbers")
+            if key == "shaft_axis_imu" and not math.isclose(math.hypot(*vector), 1.0, abs_tol=1e-6):
+                raise ConfigError("calibration.imu.shaft_axis_imu: expected a unit vector")
+
+
+def load_config(name: str, config_dir: Path = CONFIG_DIR) -> dict:
+    """Read a named YAML file and return its validated configuration.
+
+    Args:
+        name: Configuration name without the .yaml extension.
+        config_dir: Directory containing YAML files; defaults to repository config/.
+
+    Returns:
+        Validated configuration dictionary, preserving null calibration values.
+
+    Raises:
+        ConfigError: If the file cannot be read, parsed, or validated.
+    """
+    # Restrict names to known configurations and resolve paths independently of cwd.
+    if name not in SCHEMAS:
+        raise ConfigError(f"Unknown configuration: {name}")
+    path = Path(config_dir) / f"{name}.yaml"
+
+    # Use a safe parser and report file context for all configuration errors.
+    try:
+        with path.open(encoding="utf-8") as stream:
+            data = yaml.load(stream, Loader=UniqueKeyLoader)
+        validate_config(name, data)
+    except (OSError, UnicodeError, yaml.YAMLError, ConfigError) as exc:
+        raise ConfigError(f"{path}: {exc}") from exc
+    return data
