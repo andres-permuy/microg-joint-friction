@@ -67,6 +67,9 @@ SCHEMAS = {
             "release_timeout_s": NUMBER, "coast_timeout_s": NUMBER,
             "freewheel_dwell_s": NUMBER, "stationary_dwell_s": NUMBER,
         },
+        "command_dispatch": {
+            "refresh_interval_s": NUMBER, "acknowledgement_budget_s": NUMBER,
+        },
         "rpm_targeting": {
             "historical_cpr": int, "calibration_points": list,
             "simulation_max_pwm_raw": int, "simulation_max_rpm": NUMBER,
@@ -283,6 +286,12 @@ def validate_config(name: str, data: dict) -> None:
                 or simulation["release_timeout_s"] <= simulation["freewheel_dwell_s"]
                 or simulation["coast_timeout_s"] <= simulation["stationary_dwell_s"]):
             raise ConfigError("control.simulation: timeout must exceed corresponding dwell")
+
+        # Check synthetic dispatch timings; these do not authorize motion.
+        dispatch = data["command_dispatch"]
+        _positive(dispatch, tuple(dispatch), "control.command_dispatch")
+        if dispatch["acknowledgement_budget_s"] >= dispatch["refresh_interval_s"]:
+            raise ConfigError("control.command_dispatch: acknowledgement budget must be shorter than refresh interval")
 
         # Validate the historical map and separate synthetic targeting envelope.
         rpm = data["rpm_targeting"]

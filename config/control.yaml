@@ -38,3 +38,8 @@ rpm_targeting:
   speed_window_s: 1.0
   trim_interval_s: 2.0
   max_slope_rpm_s: 2.0
+
+# Mock command transport only. These times are not a live safety qualification.
+command_dispatch:
+  refresh_interval_s: 0.1
+  acknowledgement_budget_s: 0.05
