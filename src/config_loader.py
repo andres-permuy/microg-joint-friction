@@ -60,6 +60,13 @@ SCHEMAS = {
         },
         "tests": {"duration_s": NUMBER, "benchmark_frames": int},
     },
+    "analysis": {
+        "trajectory": {
+            "window_s": NUMBER, "min_samples": int,
+            "max_gap_s": NUMBER, "min_coverage_fraction": NUMBER,
+            "min_rpm": NUMBER,
+        },
+    },
     "control": {
         "simulation": {
             "duty_raw": int, "max_pwm_raw": int, "max_rpm": NUMBER,
@@ -283,6 +290,13 @@ def validate_config(name: str, data: dict) -> None:
         _positive(tests, tuple(tests), "testing.tests")
         if acquisition["temperature_frequency_hz"] > acquisition["imu_frequency_hz"]:
             raise ConfigError("testing.acquisition: temperature rate exceeds combined sensor polling rate")
+    elif name == "analysis":
+        trajectory = data["trajectory"]
+        _positive(trajectory, tuple(trajectory), "analysis.trajectory")
+        if (trajectory["min_samples"] < 3
+                or trajectory["max_gap_s"] >= trajectory["window_s"]
+                or not 0 < trajectory["min_coverage_fraction"] <= 1):
+            raise ConfigError("analysis.trajectory: invalid window coverage or gap")
     elif name == "control":
         simulation = data["simulation"]
         _positive(simulation, tuple(simulation), "control.simulation")
