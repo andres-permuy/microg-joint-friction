@@ -61,6 +61,13 @@ SCHEMAS = {
         "tests": {"duration_s": NUMBER, "benchmark_frames": int},
     },
     "analysis": {
+        "stribeck": {
+            "min_duration_s": NUMBER, "min_samples": int,
+            "min_speed_span_rpm": NUMBER, "max_coulomb_rad_s2": NUMBER,
+            "max_excess_rad_s2": NUMBER, "min_transition_rad_s": NUMBER,
+            "max_transition_rad_s": NUMBER, "integration_step_s": NUMBER,
+            "max_iterations": int, "min_relative_rmse_improvement": NUMBER,
+        },
         "friction": {
             "nominal_rotor_inertia_kg_m2": NUMBER, "min_duration_s": NUMBER,
             "min_samples": int, "min_speed_span_rpm": NUMBER,
@@ -300,6 +307,14 @@ def validate_config(name: str, data: dict) -> None:
         _positive(friction, tuple(friction), "analysis.friction")
         if friction["min_samples"] < 4:
             raise ConfigError("analysis.friction: at least four observations required")
+        stribeck = data["stribeck"]
+        _positive(stribeck, tuple(stribeck), "analysis.stribeck")
+        if (stribeck["min_samples"] < 7
+                or stribeck["min_transition_rad_s"] >= stribeck["max_transition_rad_s"]
+                or not 0.0001 <= stribeck["integration_step_s"] <= 0.02
+                or not 1 <= stribeck["max_iterations"] <= 500
+                or stribeck["min_relative_rmse_improvement"] >= 1):
+            raise ConfigError("analysis.stribeck: invalid numerical bounds or coverage")
         trajectory = data["trajectory"]
         _positive(trajectory, tuple(trajectory), "analysis.trajectory")
         if (trajectory["min_samples"] < 3
