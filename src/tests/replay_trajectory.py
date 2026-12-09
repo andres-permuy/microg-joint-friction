@@ -16,7 +16,7 @@ from src.config_loader import load_config, validate_config
 from src.trajectory import EncoderObservation, reconstruct, local_motion
 
 
-def replay_file(path: Path, hardware: dict, control: dict, analysis: dict) -> tuple[list[dict], list[dict]]:
+def replay_file(path: Path, hardware: dict, control: dict, analysis: dict, *, position_segments: list | None = None) -> tuple[list[dict], list[dict]]:
     """Retain all audit outcomes; derive moving curves only for complete indicators.
 
     Legacy records use nominal 2000 CPR. They cannot verify electrical passivity.
@@ -65,6 +65,8 @@ def replay_file(path: Path, hardware: dict, control: dict, analysis: dict) -> tu
             report["analysis_reason"] = "No moving observations above the provisional floor"
             continue
         points = reconstruct(moving,cpr,cfg["max_gap_s"])
+        if position_segments is not None:
+            position_segments.append((report, points))
         estimates = local_motion(points,analysis)
         retained = [e for e in estimates if e.omega_rad_s*60/(2*pi) >= cfg["min_rpm"]]
         report.update(fit_points=len(retained), segment_count=points[-1].segment+1,

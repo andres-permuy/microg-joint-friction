@@ -61,6 +61,11 @@ SCHEMAS = {
         "tests": {"duration_s": NUMBER, "benchmark_frames": int},
     },
     "analysis": {
+        "friction": {
+            "nominal_rotor_inertia_kg_m2": NUMBER, "min_duration_s": NUMBER,
+            "min_samples": int, "min_speed_span_rpm": NUMBER,
+            "max_viscous_per_s": NUMBER,
+        },
         "trajectory": {
             "window_s": NUMBER, "min_samples": int,
             "max_gap_s": NUMBER, "min_coverage_fraction": NUMBER,
@@ -291,6 +296,10 @@ def validate_config(name: str, data: dict) -> None:
         if acquisition["temperature_frequency_hz"] > acquisition["imu_frequency_hz"]:
             raise ConfigError("testing.acquisition: temperature rate exceeds combined sensor polling rate")
     elif name == "analysis":
+        friction = data["friction"]
+        _positive(friction, tuple(friction), "analysis.friction")
+        if friction["min_samples"] < 4:
+            raise ConfigError("analysis.friction: at least four observations required")
         trajectory = data["trajectory"]
         _positive(trajectory, tuple(trajectory), "analysis.trajectory")
         if (trajectory["min_samples"] < 3

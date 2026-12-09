@@ -5,7 +5,8 @@ motor:
   current_offset_a: null
   current_gain: null
   torque_constant_nm_per_a: null
-  flywheel_inertia_kg_m2: null
+  # Alex, 2026-12-09: external assembly estimate; shaft-axis and CAD units pending confirmation.
+  flywheel_inertia_kg_m2: 0.00022
 
 imu:
   accelerometer_bias_g: null      # [x, y, z]
