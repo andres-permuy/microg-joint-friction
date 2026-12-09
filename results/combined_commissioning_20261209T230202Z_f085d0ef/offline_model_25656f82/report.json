@@ -1,0 +1,102 @@
+{
+  "source_outcome": "fault",
+  "passive_coast_verified": false,
+  "cpr_calibrated": false,
+  "inertia_provisional": true,
+  "accepted_scientific_trial": false,
+  "analysis_scope": "exploratory forward prefix; not a qualified friction measurement",
+  "release_audit": {
+    "outcome": "rejected",
+    "reason": "Gap or nonmonotonic row time",
+    "release_row_count": 50,
+    "audited_duration_s": 0.4899649880007928,
+    "first_zero_pwm_s": 0.1499711529995693,
+    "coast_candidate_s": 0.24997425450055744,
+    "coast_candidate_rpm": 43.98,
+    "standstill_observed_s": null,
+    "standstill_confirmed_s": null,
+    "fresh_electrical_rows": 49,
+    "last_rpm": -15.06,
+    "last_pwm_raw": 0,
+    "first_negative_speed_rpm": null,
+    "first_negative_speed_s": null,
+    "passive_coast_verified": false,
+    "latched_fault_at_capture": true
+  },
+  "model": null,
+  "plateau": {
+    "state": "settle",
+    "reason": "Awaiting full speed window",
+    "mean_rpm": null,
+    "sd_rpm": null,
+    "slope_rpm_s": null,
+    "window_span_s": 0.5197101650001059,
+    "window_samples": 53,
+    "measurement_start_s": null,
+    "measurement_end_s": null
+  },
+  "fault_latched": true,
+  "reported_standstill_verified": false,
+  "terminal_reversal": null,
+  "prefix_samples": 0,
+  "prefix_duration_s": 0,
+  "reason": "No continuous qualified forward prefix",
+  "configuration_provenance": "captured config snapshot",
+  "source_sha256": "3484e886876538ce205a3839dbe533b25324651831238d7e255cbf483b169bff",
+  "source_file": "combined.csv",
+  "analysis_config": {
+    "trajectory": {
+      "window_s": 0.15,
+      "min_samples": 7,
+      "max_gap_s": 0.04,
+      "min_coverage_fraction": 0.8,
+      "min_rpm": 5.0
+    },
+    "friction": {
+      "nominal_rotor_inertia_kg_m2": 7.06155e-06,
+      "min_duration_s": 0.5,
+      "min_samples": 30,
+      "min_speed_span_rpm": 10.0,
+      "max_viscous_per_s": 20.0
+    },
+    "stribeck": {
+      "min_duration_s": 1.0,
+      "min_samples": 60,
+      "min_speed_span_rpm": 20.0,
+      "max_coulomb_rad_s2": 1000.0,
+      "max_excess_rad_s2": 1000.0,
+      "min_transition_rad_s": 0.1,
+      "max_transition_rad_s": 100.0,
+      "integration_step_s": 0.005,
+      "max_iterations": 80,
+      "min_relative_rmse_improvement": 0.05
+    }
+  },
+  "calibration_config": {
+    "motor": {
+      "counts_per_revolution": null,
+      "current_offset_a": null,
+      "current_gain": null,
+      "torque_constant_nm_per_a": null,
+      "flywheel_inertia_kg_m2": 0.00022
+    },
+    "imu": {
+      "accelerometer_bias_g": null,
+      "gyroscope_bias_deg_s": [
+        -0.97290375,
+        -3.59988125,
+        -0.05994916666666667
+      ],
+      "shaft_axis_imu": null,
+      "fixture_zero_specific_force_g": [
+        0.009160065,
+        -0.009628341666666667,
+        -1.0028343066666667
+      ]
+    },
+    "thermistor": {
+      "fixed_resistance_ohm": null,
+      "temperature_offset_c": null
+    }
+  }
+}
