@@ -1,0 +1,54 @@
+{
+  "duty_summary": [],
+  "release_start": null,
+  "outcome": "fault",
+  "reason": "Fault: controller status 0x23050000",
+  "mode": "live",
+  "final_idle_verified": false,
+  "fault_zero_ack": null,
+  "breakaway_screen": null,
+  "plateau_screen": null,
+  "frames": 1,
+  "missed_slots": 0,
+  "peak_abs_reported_rpm": 0.0,
+  "peak_abs_rolling_rpm": 0,
+  "current_min_A": 0.0,
+  "current_max_A": 0.0,
+  "voltage_min_V": 24.2,
+  "voltage_max_V": 24.2,
+  "coast_screen": {
+    "moving_samples": 0,
+    "duration_s": 0,
+    "speed_span_rpm": 0,
+    "baseline_length_screen": false,
+    "stribeck_length_screen": false,
+    "passive_coast_verified": false,
+    "screen_only": true
+  },
+  "nominal_cpr": 2000,
+  "target_release_rpm": 80,
+  "max_drive_s": 2.5,
+  "max_duty_percent": 5,
+  "speed_trip_rpm": 150.0,
+  "current_cutoffs_A": [
+    -0.99,
+    1.78
+  ],
+  "early_current_trip_A": [
+    -0.8,
+    1.6
+  ],
+  "voltage_window_V": [
+    21.7,
+    24.4
+  ],
+  "current_calibrated": false,
+  "hold_mode": false,
+  "operator_orientation_deg": 0.0,
+  "operator_bench_qualified": true,
+  "sdk": "2.0.10",
+  "port": "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00",
+  "address": 128,
+  "raw_events": "events.jsonl",
+  "timestamp_semantics": "host monotonic transaction windows; not sensor sampling timestamps"
+}

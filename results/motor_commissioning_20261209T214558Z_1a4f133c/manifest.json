@@ -1,0 +1,12 @@
+{
+  "outcome": "fault",
+  "reason": "Fault('could not open controller')",
+  "final_idle_verified": false,
+  "operator_orientation_deg": 0.0,
+  "operator_bench_qualified": true,
+  "sdk": "2.0.10",
+  "port": "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00",
+  "address": 128,
+  "raw_events": "events.jsonl",
+  "timestamp_semantics": "host monotonic transaction windows; not sensor sampling timestamps"
+}

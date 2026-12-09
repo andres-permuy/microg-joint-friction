@@ -1,0 +1,16 @@
+{"kind": "start", "host_ns": 281690248504, "mode": "live", "orientation_deg": 0.0, "bench_qualified": true, "utc": "2026-12-09T21:47:19.348372+00:00"}
+{"kind": "read", "host_ns": 281691890026, "method": "ReadVersion", "start_s": 281.690463475, "end_s": 281.691882285, "reply": [true, "USB Roboclaw 2x7A v4.4.9\n"]}
+{"kind": "read", "host_ns": 281692596181, "method": "ReadM1MaxCurrent", "start_s": 281.692027401, "end_s": 281.692592143, "reply": [1, 178, 199]}
+{"kind": "read", "host_ns": 281693019751, "method": "GetPWMIdle", "start_s": 281.692679498, "end_s": 281.693015918, "reply": [true, 0.0, false, 1.0, false]}
+{"kind": "read", "host_ns": 281693372967, "method": "GetTimeout", "start_s": 281.69310068, "end_s": 281.693369708, "reply": [true, 1.0]}
+{"kind": "read", "host_ns": 281693882671, "method": "ReadMinMaxMainVoltages", "start_s": 281.693439322, "end_s": 281.693879448, "reply": [1, 207, 244, 0]}
+{"kind": "read", "host_ns": 281694221183, "method": "ReadEncoderModes", "start_s": 281.69394534, "end_s": 281.694217701, "reply": [1, 0, 0]}
+{"kind": "read", "host_ns": 281694711978, "method": "ReadPinFunctions", "start_s": 281.694295889, "end_s": 281.694708589, "reply": [1, 0, 0, 20, 0, 0]}
+{"kind": "read", "host_ns": 281695104325, "method": "ReadEncM1", "start_s": 281.69478711, "end_s": 281.695100436, "reply": [1, 0, 128]}
+{"kind": "read", "host_ns": 281695855778, "method": "ReadSpeedM1", "start_s": 281.695180883, "end_s": 281.695852259, "reply": [1, 0, 0]}
+{"kind": "read", "host_ns": 281696230310, "method": "ReadPWMs", "start_s": 281.695924577, "end_s": 281.696226643, "reply": [true, 0, 0]}
+{"kind": "read", "host_ns": 281696678437, "method": "ReadCurrents", "start_s": 281.696311257, "end_s": 281.696675196, "reply": [true, 0, 0]}
+{"kind": "read", "host_ns": 281697032542, "method": "ReadMainBatteryVoltage", "start_s": 281.696741457, "end_s": 281.697029245, "reply": [1, 242]}
+{"kind": "read", "host_ns": 281697374276, "method": "ReadError", "start_s": 281.697102544, "end_s": 281.69737098, "reply": [1, 587530240]}
+{"kind": "frame", "host_ns": 281697490910, "phase": "PREFLIGHT", "time_s": 0.0047596779999707906, "frame_start_s": 281.694780758, "frame_end_s": 281.697436556, "encoder_time_s": 281.694943773, "encoder_raw": 0, "encoder_status_raw": 128, "encoder_count": 0, "unwrapped_count": 0, "delta_count": 0, "actual_dt_s": null, "calculated_rpm": null, "rolling_rpm": null, "speed_raw": 0, "speed_status_raw": 0, "reported_rpm": 0.0, "speed_time_s": 281.695516571, "command_raw": 0, "commanded_duty_percent": 0.0, "reported_pwm": 0, "pwm_m2": 0, "pwm_time_s": 281.69607561, "current_raw_ca": 0, "current_m2_raw_ca": 0, "current_A": 0.0, "current_time_s": 281.6964932265, "voltage_raw_dv": 242, "voltage_V": 24.2, "voltage_time_s": 281.696885351, "status_raw": 587530240, "status_time_s": 281.697236762}
+{"kind": "fault", "host_ns": 281697608673, "reason": "Fault: controller status 0x23050000", "zero_ack": null}

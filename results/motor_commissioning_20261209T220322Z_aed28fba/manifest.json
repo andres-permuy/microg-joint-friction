@@ -1,0 +1,103 @@
+{
+  "duty_summary": [
+    {
+      "requested_duty_percent": 3,
+      "drive_frames": 250,
+      "full_pwm_frames": 235,
+      "net_encoder_counts": 5364,
+      "peak_reported_rpm": 92.07,
+      "full_pwm_current_mean_A": -0.642127659574468,
+      "full_pwm_current_min_A": -0.68,
+      "full_pwm_current_max_A": -0.6
+    }
+  ],
+  "release_start": {
+    "phase": "DRIVE",
+    "time_s": 2.855224653500045,
+    "frame_start_s": 1247.995074017,
+    "frame_end_s": 1247.998326461,
+    "encoder_time_s": 1247.9953221335,
+    "encoder_raw": 8139,
+    "encoder_status_raw": 128,
+    "encoder_count": 8139,
+    "unwrapped_count": 8139,
+    "delta_count": 30,
+    "actual_dt_s": 0.010004141499848629,
+    "calculated_rpm": 89.96274193179073,
+    "rolling_rpm": 91.46648987931142,
+    "speed_raw": 3058,
+    "speed_status_raw": 0,
+    "reported_rpm": 91.74,
+    "speed_time_s": 1247.9959275485,
+    "command_raw": 983,
+    "commanded_duty_percent": 2.999969481490524,
+    "reported_pwm": 983,
+    "pwm_m2": 0,
+    "pwm_time_s": 1247.996475984,
+    "current_raw_ca": -64,
+    "current_m2_raw_ca": 0,
+    "current_A": -0.64,
+    "current_time_s": 1247.997026595,
+    "voltage_raw_dv": 242,
+    "voltage_V": 24.2,
+    "voltage_time_s": 1247.9975753075,
+    "status_raw": 33554432,
+    "status_time_s": 1247.9980404475
+  },
+  "outcome": "fault",
+  "reason": "Fault: unexpected reversal",
+  "mode": "live",
+  "final_idle_verified": false,
+  "fault_zero_ack": true,
+  "breakaway_screen": {
+    "time_s": 0.5552278395000485,
+    "command_raw": 983,
+    "reported_pwm": 983,
+    "displacement_counts": 21,
+    "rolling_rpm": 5.181381862364816
+  },
+  "plateau_screen": null,
+  "frames": 379,
+  "missed_slots": 0,
+  "peak_abs_reported_rpm": 92.07,
+  "peak_abs_rolling_rpm": 93.70812247529645,
+  "current_min_A": -0.68,
+  "current_max_A": 0.0,
+  "voltage_min_V": 24.1,
+  "voltage_max_V": 24.2,
+  "coast_screen": {
+    "moving_samples": 65,
+    "duration_s": 0.6398292629999105,
+    "speed_span_rpm": 61.44257826019134,
+    "baseline_length_screen": true,
+    "stribeck_length_screen": false,
+    "passive_coast_verified": false,
+    "screen_only": true
+  },
+  "nominal_cpr": 2000,
+  "target_release_rpm": 100,
+  "max_drive_s": 2.5,
+  "max_duty_percent": 5,
+  "speed_trip_rpm": 150.0,
+  "current_cutoffs_A": [
+    -0.99,
+    1.78
+  ],
+  "early_current_trip_A": [
+    -0.8,
+    1.6
+  ],
+  "voltage_window_V": [
+    21.7,
+    24.4
+  ],
+  "current_calibrated": false,
+  "hold_mode": false,
+  "operator_orientation_deg": 0.0,
+  "operator_bench_qualified": true,
+  "sdk": "2.0.10",
+  "port": "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00",
+  "address": 128,
+  "raw_events": "events.jsonl",
+  "timestamp_semantics": "host monotonic transaction windows; not sensor sampling timestamps"
+}

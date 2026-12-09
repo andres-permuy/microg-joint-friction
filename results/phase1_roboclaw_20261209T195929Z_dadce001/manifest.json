@@ -1,0 +1,168 @@
+{
+  "device": "roboclaw",
+  "requested_frames": 100,
+  "hardware": {
+    "roboclaw": {
+      "port": "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00",
+      "address": 128,
+      "baud_rate": 38400,
+      "expected_firmware": "USB Roboclaw 2x7A v4.4.9",
+      "motor_channel": 1,
+      "expected_m1_current_limits_ca": [
+        178,
+        199
+      ],
+      "expected_main_voltage_limits_dv": [
+        207,
+        244,
+        0
+      ],
+      "expected_pwm_idle": [
+        0.0,
+        false,
+        1.0,
+        false
+      ],
+      "expected_timeout_s": 1.0,
+      "expected_encoder_modes": [
+        0,
+        0
+      ],
+      "expected_pin_functions": [
+        0,
+        0,
+        20,
+        0,
+        0
+      ],
+      "expected_idle_status": 50331648
+    },
+    "motor": {
+      "manufacturer": "Pittman",
+      "model": "9236S009-SP",
+      "nominal_voltage_v": 24.0,
+      "nominal_current_a": 1.8,
+      "nominal_torque_constant_nm_per_a": 0.04583,
+      "nominal_counts_per_revolution": 2000
+    },
+    "teensy": {
+      "usb_vid": 5824,
+      "usb_pid": 1155,
+      "baud_rate": 115200,
+      "serial_timeout_s": 2.0
+    },
+    "imu": {
+      "accelerometer_scale_g_per_count": 6.1e-05,
+      "gyroscope_scale_deg_s_per_count": 0.00875,
+      "configured_odr_hz": 104
+    },
+    "fixture": {
+      "nominal_angles_deg": [
+        0,
+        30,
+        60,
+        90
+      ],
+      "match_tolerance_deg": 2.0,
+      "min_specific_force_g": 0.95,
+      "max_specific_force_g": 1.05
+    },
+    "thermistor": {
+      "adc_resolution_bits": 12,
+      "nominal_resistance_ohm": 10000,
+      "fixed_resistance_ohm": 10000,
+      "nominal_temperature_c": 25.0,
+      "beta_k": 3988
+    },
+    "safety": {
+      "allow_motor_motion": false,
+      "motor_current_limit_a": 1.78,
+      "regen_current_limit_a": 0.99,
+      "min_bus_voltage_v": 21.7,
+      "max_bus_voltage_v": 24.4,
+      "idle_current_tolerance_a": 0.05,
+      "max_telemetry_gap_s": 0.25
+    }
+  },
+  "testing": {
+    "acquisition": {
+      "motor_frequency_hz": 100,
+      "imu_frequency_hz": 100,
+      "temperature_frequency_hz": 10,
+      "display_frequency_hz": 2
+    },
+    "tests": {
+      "duration_s": 10.0,
+      "benchmark_frames": 1000
+    }
+  },
+  "calibration": {
+    "motor": {
+      "counts_per_revolution": null,
+      "current_offset_a": null,
+      "current_gain": null,
+      "torque_constant_nm_per_a": null,
+      "flywheel_inertia_kg_m2": 0.00022
+    },
+    "imu": {
+      "accelerometer_bias_g": null,
+      "gyroscope_bias_deg_s": [
+        -0.97290375,
+        -3.59988125,
+        -0.05994916666666667
+      ],
+      "shaft_axis_imu": null,
+      "fixture_zero_specific_force_g": [
+        0.009160065,
+        -0.009628341666666667,
+        -1.0028343066666667
+      ]
+    },
+    "thermistor": {
+      "fixed_resistance_ohm": null,
+      "temperature_offset_c": null
+    }
+  },
+  "outcome": "pass",
+  "created_utc": "2026-12-09T19:59:29.739124+00:00",
+  "git_commit": "17569e7b9a1ad776e5051ff8030cb9bdcaef9fc9",
+  "git_status": "?? results/phase1_roboclaw_20261209T193952Z_645c8880/\n?? results/phase1_roboclaw_20261209T195907Z_e054aebc/\n?? results/phase1_roboclaw_20261209T195911Z_033deb0b/",
+  "readback": {
+    "expected_firmware": "USB Roboclaw 2x7A v4.4.9",
+    "expected_m1_current_limits_ca": [
+      178,
+      199
+    ],
+    "expected_main_voltage_limits_dv": [
+      207,
+      244,
+      0
+    ],
+    "expected_pwm_idle": [
+      0.0,
+      false,
+      1.0,
+      false
+    ],
+    "expected_timeout_s": 1.0,
+    "expected_encoder_modes": [
+      0,
+      0
+    ],
+    "expected_pin_functions": [
+      0,
+      0,
+      20,
+      0,
+      0
+    ]
+  },
+  "completed_frames": 100,
+  "timing": {
+    "elapsed_s": 0.2416802,
+    "effective_frames_per_s": 413.76993233206525,
+    "mean_frame_ms": 2.19027706,
+    "p99_frame_ms": 2.822252,
+    "max_frame_ms": 3.066973
+  }
+}
