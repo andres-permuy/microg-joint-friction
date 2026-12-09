@@ -1,10 +1,12 @@
 """Offline trial state machine. No SDK commands, USB connections or actuation."""
 
+from copy import deepcopy
 from dataclasses import dataclass
 from enum import Enum
 
 from src.roboclaw_interface import MotorFrame, RoboClawInterface
 from src.safety import MotorSafety, SafetyViolation
+from src.rpm_targeting import RpmTargeter
 
 
 class TrialState(str, Enum):
@@ -25,13 +27,15 @@ class TrialDecision:
     state: TrialState
     simulated_duty_raw: int
     reason: str
+    mean_rpm: float | None = None
+    slope_rpm_s: float | None = None
 
 
 class MotorTrial:
     """Evaluate the Phase 5A lifecycle using synthetic or recorded frames only."""
 
     def __init__(self, hardware: dict, calibration: dict, control: dict,
-                 configuration_readback: dict):
+                 configuration_readback: dict, *, target_rpm: float | None = None):
         """Construct a new, non-rearmable simulated trial.
 
         Args:
@@ -39,11 +43,22 @@ class MotorTrial:
             calibration: Measurement calibration configuration.
             control: Simulation-only parameters.
             configuration_readback: Actual or synthetic controller settings mapping.
+            target_rpm: Optional RPM target for a synthetic feedback trial.
 
         Raises:
             RuntimeError: If the configuration does not match the expected baseline.
         """
+        # Preserve the fixed-duty defaults; apply the separate envelope only to RPM trials.
         self.safety = MotorSafety(hardware, calibration, control)
+        self.targeter = None
+        if target_rpm is not None:
+            self.targeter = RpmTargeter(control, self.safety.telemetry.cpr, target_rpm)
+            control = deepcopy(control)
+            rpm = control["rpm_targeting"]
+            control["simulation"].update(max_pwm_raw=rpm["simulation_max_pwm_raw"],
+                                         max_rpm=rpm["simulation_max_rpm"],
+                                         drive_duration_s=rpm["simulation_drive_duration_s"])
+            self.safety = MotorSafety(hardware, calibration, control)
         # Reuse the established baseline checker; do not open its connection.
         RoboClawInterface(hardware).require_configuration(configuration_readback)
         self.settings = dict(control["simulation"])
@@ -70,7 +85,9 @@ class MotorTrial:
         self._dwell_start_ns = None
         if state == TrialState.FAULT:
             self._fault_reason = reason
-        duty = self.settings["duty_raw"] if state == TrialState.DRIVE else 0
+        duty = 0
+        if state == TrialState.DRIVE:
+            duty = self.targeter.duty_raw if self.targeter else self.settings["duty_raw"]
         return TrialDecision(state, duty, reason)
 
     def step(self, frame: MotorFrame | None, now_ns: int, *,
@@ -123,6 +140,15 @@ class MotorTrial:
         elif self.state == TrialState.DRIVE:
             if release_requested or elapsed >= self.settings["drive_duration_s"]:
                 return self._transition(TrialState.RELEASE, now_ns, "Zero simulated duty requested")
+            if self.targeter is not None:
+                try:
+                    # The preceding safety check accepts only forward controller speed.
+                    rpm = frame.speed_raw * 60 / self.safety.telemetry.cpr
+                    decision = self.targeter.update(rpm, frame.host_end_ns)
+                except ValueError as exc:
+                    return self._transition(TrialState.FAULT, now_ns, str(exc))
+                return TrialDecision(self.state, decision.duty_raw, decision.reason,
+                                     decision.mean_rpm, decision.slope_rpm_s)
             return TrialDecision(self.state, self.settings["duty_raw"], "Simulated drive")
         elif self.state == TrialState.RELEASE:
             if elapsed >= self.settings["release_timeout_s"]:

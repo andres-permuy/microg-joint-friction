@@ -67,6 +67,15 @@ SCHEMAS = {
             "release_timeout_s": NUMBER, "coast_timeout_s": NUMBER,
             "freewheel_dwell_s": NUMBER, "stationary_dwell_s": NUMBER,
         },
+        "rpm_targeting": {
+            "historical_cpr": int, "calibration_points": list,
+            "simulation_max_pwm_raw": int, "simulation_max_rpm": NUMBER,
+            "simulation_drive_duration_s": NUMBER, "default_target_rpm": NUMBER,
+            "target_abs_rpm": NUMBER, "target_rel_percent": NUMBER,
+            "trim_gain_percent_per_rpm": NUMBER, "max_trim_percent": NUMBER,
+            "speed_window_s": NUMBER, "trim_interval_s": NUMBER,
+            "max_slope_rpm_s": NUMBER,
+        },
     },
     "calibration": {
         "motor": {
@@ -224,7 +233,7 @@ def _validate_hardware(data: dict) -> None:
     if not 0 < fixture["min_specific_force_g"] < 1 < fixture["max_specific_force_g"]:
         raise ConfigError("hardware.fixture: force window must contain 1 g")
 
-    # The physical interface is read-only through Phase 5A; YAML cannot authorize motion.
+    # The physical interface is read-only through Phase 5B; YAML cannot authorize motion.
     if safety["allow_motor_motion"]:
         raise ConfigError("hardware.safety.allow_motor_motion must remain false until physical actuation is qualified")
     _positive(safety, ("motor_current_limit_a", "regen_current_limit_a",
@@ -274,6 +283,28 @@ def validate_config(name: str, data: dict) -> None:
                 or simulation["release_timeout_s"] <= simulation["freewheel_dwell_s"]
                 or simulation["coast_timeout_s"] <= simulation["stationary_dwell_s"]):
             raise ConfigError("control.simulation: timeout must exceed corresponding dwell")
+
+        # Validate the historical map and separate synthetic targeting envelope.
+        rpm = data["rpm_targeting"]
+        _positive(rpm, tuple(key for key in rpm if key != "calibration_points"),
+                  "control.rpm_targeting")
+        points = rpm["calibration_points"]
+        if (len(points) < 2 or any(type(p) is not list or len(p) != 2
+                or any(type(v) not in NUMBER or not math.isfinite(v) for v in p)
+                or not 0 < p[0] <= 100 or p[1] <= 0 for p in points)
+                or any(b[0] <= a[0] or b[1] <= a[1] for a, b in zip(points, points[1:]))):
+            raise ConfigError("control.rpm_targeting: expected increasing duty/RPM pairs")
+        if not simulation["duty_raw"] <= rpm["simulation_max_pwm_raw"] <= 32767:
+            raise ConfigError("control.rpm_targeting: invalid synthetic PWM ceiling")
+        if rpm["trim_interval_s"] < rpm["speed_window_s"]:
+            raise ConfigError("control.rpm_targeting: trim interval shorter than observation window")
+        if rpm["simulation_drive_duration_s"] <= rpm["trim_interval_s"]:
+            raise ConfigError("control.rpm_targeting: drive duration must allow a trim evaluation")
+        if (rpm["target_rel_percent"] >= 100 or rpm["max_trim_percent"] > 100
+                or rpm["default_target_rpm"] + max(rpm["target_abs_rpm"],
+                rpm["default_target_rpm"] * rpm["target_rel_percent"] / 100)
+                >= rpm["simulation_max_rpm"]):
+            raise ConfigError("control.rpm_targeting: invalid target tolerance or trim")
     elif name == "calibration":
         _positive(data["motor"], ("counts_per_revolution", "torque_constant_nm_per_a",
                                  "flywheel_inertia_kg_m2"), "calibration.motor")
