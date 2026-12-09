@@ -1,0 +1,76 @@
+BasicMicro SDK: 2.0.10
+Port: /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00
+Address: 0x80
+Baud rate: 38400
+
+INITIAL STATUS: (1, 50331648)
+Initial status hex: 0x3000000
+
+=== CONTROLLER IDENTIFICATION ===
+ReadVersion                    (True, 'USB Roboclaw 2x7A v4.4.9\n')
+GetConfig                      (1, 99)
+
+=== MOTOR AND REGEN CURRENT LIMITS ===
+ReadM1MaxCurrent               (1, 178, 199)
+ReadM2MaxCurrent               (1, 1499, 1499)
+
+=== VOLTAGE LIMITS ===
+ReadMinMaxMainVoltages         (1, 207, 244, 0)
+ReadMinMaxLogicVoltages        (1, 54, 328)
+
+=== MOTOR BEHAVIOR ===
+GetPWMIdle                     (True, 0.0, False, 1.0, False)
+GetTimeout                     (True, 1.0)
+GetDefaultAccel                NOT AVAILABLE
+GetDefaultSpeeds               (1, 32767, 32767)
+
+=== ENCODER AND PIN CONFIGURATION ===
+ReadEncoderModes               (1, 0, 0)
+ReadPinFunctions               (1, 0, 0, 20, 0, 0)
+GetEncStatus                   (1, 130, 128)
+GetDeadBand                    NOT AVAILABLE
+
+=== VELOCITY CONTROLLER ===
+ReadM1VelocityPID              (True, 0.0, 0.0, 0.0, 0)
+ReadM2VelocityPID              (True, 0.0, 0.0, 0.0, 0)
+GetSpeedErrorLimit             (1, 0, 0)
+
+=== POSITION CONTROLLER ===
+ReadM1PositionPID              (True, 0.0, 0.0, 0.0, 0, 0, 0, 0)
+ReadM2PositionPID              (True, 0.0, 0.0, 0.0, 0, 0, 0, 0)
+GetPositionErrorLimit          NOT AVAILABLE
+
+=== LIVE TELEMETRY ===
+ReadMainBatteryVoltage         (1, 242)
+ReadLogicBatteryVoltage        (1, 0)
+ReadTemp                       (1, 240)
+ReadEncM1                      (1, 4294954954, 130)
+ReadSpeedM1                    (1, 0, 1)
+ReadISpeedM1                   (1, 0, 1)
+ReadPWMs                       (True, 0, 0)
+ReadCurrents                   (True, 0, 0)
+GetStatus                      (1, 8765872, 50331648, 241, 240, 242, 0, 0, 0, 0, 0, 4294954954, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+=== OPTIONAL DIAGNOSTICS ===
+Read failed after 2 attempts: address=0x80, cmd=0x95
+ReadPWMMode                    PacketTimeoutError: Timeout reading from address 0x80, cmd 0x95 after 2 attempts
+
+FINAL STATUS: (1, 50331648)
+Final status hex: 0x3000000
+
+=== EXPECTED CONFIGURATION ===
+port                                /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00
+address                             128
+baud_rate                           38400
+expected_firmware                   USB Roboclaw 2x7A v4.4.9
+motor_channel                       1
+expected_m1_current_limits_ca       [178, 199]
+expected_main_voltage_limits_dv     [207, 244, 0]
+expected_pwm_idle                   [0.0, False, 1.0, False]
+expected_timeout_s                  1.0
+expected_encoder_modes              [0, 0]
+expected_pin_functions              [0, 0, 20, 0, 0]
+expected_idle_status                50331648
+
+Configuration audit complete.
+No motor commands or configuration writes issued.

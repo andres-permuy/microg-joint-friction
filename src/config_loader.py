@@ -60,6 +60,14 @@ SCHEMAS = {
         },
         "tests": {"duration_s": NUMBER, "benchmark_frames": int},
     },
+    "control": {
+        "simulation": {
+            "duty_raw": int, "max_pwm_raw": int, "max_rpm": NUMBER,
+            "preflight_timeout_s": NUMBER, "drive_duration_s": NUMBER,
+            "release_timeout_s": NUMBER, "coast_timeout_s": NUMBER,
+            "freewheel_dwell_s": NUMBER, "stationary_dwell_s": NUMBER,
+        },
+    },
     "calibration": {
         "motor": {
             "counts_per_revolution": (int, type(None)),
@@ -216,9 +224,9 @@ def _validate_hardware(data: dict) -> None:
     if not 0 < fixture["min_specific_force_g"] < 1 < fixture["max_specific_force_g"]:
         raise ConfigError("hardware.fixture: force window must contain 1 g")
 
-    # Phase 0 is read-only; YAML cannot authorize motor movement.
+    # The physical interface is read-only through Phase 5A; YAML cannot authorize motion.
     if safety["allow_motor_motion"]:
-        raise ConfigError("hardware.safety.allow_motor_motion must remain false in Phase 0")
+        raise ConfigError("hardware.safety.allow_motor_motion must remain false until physical actuation is qualified")
     _positive(safety, ("motor_current_limit_a", "regen_current_limit_a",
                        "min_bus_voltage_v", "max_bus_voltage_v", "idle_current_tolerance_a",
                        "max_telemetry_gap_s"), "hardware.safety")
@@ -257,6 +265,15 @@ def validate_config(name: str, data: dict) -> None:
         _positive(tests, tuple(tests), "testing.tests")
         if acquisition["temperature_frequency_hz"] > acquisition["imu_frequency_hz"]:
             raise ConfigError("testing.acquisition: temperature rate exceeds combined sensor polling rate")
+    elif name == "control":
+        simulation = data["simulation"]
+        _positive(simulation, tuple(simulation), "control.simulation")
+        if not 0 < simulation["duty_raw"] <= simulation["max_pwm_raw"] <= 32767:
+            raise ConfigError("control.simulation: invalid raw duty bounds")
+        if (simulation["preflight_timeout_s"] <= simulation["stationary_dwell_s"]
+                or simulation["release_timeout_s"] <= simulation["freewheel_dwell_s"]
+                or simulation["coast_timeout_s"] <= simulation["stationary_dwell_s"]):
+            raise ConfigError("control.simulation: timeout must exceed corresponding dwell")
     elif name == "calibration":
         _positive(data["motor"], ("counts_per_revolution", "torque_constant_nm_per_a",
                                  "flywheel_inertia_kg_m2"), "calibration.motor")

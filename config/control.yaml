@@ -1,0 +1,13 @@
+# Synthetic test parameters ONLY. These do not establish a qualified speed,
+# duty, stopping time, or energy envelope for the physical apparatus.
+# There is deliberately no live actuation configuration in Phase 5A.
+simulation:
+  duty_raw: 655
+  max_pwm_raw: 1000
+  max_rpm: 300.0
+  preflight_timeout_s: 2.0
+  drive_duration_s: 1.0
+  release_timeout_s: 2.0
+  coast_timeout_s: 5.0
+  freewheel_dwell_s: 0.1
+  stationary_dwell_s: 0.3
