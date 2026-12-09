@@ -277,21 +277,41 @@ def preflight(c, args):
                         ('Pin functions', pin_functions), ('Initial telemetry', safety),
                         ('Initial speed', initial_speed)]:
         print(f'{name}: {value}')
+    global MAX_CURRENT, ACTIVE_REGEN_CUTOFF, MIN_VOLTAGE, MAX_VOLTAGE
     issues = []
+    config_issues = []
     for name, actual, expected in [
         ('firmware', firmware[0].strip(), 'USB Roboclaw 2x7A v4.4.9'),
-        ('current limits', tuple(limits), EXPECTED_CURRENT_LIMITS),
         ('M1 idle configuration', tuple(idle[:2]), (0.0, False)),
         ('communication timeout', tuple(timeout), (1.0,)),
-        ('voltage limits', tuple(voltage_limits), EXPECTED_VOLTAGE_LIMITS),
         ('encoder modes', tuple(encoder_modes), (0, 0)),
         ('pin functions', tuple(pin_functions), (0, 0, 20, 0, 0)),
         ('idle status', safety['status'], IDLE_MASK),
         ('initial PWM', safety['pwm'], 0), ('initial speed', initial_speed, 0)]:
         if actual != expected:
-            issues.append(f'{name}: actual={actual!r}, expected={expected!r}')
-    if limits[0] == 0:
-        issues.append('M1 maximum current readback is zero')
+            message = f'{name}: actual={actual!r}, expected={expected!r}'
+            if name in ('idle status', 'initial PWM', 'initial speed'):
+                issues.append(message)
+            else:
+                config_issues.append(message)
+    # Motion Studio owns configuration; never increase software limits
+    # beyond either the conservative baseline or actual hardware readbacks.
+    if len(limits) < 2 or limits[0] <= 0 or limits[1] <= 0:
+        config_issues.append('Invalid or zero hardware current limit')
+    else:
+        MAX_CURRENT = min(MAX_CURRENT, limits[0] / 100)
+        ACTIVE_REGEN_CUTOFF = min(ACTIVE_REGEN_CUTOFF, limits[1] / 100)
+    if len(voltage_limits) < 2 or not 0 < voltage_limits[0] < voltage_limits[1]:
+        config_issues.append('Invalid hardware voltage limits')
+    else:
+        MIN_VOLTAGE = max(MIN_VOLTAGE, voltage_limits[0] / 10)
+        MAX_VOLTAGE = min(MAX_VOLTAGE, voltage_limits[1] / 10)
+        if MIN_VOLTAGE >= MAX_VOLTAGE:
+            config_issues.append('No valid operating voltage window')
+    for issue in config_issues:
+        print('CONFIGURATION WARNING:', issue)
+    if args.run:
+        issues.extend(config_issues)
     if abs(safety['current']) > 0.05:
         issues.append('Unexpected initial current')
     try:
@@ -305,6 +325,7 @@ def preflight(c, args):
         raise SystemExit(1)
     print(f'Requested current targets: motor={TARGET_MOTOR_CURRENT:.2f} A, regen={TARGET_REGEN_CURRENT:.2f} A')
     print(f'Active software cutoffs: +{MAX_CURRENT:.2f} A / -{ACTIVE_REGEN_CUTOFF:.2f} A')
+    print(f'Active voltage window: {MIN_VOLTAGE:.1f}–{MAX_VOLTAGE:.1f} V')
     hardware_max = voltage_limits[1] / 10
     if safety['voltage'] > hardware_max:
         print(f'WARNING: measured bus {safety["voltage"]:.1f} V exceeds configured hardware maximum {hardware_max:.1f} V.')
@@ -312,7 +333,7 @@ def preflight(c, args):
             raise SystemExit('POWERED PREFLIGHT BLOCKED: resolve bus voltage/configuration mismatch; no motor commands sent.')
         print('Read-only configuration check passed; powered preflight is not qualified.')
     else:
-        print('\nPREFLIGHT PASSED')
+        print('\nREAD-ONLY PREFLIGHT PASSED; powered configuration not verified.' if config_issues else '\nPREFLIGHT PASSED')
     print(f'Duty: {args.duty}% | duration: {args.duration}s | CPR: {args.cpr}')
     print(f'Raw duty: {round(args.duty / 100 * 32767)} | speed ceiling: {args.max_speed} counts/s')
     print(f'Sample interval: {SAMPLE_INTERVAL}s | display interval: {DISPLAY_INTERVAL}s')
