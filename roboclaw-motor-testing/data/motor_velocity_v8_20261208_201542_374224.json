@@ -1,0 +1,42 @@
+{
+  "outcome": "session_ended",
+  "shutdown_verified": null,
+  "settings": {
+    "port": "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00",
+    "run": true,
+    "bench_qualified": true,
+    "extended_qualified": true,
+    "max_duty": 10,
+    "duration": 30.0,
+    "current_window": 1.0,
+    "long_current_window": 5.0,
+    "current_interval": 0.01,
+    "display_interval": 0.5,
+    "cpr": 2000,
+    "max_speed": 133333,
+    "replay": null,
+    "self_test": false,
+    "mode": "sweep",
+    "duties": [
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0
+    ],
+    "speed_window": 2.0,
+    "dwell": 2.0,
+    "hold": 10.0,
+    "slope": 2,
+    "rel_sd": 1,
+    "abs_sd": 1,
+    "min_rpm": 5,
+    "settle_timeout": 18.0,
+    "orientation": "unspecified",
+    "duty": 10,
+    "rolling_window": 1.0,
+    "settle": 0
+  },
+  "current_kind": "uncalibrated controller telemetry",
+  "plateaus": []
+}
