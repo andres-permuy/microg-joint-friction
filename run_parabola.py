@@ -61,6 +61,7 @@ def main(argv=None):
     parser.add_argument('--repeat', type=int, choices=range(1,13), help='Primary pass for a backup slot')
     parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parent/'recordings')
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--preview', action='store_true', help='Show the selected pass without starting acquisition')
     modes.add_argument('--ground', action='store_true', help='Supervised powered 1 g rehearsal')
     modes.add_argument('--reduced-g', action='store_true', help='Supervised acquisition with operator cue and specific-force criterion')
     modes.add_argument('--replay', type=Path, metavar='CAPTURE', help='Offline replay of one combined recording directory')
@@ -69,6 +70,7 @@ def main(argv=None):
     if args.max_g is not None and not args.reduced_g:
         parser.error('--max-g applies only to --reduced-g')
     try:
+        interactive_menu = args.slot is None and sys.stdin.isatty()
         if args.slot is None:
             for index in range(1,21):
                 print(f'{index:2}  {script(index).__doc__}')
@@ -78,6 +80,13 @@ def main(argv=None):
             args.slot = int(answer)
         if args.slot not in range(1,21) or (args.repeat is not None and args.slot <= 12):
             raise ValueError('Choose a pass 1–20; only backup slots take --repeat')
+        if interactive_menu and not (args.preview or args.ground or args.reduced_g or args.replay):
+            choice = input('Mode: [Enter] preview, G ground rehearsal, R reduced-g acquisition: ').strip().upper()
+            if choice not in ('','G','R'):
+                raise ValueError('Unknown acquisition mode')
+            args.ground, args.reduced_g = choice == 'G', choice == 'R'
+            if args.reduced_g:
+                args.max_g = float(input('Team-approved specific-force ceiling in g: '))
         return script(args.slot).run(Session(args))
     except (EOFError, KeyboardInterrupt):
         print('Interrupted. Verify physical standstill if a capture was active.', file=sys.stderr)

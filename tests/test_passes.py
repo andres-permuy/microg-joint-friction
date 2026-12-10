@@ -2,10 +2,12 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
-from acquisition.combined import configs, check_envelope
+from acquisition.combined import configs, check_envelope, export_combined
+from acquisition.review import review
 from acquisition.window import Window, WindowRun
 from fixtures import FakeClock, FakeController, FakeTeensy, MemoryJournal
 import run_parabola
@@ -17,7 +19,9 @@ class Controller(FakeController):
 
     def DutyAccelM1(self, address, rate, duty):
         assert rate == 32768 and duty == 0
-        return self.DutyM1(address, duty)
+        ack = self.DutyM1(address, duty)
+        self.pwm = 0  # Synthetic bridge idle with residual wheel speed for coast-window tests.
+        return ack
 
 
 class Tests(unittest.TestCase):
@@ -95,3 +99,34 @@ class Tests(unittest.TestCase):
         self.assertEqual((w.start,w.end,w.reason),(42,44,'specific-force exit'))
         with self.assertRaises(ValueError):
             w.start_at(46,.03)
+
+    def test_review_clips_to_both_sensor_clocks(self):
+        m,rc,w,run = self.trial()
+        m.update(operator_orientation_deg=0, source_configs=configs(), orientation_screen=run.orientation_screen,
+                 combined_attempts=len(run.rows),combined_accepted=len(run.rows))
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            export_combined(run.combined,run.rows,root/'combined.csv')
+            manifest = root/'manifest.json'
+            manifest.write_text(json.dumps(m))
+            baseline = review(root,0)
+            self.assertTrue(baseline['usable_window'])
+            start,end = baseline['eligible_encoder_bounds_s']
+            m['phase_window']['end_monotonic_s'] = (start+end)/2
+            manifest.write_text(json.dumps(m))
+            clipped = review(root,0)
+            self.assertLess(clipped['eligible_samples'],baseline['eligible_samples'])
+            self.assertLess(clipped['eligible_encoder_bounds_s'][-1],(start+end)/2)
+            self.assertFalse(clipped['stop_inside_window'])
+            m['phase_window']['end_monotonic_s'] = start
+            manifest.write_text(json.dumps(m))
+            self.assertFalse(review(root,0)['usable_window'])
+            m['fault_latched'] = True
+            manifest.write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError,'faulted'):
+                review(root,0)
+
+    def test_interactive_menu_can_choose_ground_and_cancel_before_hardware(self):
+        answers = ['1','G','']
+        with contextlib.redirect_stdout(io.StringIO()), patch('sys.stdin.isatty',return_value=True), patch('builtins.input',side_effect=answers):
+            self.assertEqual(run_parabola.main([]),1)

@@ -1,10 +1,10 @@
 # Microgravity joint friction · parabola passes
 
-Run the selector from the Pi checkout. For a ground rehearsal:
+Run the selector from the Pi checkout. It asks for the pass and operating mode.
 
 ```sh
 cd /home/stribeck/microg_project/microg-parabola
-../microg-joint-friction/.venv/bin/python run_parabola.py --ground
+../microg-joint-friction/.venv/bin/python run_parabola.py
 ```
 
 Choose one pass. Confirm the latch, guard, encoder, independent stop and authorization at the fixture. Enter your name and the exact READY prompt. After the stationary 1 g IMU reference, enter START at the intended phase entry. END closes the science window early. The runner continues observing the wheel through reported standstill and the post-stop dwell. A backup always asks which primary to repeat. Enter a blank answer to leave it unused.
@@ -19,7 +19,7 @@ Choose one pass. Confirm the latch, guard, encoder, independent stop and authori
 
 ### Modes
 
-- With no mode flag, preview a selected pass. `--slot 7` selects directly. `--slot 13 --repeat 7` selects a backup and its primary.
+- Choose preview at the menu or supply `--preview`. A direct `--slot` selection defaults to preview. `--slot 7` selects directly. `--slot 13 --repeat 7` selects a backup and its primary.
 - `--ground` records a timed 20 s rehearsal under terrestrial gravity.
 - `--reduced-g --max-g VALUE` requires a team-selected specific-force acceptance ceiling in g and independent approval for the apparatus and operating environment. Start the stationary preflight under 1 g within 60 s of the anticipated entry. START must arrive inside the selected band. The first band exit, END or 20 s deadline closes the window. The IMU measures specific force at the frame, including vibration. Its stationary orientation estimate uses the preflight reference. The recorded start is the Pi's receipt of the operator cue; independent aircraft trajectory data can refine the phase boundaries later.
 - `--replay /path/to/combined_capture` reads a capture with its manifest and combined CSV. Historical 1 g trials use a synthetic 20 s window from the first preflight encoder sample. New captures use their recorded phases. The report gives eligible moving samples, overlap, full-stop time and hashes of both inputs. The normalized drag analysis and model fitting live on `stribeck_testing`.
