@@ -1,0 +1,64 @@
+{
+  "status": "exploratory",
+  "reason": null,
+  "preference": "nonlinear_not_established",
+  "baseline": {
+    "coulomb_rad_s2": 8.711252878539984,
+    "viscous_per_s": 0.10232894044564658,
+    "initial_omega_rad_s": 44.506441692539426,
+    "initial_angle_rad": -0.46540372396904317,
+    "position_rmse_rad": 0.17730246940225886,
+    "duration_s": 4.109831998001027,
+    "samples": 412,
+    "speed_span_rpm": 399.30161263194765,
+    "boundary_hit": false,
+    "total_inertia_kg_m2": 0.00022706155,
+    "equivalent_coulomb_nm": 0.0019779905810432506,
+    "equivalent_viscous_nm_s_rad": 2.3234967827446205e-05
+  },
+  "stribeck": {
+    "coulomb_rad_s2": 8.712004482042921,
+    "excess_rad_s2": 0.0008252834778415051,
+    "viscous_per_s": 0.10225189294994004,
+    "transition_rad_s": 20.375794125784942,
+    "exponent": 2,
+    "initial_omega_rad_s": 44.50479930948727,
+    "initial_angle_rad": -0.46642682006936764,
+    "position_rmse_rad": 0.17706977878838503,
+    "baseline_rmse_rad": 0.17730246940225886,
+    "relative_rmse_improvement": 0.001312393530999878,
+    "observed_min_rad_s": 0.6699370633245587,
+    "observed_max_rad_s": 42.484704157027366,
+    "samples": 412,
+    "duration_s": 4.109831998001027,
+    "starts": 4,
+    "converged": true,
+    "boundary_hit": false,
+    "transition_covered": true,
+    "interpretation_flags": [
+      "limited improvement over Coulomb-viscous baseline"
+    ],
+    "total_inertia_kg_m2": 0.00022706155,
+    "equivalent_coulomb_nm": 0.001978161241299613,
+    "equivalent_excess_nm": 1.873901456680828e-07,
+    "equivalent_low_speed_limit_nm": 0.001978348631445281,
+    "equivalent_viscous_nm_s_rad": 2.3217473303647456e-05
+  },
+  "stribeck_error": null,
+  "uncertainty": "No confidence intervals from a single trajectory; inertia and CPR uncertainty not propagated.",
+  "observed_speed_rpm": [
+    6.397427711314298,
+    405.69904034326197
+  ],
+  "method": "window-coast-1",
+  "slot": 2,
+  "primary": 2,
+  "angle_deg": 0,
+  "mode": "ground",
+  "source_sha256": {
+    "manifest.json": "61ea1157e8f812afee3bfbae35cfcf5a5a9aa527521491dc7c07b9a6ed193b1f",
+    "combined.csv": "b18ab55342f7cc675ad8e7a90ed54fa7ad05ad53094ea880ae98ecc76d96c905"
+  },
+  "equation": "-d\u03c9/dt = c + excess exp(-(\u03c9/ws)^2) + b \u03c9 (forward motion)",
+  "scope": "Single-pass net retarding loss. Torque scaling uses provisional inertia; electrical passivity and static breakaway are unverified."
+}
