@@ -1,0 +1,23 @@
+{
+  "status": "excluded",
+  "preference": null,
+  "baseline": null,
+  "stribeck": null,
+  "reason": "Capture fault: Fault: Start cancelled or unrecognized cue; final idle = False",
+  "method": "encoder-onset-v1",
+  "slot": 15,
+  "primary": 15,
+  "angle_deg": 30,
+  "mode": "ground",
+  "source_sha256": {
+    "manifest.json": "ce310223028f36a97edde90f258118a3a36fa2c8ad895d2b62c525fe82c25923",
+    "combined.csv": "894d09c919f26a6454d6304a48f07b6498f5baf5992734bf701dcb7cd302232e"
+  },
+  "experiment_kind": "encoder-onset-v1",
+  "onset": {
+    "usable_window": false,
+    "reason": "Capture fault: Fault: Start cancelled or unrecognized cue; final idle = False"
+  },
+  "breakaway_torque_mNm": null,
+  "scope": "Applied PWM at first persistent forward encoder motion."
+}

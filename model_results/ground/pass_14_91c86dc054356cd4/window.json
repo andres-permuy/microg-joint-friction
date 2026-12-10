@@ -1,0 +1,67 @@
+{
+  "usable_window": true,
+  "status": "detected",
+  "event": {
+    "preceding": {
+      "encoder_time_s": 15873.5424366645,
+      "pwm_time_s": 15873.5434684285,
+      "current_time_s": 15873.543938973,
+      "current_A": -0.54,
+      "voltage_V": 24.1,
+      "reported_pwm": 82.0,
+      "command_raw": 82.0,
+      "unwrapped_count": 8103686.0
+    },
+    "first": {
+      "encoder_time_s": 15873.552442337,
+      "pwm_time_s": 15873.5534881105,
+      "current_time_s": 15873.553945118001,
+      "current_A": -0.54,
+      "voltage_V": 24.1,
+      "reported_pwm": 82.0,
+      "command_raw": 82.0,
+      "unwrapped_count": 8103687.0
+    },
+    "confirmed": {
+      "encoder_time_s": 15873.5824319475,
+      "pwm_time_s": 15873.583428869,
+      "current_time_s": 15873.5839230895,
+      "current_A": -0.61,
+      "voltage_V": 24.1,
+      "reported_pwm": 82.0,
+      "command_raw": 82.0,
+      "unwrapped_count": 8103688.0
+    },
+    "counts_at_confirmation": 2,
+    "applied_pwm_percent": 0.25025177770317697
+  },
+  "peak_applied_pwm_percent": 0.25025177770317697,
+  "nominal_deg_per_count": 0.18,
+  "temperature_c_at_first_count": 28.74547683046518,
+  "protocol": {
+    "method": "encoder-onset-v1",
+    "minimum_rest_s": 2.0,
+    "step_s": 0.5,
+    "step_percent": 0.25,
+    "persistent_frames": 3,
+    "minimum_counts": 2
+  },
+  "motor_reference": {
+    "part": "Pittman 9236S009-R1-SP",
+    "nominal_temperature_c": 25,
+    "pdf": "https://github.com/andres-permuy/microg-joint-friction/blob/26887be/sources/hardware_specs/Ametek_Pittman_9236S009.pdf",
+    "pdf_sha256": "f2f1c6d46d0ba0886ece724deafaa590b4bdc2d37e11c015129168b4dde3d831",
+    "encoder_model": "E30B",
+    "encoder_cycles_per_rev": 500,
+    "nominal_quadrature_factor": 4,
+    "torque_constant_oz_in_per_A": 6.49,
+    "terminal_resistance_ohm": 2.49,
+    "inductance_mH": 2.6,
+    "electrical_time_constant_ms": 1.1,
+    "back_emf_V_per_krpm": 4.8,
+    "coulomb_oz_in": 0.8,
+    "viscous_oz_in_per_krpm": 0.053,
+    "motor_rotor_inertia_oz_in_s2": 0.001
+  },
+  "breakaway_torque_mNm": null
+}

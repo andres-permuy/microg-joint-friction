@@ -1,0 +1,18 @@
+{
+  "status": "excluded",
+  "preference": null,
+  "baseline": null,
+  "stribeck": null,
+  "reason": "Capture fault: Fault: No START within the 60 s recording budget; final idle = False",
+  "method": "window-coast-1",
+  "slot": 11,
+  "primary": 11,
+  "angle_deg": 60,
+  "mode": "ground",
+  "source_sha256": {
+    "manifest.json": "0f7e17fc4b960cdc8611f58eca94802d6141ee1df90783f5d2d5cd9604a19b03",
+    "combined.csv": "b6bb2de46d4079359c0c044c1ea7b16f368f54c56dbd438bd0d76940ca659221"
+  },
+  "equation": "-d\u03c9/dt = c + excess exp(-(\u03c9/ws)^2) + b \u03c9 (forward motion)",
+  "scope": "Single-pass net retarding loss. Torque scaling uses provisional inertia; electrical passivity and static breakaway are unverified."
+}

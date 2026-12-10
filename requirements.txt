@@ -1,0 +1,4 @@
+# Acquisition and offline replay on the Pi.
+basicmicro==2.0.10
+pyserial==3.5
+PyYAML==6.0.3

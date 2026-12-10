@@ -1,0 +1,22 @@
+{
+  "environment": "ground_rehearsal",
+  "angle_deg": 60,
+  "usable_window": true,
+  "eligible_samples": 406,
+  "eligible_duration_s": 4.049819784500869,
+  "eligible_encoder_bounds_s": [
+    11691.455757179,
+    11695.5055769635
+  ],
+  "window_bounds_monotonic_s": [
+    11685.513578946,
+    11705.513578946
+  ],
+  "stop_relative_to_window_start_s": 13.850597728000139,
+  "stop_inside_window": true,
+  "plateau_mean_rpm": 490.48342256221366,
+  "median_surface_c": 28.610703734167828,
+  "median_specific_force_g": 1.0067888998144814,
+  "combined_sha256": "0eec90465ca979113ca63a8b09965b56e64417a930251e48ee67819d0ad6c8dd",
+  "manifest_sha256": "748dbe02b3b1355562dcf81eec20f72933ad88cc4281bc9cce2cd6ca1e4f699f"
+}

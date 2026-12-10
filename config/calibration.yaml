@@ -1,0 +1,25 @@
+# Null means not calibrated. Never interpret null as zero or unity.
+# Populate only with measured values and supporting records in later phases.
+motor:
+  counts_per_revolution: null
+  current_offset_a: null
+  current_gain: null
+  torque_constant_nm_per_a: null
+  # Alex, 2026-12-09: external assembly estimate; shaft-axis and CAD units pending confirmation.
+  flywheel_inertia_kg_m2: 0.00022
+
+imu:
+  accelerometer_bias_g: null      # [x, y, z]
+  # Provisional stationary bias from 3000 samples, 100 Hz, 30 s.
+  # Source: results/phase2_imu_20261209T045141Z_de0e9f39/manifest.json
+  # Valid only for comparable sensor temperature and stationary conditions.
+  gyroscope_bias_deg_s: [-0.97290375, -3.59988125, -0.05994916666666667]
+  shaft_axis_imu: null           # Independent shaft alignment remains unverified.
+  # Mean nominal-scaled, uncorrected specific force at the vertical latch.
+  # Source: results/phase2_imu_20261209T051551Z_e399aeb3/manifest.json
+  # 3000 valid samples at 100 Hz; fixture-relative reference, not a full bias calibration.
+  fixture_zero_specific_force_g: [0.009160065, -0.009628341666666667, -1.0028343066666667]
+
+thermistor:
+  fixed_resistance_ohm: null
+  temperature_offset_c: null

@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+recordings/
+teensy_motor_testing/.pio/

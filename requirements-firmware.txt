@@ -1,0 +1,3 @@
+# Optional Teensy build and upload tools, installed in the same environment.
+-r requirements.txt
+platformio==6.2.0

@@ -1,0 +1,808 @@
+{
+  "mode": "ground",
+  "inertia_kg_m2": 0.00022706155,
+  "method": "pooled-position-integral-v1",
+  "law": "loss = c + b*w + excess*exp(-(w/ws)^2), w in rad/s",
+  "units": {
+    "c": "rad/s\u00b2",
+    "b": "1/s",
+    "excess": "rad/s\u00b2",
+    "ws": "rad/s"
+  },
+  "inventory": [
+    {
+      "bundle": "pass_01_433e024a3683933d",
+      "slot": 1,
+      "primary": 1,
+      "angle_deg": 0,
+      "manifest_sha256": "b4bced2af5c4ea2f5775b2d949811fd1178ca2ecff26faacd9adc8dc120de575",
+      "combined_sha256": "b1c81ef1b5461fbaf740d8a8cfab330b868d17b179c43e80dbc6caa33368e4be",
+      "status": "included",
+      "points": 397,
+      "median_surface_c": 28.43129149339785,
+      "positions_sha256": "09f08b72e2bd2ad67a7725b8a3975ea420647ea7900237364113ba814ee4b837",
+      "derivatives_sha256": "f9b00bb516101ffe3e4eeff4a48897d9e5950a604e470b7328882d9dc9326589"
+    },
+    {
+      "bundle": "pass_01_6d0ceb8bcd3e3cf6",
+      "slot": 1,
+      "primary": 1,
+      "angle_deg": 0,
+      "manifest_sha256": "a79c2529b8ecba82c87440828d1892193c39d950420ec1fda94676b0e2a9e6c3",
+      "combined_sha256": "61b5e2ecee351b5089e191958e28c6da5ade9891ffeb86bf3a8567082a1df057",
+      "status": "included",
+      "points": 391,
+      "median_surface_c": 28.76795706001576,
+      "positions_sha256": "e4e090104527e06c0b2afef0081e72a25d709c4a5b7e38b5ebd3ee4b3fab7bcb",
+      "derivatives_sha256": "d7de311a6dbae8fe6d7eeef9672348917edcfe8093269ffa7410d34a49ab4f58"
+    },
+    {
+      "bundle": "pass_02_9455ba91cdb5f8b1",
+      "slot": 2,
+      "primary": 2,
+      "angle_deg": 0,
+      "manifest_sha256": "61ea1157e8f812afee3bfbae35cfcf5a5a9aa527521491dc7c07b9a6ed193b1f",
+      "combined_sha256": "b18ab55342f7cc675ad8e7a90ed54fa7ad05ad53094ea880ae98ecc76d96c905",
+      "status": "included",
+      "points": 399,
+      "median_surface_c": 28.76795706001576,
+      "positions_sha256": "836f4a39117e07c4f23bfcb28a381cde6b2a84ebe0b1a6900b2af52773c2ffa9",
+      "derivatives_sha256": "6c1d1f96b17f87699d7fe6fd2b5b3e3f8d5a31d065aa6e87d46158cfe91d1705"
+    },
+    {
+      "bundle": "pass_03_95d7c4953ea72756",
+      "slot": 3,
+      "primary": 3,
+      "angle_deg": 0,
+      "manifest_sha256": "feb30105b6ffa4e94594630e58aaa4294130d53bada816e043e214c21aa2636b",
+      "combined_sha256": "535e255ee9242c9b9e9dd81f0a14b6b6245501b285162a61c09b96a0fd1fdc93",
+      "status": "included",
+      "points": 393,
+      "median_surface_c": 28.74547683046518,
+      "positions_sha256": "8d773b1e74f4d98bcd7f2039dbb279ef8f8a74dc2a7d724a50f489a7d531dfe6",
+      "derivatives_sha256": "759429365062265b8b4d5391ac00d38ac968c00fb9c60090bca1e97e3cafec99"
+    },
+    {
+      "bundle": "pass_04_3d8b43df36027518",
+      "slot": 4,
+      "primary": 4,
+      "angle_deg": 90,
+      "manifest_sha256": "e48882b59a60596a447ef5cfd04ddfba7609a4f3ebcef22f6c742f1bcf1cc63c",
+      "combined_sha256": "f65e0489ff471ef4f5b2f36ac597f339372c5be2f362f6ba123a6263e4d42304",
+      "status": "included",
+      "points": 406,
+      "median_surface_c": 28.76795706001576,
+      "positions_sha256": "f4aedd3e155e22a0644dfd3839b7bd29177049a566700fed798bb14a4ae06a6c",
+      "derivatives_sha256": "7055ccf85b9d7e4143ca66532d2bea040ece2313b53b90ac97399869d9bf7b5b"
+    },
+    {
+      "bundle": "pass_05_3568c05b810c14a5",
+      "slot": 5,
+      "primary": 5,
+      "angle_deg": 90,
+      "manifest_sha256": "fa7c862455e453a9ec7d719b990321defe7a638bca543e429429689b9807a8aa",
+      "combined_sha256": "c784b2f650067cc5da2958e2cbb6c18fea809a193d66ff31850baa47e40fba18",
+      "status": "included",
+      "points": 402,
+      "median_surface_c": 28.790442479541355,
+      "positions_sha256": "ddc051ca6ce57f06fa1644876359586a1e9e7a39aa12c3cdb73eeca7836bd1d1",
+      "derivatives_sha256": "094f92b023a341fb0ea5be01483dff1973174973e964fecc93160b0fcb421588"
+    },
+    {
+      "bundle": "pass_06_375bfc4261006b3d",
+      "slot": 6,
+      "primary": 6,
+      "angle_deg": 90,
+      "manifest_sha256": "eb6f6084739c13acbd903513b0a6b186c465e8293d92a613df748b7c98758c96",
+      "combined_sha256": "e2be1fec52b7cb0065a81c0ae27e9aa1a84afd1cc53f18a54ab5e068a4c5dacb",
+      "status": "included",
+      "points": 422,
+      "median_surface_c": 28.76795706001576,
+      "positions_sha256": "93b9d4558ff371929d9be2e0f793a8fed43fb0cff753405e0d58db9a149a92b9",
+      "derivatives_sha256": "37ca9fd8d0d1a791b59a31045503353dc4273ec6675d206bbc3c7b9b42b78b14"
+    },
+    {
+      "bundle": "pass_07_5c579220705036dd",
+      "slot": 7,
+      "primary": 7,
+      "angle_deg": 30,
+      "manifest_sha256": "f80d2bee3c9392acac0d0829a2b3795652cf3bb15df5b12e853d8a784d1c7c16",
+      "combined_sha256": "7783708d6e0899c4012466f0512f63a1555dcd3af6458b920c699fcbd1d8e60e",
+      "status": "included",
+      "points": 387,
+      "median_surface_c": 28.700531890633954,
+      "positions_sha256": "6e96bde0ac79898772b1a3633bb5f30002fcfbe6ad358b42fd4930636b67cf50",
+      "derivatives_sha256": "64c203c777298504f8e20282ce32c809ab9e689d1d239df3764af2635882eea2"
+    },
+    {
+      "bundle": "pass_08_a3245adaa7c0310a",
+      "slot": 8,
+      "primary": 8,
+      "angle_deg": 30,
+      "manifest_sha256": "fc1e132dcebd1c478156131371c20df0d283f48372a34e55b1398448d79f14a2",
+      "combined_sha256": "fde2d5546aa4d56a02aaa6063c87ba52a72c0f5f6e67ceaefd3f1b167299a762",
+      "status": "included",
+      "points": 384,
+      "median_surface_c": 28.700531890633954,
+      "positions_sha256": "2e1b9f744e203aa99386f63813915d32c975e1f48c8f702df1fe63688379f44c",
+      "derivatives_sha256": "d3644b1c2401866360fb114ee71b0fc1a5e47343f67064d0622e603832578081"
+    },
+    {
+      "bundle": "pass_09_6add358c8b72b660",
+      "slot": 9,
+      "primary": 9,
+      "angle_deg": 30,
+      "manifest_sha256": "2ce36cf66764408af182db879c05d2d0d20ce0bd49460f76329e859ba7516e42",
+      "combined_sha256": "4ba9fadc844b9671525109b2777e87f6baa84b9fc44d4162f48e828886844433",
+      "status": "included",
+      "points": 376,
+      "median_surface_c": 28.723001778222738,
+      "positions_sha256": "b7cd35db553ff58d3af106cddda38eeb47c9c671c2c8998c341fdc4f0c9622f9",
+      "derivatives_sha256": "13ecca3fe2e2e9f0fd60da5f35e8ee334d2847eeec89f87ddc1417fc8adf9827"
+    },
+    {
+      "bundle": "pass_10_78048ba9b296baa4",
+      "slot": 10,
+      "primary": 10,
+      "angle_deg": 60,
+      "manifest_sha256": "5c789539b93967fd4d9c0a9049773bd809afadca0f9213e7ec41a261045ff883",
+      "combined_sha256": "1e4ea28bcf6a2db470ce5a64232e573503083c318b2907544e8257977b16a1b1",
+      "status": "included",
+      "points": 383,
+      "median_surface_c": 28.700531890633954,
+      "positions_sha256": "0d9b6957249cf7005f5cd7c2f0a6324dfdad05c26259aebfa7c4db120a734514",
+      "derivatives_sha256": "db59fb4fc6e9e423fe349cb755fb74fc01fa84ac7454d91839730c944a46110a"
+    },
+    {
+      "bundle": "pass_11_cc9ce30eddc9038e",
+      "slot": 11,
+      "primary": 11,
+      "angle_deg": 60,
+      "manifest_sha256": "fa09b08db76bf6bc631f340e0723721241f7c9ec01c4f3dd008fa213337f1562",
+      "combined_sha256": "5305e298fff4c8abdf133aa80645105a509974d2cae4805fbb4cc29e49af6f11",
+      "status": "included",
+      "points": 400,
+      "median_surface_c": 28.67806715505708,
+      "positions_sha256": "8616309122b963971d99aa7a46d012ee57ef596f29dc203e735580b43823e18e",
+      "derivatives_sha256": "4bb2874927657794adbc7ee77903ab91cdfd65a9115d1b9ca96c7380836c4ae9"
+    },
+    {
+      "bundle": "pass_11_e9b5e26f76ea8e9b",
+      "slot": 11,
+      "primary": 11,
+      "angle_deg": 60,
+      "manifest_sha256": "0f7e17fc4b960cdc8611f58eca94802d6141ee1df90783f5d2d5cd9604a19b03",
+      "combined_sha256": "b6bb2de46d4079359c0c044c1ea7b16f368f54c56dbd438bd0d76940ca659221",
+      "status": "excluded",
+      "reason": "Capture fault: Fault: No START within the 60 s recording budget; final idle = False"
+    },
+    {
+      "bundle": "pass_12_60832a6c25e91847",
+      "slot": 12,
+      "primary": 12,
+      "angle_deg": 60,
+      "manifest_sha256": "6cf228cfcddcd30f9c84d329759b281bcea7da80548139a2c079dbd37560e54d",
+      "combined_sha256": "10bda56b169afdac3ed69fc75799f4078c5f6d349ff438a5d8b97e2fbeda5c95",
+      "status": "included",
+      "points": 389,
+      "median_surface_c": 28.655607558862926,
+      "positions_sha256": "30d1b9e6c5cb9da2ff33b616d05b7b87a2bc834beff3432847a2b850f8b53c3b",
+      "derivatives_sha256": "9146969a2b220edc1a905fddb8217e0fe978bac4a7b8787f3feac68211ad7f18"
+    },
+    {
+      "bundle": "pass_13_b48fba73124de70c",
+      "slot": 13,
+      "primary": 12,
+      "angle_deg": 60,
+      "manifest_sha256": "748dbe02b3b1355562dcf81eec20f72933ad88cc4281bc9cce2cd6ca1e4f699f",
+      "combined_sha256": "0eec90465ca979113ca63a8b09965b56e64417a930251e48ee67819d0ad6c8dd",
+      "status": "included",
+      "points": 394,
+      "median_surface_c": 28.610703734167828,
+      "positions_sha256": "18664804da0df502cd6c0da821b49d50f3001309d30b4149be75b9db931a04b5",
+      "derivatives_sha256": "5d5f603a03166efe05bf6b04b2a34b0959d1767e87173f946b92d1bd23019f85"
+    },
+    {
+      "bundle": "pass_14_91c86dc054356cd4",
+      "slot": 14,
+      "primary": 14,
+      "angle_deg": 60,
+      "manifest_sha256": "81545b36cf3437df0fef33b0787f1ae0d6656e02c88ad27f411540fe23841192",
+      "combined_sha256": "8ba49672eb05f07ddd6af035a72a270a9cb8c46fc80f2123799bf9656b445d10",
+      "status": "included",
+      "experiment_kind": "encoder-onset-v1",
+      "ramp_schedule_percent": "0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3",
+      "prior_command_percent": 0.0,
+      "onset_command_percent": 0.25,
+      "confirmation_pwm_percent": 0.25025177770317697,
+      "confirmation_delay_s": 0.029989610498887487,
+      "onset": {
+        "usable_window": true,
+        "status": "detected",
+        "event": {
+          "preceding": {
+            "encoder_time_s": 15873.5424366645,
+            "pwm_time_s": 15873.5434684285,
+            "current_time_s": 15873.543938973,
+            "current_A": -0.54,
+            "voltage_V": 24.1,
+            "reported_pwm": 82.0,
+            "command_raw": 82.0,
+            "unwrapped_count": 8103686.0
+          },
+          "first": {
+            "encoder_time_s": 15873.552442337,
+            "pwm_time_s": 15873.5534881105,
+            "current_time_s": 15873.553945118001,
+            "current_A": -0.54,
+            "voltage_V": 24.1,
+            "reported_pwm": 82.0,
+            "command_raw": 82.0,
+            "unwrapped_count": 8103687.0
+          },
+          "confirmed": {
+            "encoder_time_s": 15873.5824319475,
+            "pwm_time_s": 15873.583428869,
+            "current_time_s": 15873.5839230895,
+            "current_A": -0.61,
+            "voltage_V": 24.1,
+            "reported_pwm": 82.0,
+            "command_raw": 82.0,
+            "unwrapped_count": 8103688.0
+          },
+          "counts_at_confirmation": 2,
+          "applied_pwm_percent": 0.25025177770317697
+        },
+        "peak_applied_pwm_percent": 0.25025177770317697,
+        "nominal_deg_per_count": 0.18,
+        "temperature_c_at_first_count": 28.74547683046518,
+        "protocol": {
+          "method": "encoder-onset-v1",
+          "minimum_rest_s": 2.0,
+          "step_s": 0.5,
+          "step_percent": 0.25,
+          "persistent_frames": 3,
+          "minimum_counts": 2
+        },
+        "motor_reference": {
+          "part": "Pittman 9236S009-R1-SP",
+          "nominal_temperature_c": 25,
+          "pdf": "https://github.com/andres-permuy/microg-joint-friction/blob/26887be/sources/hardware_specs/Ametek_Pittman_9236S009.pdf",
+          "pdf_sha256": "f2f1c6d46d0ba0886ece724deafaa590b4bdc2d37e11c015129168b4dde3d831",
+          "encoder_model": "E30B",
+          "encoder_cycles_per_rev": 500,
+          "nominal_quadrature_factor": 4,
+          "torque_constant_oz_in_per_A": 6.49,
+          "terminal_resistance_ohm": 2.49,
+          "inductance_mH": 2.6,
+          "electrical_time_constant_ms": 1.1,
+          "back_emf_V_per_krpm": 4.8,
+          "coulomb_oz_in": 0.8,
+          "viscous_oz_in_per_krpm": 0.053,
+          "motor_rotor_inertia_oz_in_s2": 0.001
+        },
+        "breakaway_torque_mNm": null
+      }
+    },
+    {
+      "bundle": "pass_15_a8caf9b4427951dd",
+      "slot": 15,
+      "primary": 15,
+      "angle_deg": 30,
+      "manifest_sha256": "ce310223028f36a97edde90f258118a3a36fa2c8ad895d2b62c525fe82c25923",
+      "combined_sha256": "894d09c919f26a6454d6304a48f07b6498f5baf5992734bf701dcb7cd302232e",
+      "status": "excluded",
+      "experiment_kind": "encoder-onset-v1",
+      "reason": "Capture fault: Fault: Start cancelled or unrecognized cue; final idle = False"
+    },
+    {
+      "bundle": "pass_16_afd8aa2e8f200629",
+      "slot": 16,
+      "primary": 16,
+      "angle_deg": 90,
+      "manifest_sha256": "07d0da5c691ac7eeab7e58d4de09b33a3c825dbdfb6a1e2b3c7e9e0caa5f5496",
+      "combined_sha256": "de71a4a52bd2e451ceb362fdc458b38cb57edbafcf995cbfb1ce6e16615d1fd5",
+      "status": "excluded",
+      "experiment_kind": "encoder-onset-v1",
+      "reason": "Capture fault: Fault: Stationary IMU fixture orientation does not match operator label; final idle = False"
+    },
+    {
+      "bundle": "pass_17_e8a5e89c6223d169",
+      "slot": 17,
+      "primary": 17,
+      "angle_deg": 0,
+      "manifest_sha256": "41d53f369ebafd4680468964864f67262634f1e4e0e5bc5dfcf682623634e34e",
+      "combined_sha256": "3685f1af7b006c7a24b11894086386b3a90f608d19fd22e082ee52c9c39b688a",
+      "status": "included",
+      "experiment_kind": "encoder-onset-v1",
+      "ramp_schedule_percent": "0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.2, 0.25, 0.5, 1, 2, 3",
+      "prior_command_percent": 0.15,
+      "onset_command_percent": 0.2,
+      "confirmation_pwm_percent": 0.25025177770317697,
+      "confirmation_delay_s": 0.5199223694980901,
+      "onset": {
+        "usable_window": true,
+        "status": "detected",
+        "event": {
+          "preceding": {
+            "encoder_time_s": 16410.60143997,
+            "pwm_time_s": 16410.6023923365,
+            "current_time_s": 16410.603105445,
+            "current_A": -0.38,
+            "voltage_V": 24.2,
+            "reported_pwm": 66.0,
+            "command_raw": 66.0,
+            "unwrapped_count": 8103835.0
+          },
+          "first": {
+            "encoder_time_s": 16410.611451532,
+            "pwm_time_s": 16410.612404565,
+            "current_time_s": 16410.613097109002,
+            "current_A": -0.39,
+            "voltage_V": 24.2,
+            "reported_pwm": 66.0,
+            "command_raw": 66.0,
+            "unwrapped_count": 8103836.0
+          },
+          "confirmed": {
+            "encoder_time_s": 16411.1313739015,
+            "pwm_time_s": 16411.132143648,
+            "current_time_s": 16411.1328688305,
+            "current_A": -0.38,
+            "voltage_V": 24.1,
+            "reported_pwm": 82.0,
+            "command_raw": 82.0,
+            "unwrapped_count": 8103837.0
+          },
+          "counts_at_confirmation": 2,
+          "applied_pwm_percent": 0.20142216254158146
+        },
+        "peak_applied_pwm_percent": 0.25025177770317697,
+        "nominal_deg_per_count": 0.18,
+        "temperature_c_at_first_count": 28.408887600420485,
+        "protocol": {
+          "method": "encoder-onset-v1",
+          "minimum_rest_s": 2.0,
+          "step_s": 0.5,
+          "steps_percent": [
+            0.025,
+            0.05,
+            0.075,
+            0.1,
+            0.125,
+            0.15,
+            0.2,
+            0.25,
+            0.5,
+            1.0,
+            2.0,
+            3.0
+          ],
+          "persistent_frames": 3,
+          "minimum_counts": 2
+        },
+        "motor_reference": {
+          "part": "Pittman 9236S009-R1-SP",
+          "nominal_temperature_c": 25,
+          "pdf": "https://github.com/andres-permuy/microg-joint-friction/blob/26887be/sources/hardware_specs/Ametek_Pittman_9236S009.pdf",
+          "pdf_sha256": "f2f1c6d46d0ba0886ece724deafaa590b4bdc2d37e11c015129168b4dde3d831",
+          "encoder_model": "E30B",
+          "encoder_cycles_per_rev": 500,
+          "nominal_quadrature_factor": 4,
+          "torque_constant_oz_in_per_A": 6.49,
+          "terminal_resistance_ohm": 2.49,
+          "inductance_mH": 2.6,
+          "electrical_time_constant_ms": 1.1,
+          "back_emf_V_per_krpm": 4.8,
+          "coulomb_oz_in": 0.8,
+          "viscous_oz_in_per_krpm": 0.053,
+          "motor_rotor_inertia_oz_in_s2": 0.001
+        },
+        "breakaway_torque_mNm": null
+      }
+    },
+    {
+      "bundle": "pass_18_ad31d59d0eca9460",
+      "slot": 18,
+      "primary": 14,
+      "angle_deg": 60,
+      "manifest_sha256": "8afebe19756a8ddbd8595853522fdaf3162526fe37e405942423cfab0290e6da",
+      "combined_sha256": "71f3fa232d78dbb2c6ac893f469c2cf18ed52fe3e11c026ced46742b0f579bd0",
+      "status": "included",
+      "experiment_kind": "encoder-onset-v1",
+      "ramp_schedule_percent": "0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.2, 0.25, 0.5, 1, 2, 3",
+      "prior_command_percent": 0.2,
+      "onset_command_percent": 0.25,
+      "confirmation_pwm_percent": 0.25025177770317697,
+      "confirmation_delay_s": 0.059987213999193045,
+      "onset": {
+        "usable_window": true,
+        "status": "detected",
+        "event": {
+          "preceding": {
+            "encoder_time_s": 16094.080724288,
+            "pwm_time_s": 16094.081958792001,
+            "current_time_s": 16094.082421003,
+            "current_A": -0.42,
+            "voltage_V": 24.2,
+            "reported_pwm": 82.0,
+            "command_raw": 82.0,
+            "unwrapped_count": 8103690.0
+          },
+          "first": {
+            "encoder_time_s": 16094.090714285001,
+            "pwm_time_s": 16094.091965724001,
+            "current_time_s": 16094.09243688,
+            "current_A": -0.38,
+            "voltage_V": 24.2,
+            "reported_pwm": 82.0,
+            "command_raw": 82.0,
+            "unwrapped_count": 8103691.0
+          },
+          "confirmed": {
+            "encoder_time_s": 16094.150701499,
+            "pwm_time_s": 16094.151928568,
+            "current_time_s": 16094.152401094001,
+            "current_A": -0.49,
+            "voltage_V": 24.2,
+            "reported_pwm": 82.0,
+            "command_raw": 82.0,
+            "unwrapped_count": 8103692.0
+          },
+          "counts_at_confirmation": 2,
+          "applied_pwm_percent": 0.25025177770317697
+        },
+        "peak_applied_pwm_percent": 0.25025177770317697,
+        "nominal_deg_per_count": 0.18,
+        "temperature_c_at_first_count": 28.76795706001576,
+        "protocol": {
+          "method": "encoder-onset-v1",
+          "minimum_rest_s": 2.0,
+          "step_s": 0.5,
+          "steps_percent": [
+            0.025,
+            0.05,
+            0.075,
+            0.1,
+            0.125,
+            0.15,
+            0.2,
+            0.25,
+            0.5,
+            1.0,
+            2.0,
+            3.0
+          ],
+          "persistent_frames": 3,
+          "minimum_counts": 2
+        },
+        "motor_reference": {
+          "part": "Pittman 9236S009-R1-SP",
+          "nominal_temperature_c": 25,
+          "pdf": "https://github.com/andres-permuy/microg-joint-friction/blob/26887be/sources/hardware_specs/Ametek_Pittman_9236S009.pdf",
+          "pdf_sha256": "f2f1c6d46d0ba0886ece724deafaa590b4bdc2d37e11c015129168b4dde3d831",
+          "encoder_model": "E30B",
+          "encoder_cycles_per_rev": 500,
+          "nominal_quadrature_factor": 4,
+          "torque_constant_oz_in_per_A": 6.49,
+          "terminal_resistance_ohm": 2.49,
+          "inductance_mH": 2.6,
+          "electrical_time_constant_ms": 1.1,
+          "back_emf_V_per_krpm": 4.8,
+          "coulomb_oz_in": 0.8,
+          "viscous_oz_in_per_krpm": 0.053,
+          "motor_rotor_inertia_oz_in_s2": 0.001
+        },
+        "breakaway_torque_mNm": null
+      }
+    },
+    {
+      "bundle": "pass_19_9698a22359da6276",
+      "slot": 19,
+      "primary": 15,
+      "angle_deg": 30,
+      "manifest_sha256": "67e3f12e7a734e7bf378ee1fd9a18e387be664cd2011243974ed31d047e5ac18",
+      "combined_sha256": "cc84091ff778b7311cb05494b23dcee948130f5d6b07512fc5674fdeda603d3d",
+      "status": "excluded",
+      "experiment_kind": "encoder-onset-v1",
+      "reason": "Capture fault: Fault: unexpected reversal; final idle = False"
+    },
+    {
+      "bundle": "pass_20_1f2dda71cee59332",
+      "slot": 20,
+      "primary": 16,
+      "angle_deg": 90,
+      "manifest_sha256": "e019a32d3e4d1bd7cf623a86fa20f99daa62bf0ba9b9ce70104206fbea714832",
+      "combined_sha256": "6f302cb91794c0ea362e436d4cf483cbd18c7031fe9c7ddc7f18057bb3f0ecd4",
+      "status": "included",
+      "experiment_kind": "encoder-onset-v1",
+      "ramp_schedule_percent": "0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.2, 0.25, 0.5, 1, 2, 3",
+      "prior_command_percent": 0.125,
+      "onset_command_percent": 0.15,
+      "confirmation_pwm_percent": 0.5005035554063539,
+      "confirmation_delay_s": 1.4399501039988536,
+      "onset": {
+        "usable_window": true,
+        "status": "detected",
+        "event": {
+          "preceding": {
+            "encoder_time_s": 16370.030664358,
+            "pwm_time_s": 16370.0316840675,
+            "current_time_s": 16370.032298028,
+            "current_A": -0.38,
+            "voltage_V": 24.2,
+            "reported_pwm": 49.0,
+            "command_raw": 49.0,
+            "unwrapped_count": 8103783.0
+          },
+          "first": {
+            "encoder_time_s": 16370.040704939001,
+            "pwm_time_s": 16370.0417317965,
+            "current_time_s": 16370.0423243675,
+            "current_A": -0.39,
+            "voltage_V": 24.2,
+            "reported_pwm": 49.0,
+            "command_raw": 49.0,
+            "unwrapped_count": 8103784.0
+          },
+          "confirmed": {
+            "encoder_time_s": 16371.480655043,
+            "pwm_time_s": 16371.481551808,
+            "current_time_s": 16371.482276203,
+            "current_A": -0.38,
+            "voltage_V": 24.2,
+            "reported_pwm": 164.0,
+            "command_raw": 164.0,
+            "unwrapped_count": 8103785.0
+          },
+          "counts_at_confirmation": 2,
+          "applied_pwm_percent": 0.14954069643238624
+        },
+        "peak_applied_pwm_percent": 0.5005035554063539,
+        "nominal_deg_per_count": 0.18,
+        "temperature_c_at_first_count": 28.92546469712164,
+        "protocol": {
+          "method": "encoder-onset-v1",
+          "minimum_rest_s": 2.0,
+          "step_s": 0.5,
+          "steps_percent": [
+            0.025,
+            0.05,
+            0.075,
+            0.1,
+            0.125,
+            0.15,
+            0.2,
+            0.25,
+            0.5,
+            1.0,
+            2.0,
+            3.0
+          ],
+          "persistent_frames": 3,
+          "minimum_counts": 2
+        },
+        "motor_reference": {
+          "part": "Pittman 9236S009-R1-SP",
+          "nominal_temperature_c": 25,
+          "pdf": "https://github.com/andres-permuy/microg-joint-friction/blob/26887be/sources/hardware_specs/Ametek_Pittman_9236S009.pdf",
+          "pdf_sha256": "f2f1c6d46d0ba0886ece724deafaa590b4bdc2d37e11c015129168b4dde3d831",
+          "encoder_model": "E30B",
+          "encoder_cycles_per_rev": 500,
+          "nominal_quadrature_factor": 4,
+          "torque_constant_oz_in_per_A": 6.49,
+          "terminal_resistance_ohm": 2.49,
+          "inductance_mH": 2.6,
+          "electrical_time_constant_ms": 1.1,
+          "back_emf_V_per_krpm": 4.8,
+          "coulomb_oz_in": 0.8,
+          "viscous_oz_in_per_krpm": 0.053,
+          "motor_rotor_inertia_oz_in_s2": 0.001
+        },
+        "breakaway_torque_mNm": null
+      }
+    }
+  ],
+  "orientations": {
+    "0": {
+      "n": 4,
+      "domain_rpm": [
+        9.3071522737606,
+        405.556720601878
+      ],
+      "baseline": {
+        "c": 10.194552833392741,
+        "b": 0.030139369430476376,
+        "excess": 0.0,
+        "ws": null,
+        "position_rmse_rad": 0.028984286736211298
+      },
+      "stribeck": {
+        "c": 2.912423225563366,
+        "b": 0.18770221618128258,
+        "excess": 6.353795838128708,
+        "ws": 30.908739022333243,
+        "position_rmse_rad": 0.02676794194920124
+      },
+      "occupied_bins": 20,
+      "folds": [
+        {
+          "bundle": "pass_01_433e024a3683933d",
+          "baseline_rmse_rad_s2": 1.2289240928527674,
+          "stribeck_rmse_rad_s2": 1.1607490948979335
+        },
+        {
+          "bundle": "pass_01_6d0ceb8bcd3e3cf6",
+          "baseline_rmse_rad_s2": 1.1968566660383368,
+          "stribeck_rmse_rad_s2": 1.1561125987537761
+        },
+        {
+          "bundle": "pass_02_9455ba91cdb5f8b1",
+          "baseline_rmse_rad_s2": 1.5025108647708685,
+          "stribeck_rmse_rad_s2": 1.420618613098837
+        },
+        {
+          "bundle": "pass_03_95d7c4953ea72756",
+          "baseline_rmse_rad_s2": 1.4712922731470017,
+          "stribeck_rmse_rad_s2": 1.4072657980821248
+        }
+      ],
+      "mean_held_out_rmse_rad_s2": {
+        "baseline": 1.3498959742022436,
+        "stribeck": 1.2861865262081678
+      },
+      "interpretation_flags": [
+        "Common speed band does not bracket the fitted transition."
+      ]
+    },
+    "30": {
+      "n": 3,
+      "domain_rpm": [
+        7.869546695261709,
+        404.0005029383039
+      ],
+      "baseline": {
+        "c": 10.13791168296474,
+        "b": 0.033806655610589216,
+        "excess": 0.0,
+        "ws": null,
+        "position_rmse_rad": 0.025775811740808518
+      },
+      "stribeck": {
+        "c": 2.1156175431488022,
+        "b": 0.223397861542514,
+        "excess": 7.001121579026716,
+        "ws": 28.22161455836656,
+        "position_rmse_rad": 0.023949251117443907
+      },
+      "occupied_bins": 20,
+      "folds": [
+        {
+          "bundle": "pass_07_5c579220705036dd",
+          "baseline_rmse_rad_s2": 1.6658244884512834,
+          "stribeck_rmse_rad_s2": 1.9587169231510495
+        },
+        {
+          "bundle": "pass_08_a3245adaa7c0310a",
+          "baseline_rmse_rad_s2": 1.651468489987295,
+          "stribeck_rmse_rad_s2": 1.6573951655532708
+        },
+        {
+          "bundle": "pass_09_6add358c8b72b660",
+          "baseline_rmse_rad_s2": 1.7322591446812976,
+          "stribeck_rmse_rad_s2": 1.930002484631946
+        }
+      ],
+      "mean_held_out_rmse_rad_s2": {
+        "baseline": 1.6831840410399586,
+        "stribeck": 1.8487048577787555
+      },
+      "interpretation_flags": [
+        "Common speed band does not bracket the fitted transition."
+      ]
+    },
+    "60": {
+      "n": 4,
+      "domain_rpm": [
+        9.969348672733407,
+        399.06343145097026
+      ],
+      "baseline": {
+        "c": 10.27766994459477,
+        "b": 0.012868017310483591,
+        "excess": 0.0,
+        "ws": null,
+        "position_rmse_rad": 0.0364092339562632
+      },
+      "stribeck": {
+        "c": 9.6686921243137,
+        "b": 0.03239057781820863,
+        "excess": 0.6667958142547227,
+        "ws": 17.240238960167005,
+        "position_rmse_rad": 0.03570343167717453
+      },
+      "occupied_bins": 20,
+      "folds": [
+        {
+          "bundle": "pass_10_78048ba9b296baa4",
+          "baseline_rmse_rad_s2": 1.2923488646116554,
+          "stribeck_rmse_rad_s2": 1.2515115112907382
+        },
+        {
+          "bundle": "pass_11_cc9ce30eddc9038e",
+          "baseline_rmse_rad_s2": 2.2596661580061603,
+          "stribeck_rmse_rad_s2": 2.58431190140958
+        },
+        {
+          "bundle": "pass_12_60832a6c25e91847",
+          "baseline_rmse_rad_s2": 1.2274206260376188,
+          "stribeck_rmse_rad_s2": 1.2472741762815105
+        },
+        {
+          "bundle": "pass_13_b48fba73124de70c",
+          "baseline_rmse_rad_s2": 1.0105462001011518,
+          "stribeck_rmse_rad_s2": 1.0528243744428074
+        }
+      ],
+      "mean_held_out_rmse_rad_s2": {
+        "baseline": 1.4474954621891465,
+        "stribeck": 1.533980490856159
+      },
+      "interpretation_flags": []
+    },
+    "90": {
+      "n": 3,
+      "domain_rpm": [
+        8.590488660523118,
+        408.2791956340477
+      ],
+      "baseline": {
+        "c": 9.921106310102365,
+        "b": 0.019103693556571558,
+        "excess": 0.0,
+        "ws": null,
+        "position_rmse_rad": 0.05712629788304048
+      },
+      "stribeck": {
+        "c": 0.0,
+        "b": 0.2506086530234081,
+        "excess": 8.673929485283498,
+        "ws": 28.54380605503937,
+        "position_rmse_rad": 0.05524994285984306
+      },
+      "occupied_bins": 20,
+      "folds": [
+        {
+          "bundle": "pass_04_3d8b43df36027518",
+          "baseline_rmse_rad_s2": 1.3583535551421344,
+          "stribeck_rmse_rad_s2": 1.3851365392615194
+        },
+        {
+          "bundle": "pass_05_3568c05b810c14a5",
+          "baseline_rmse_rad_s2": 1.0852999949733477,
+          "stribeck_rmse_rad_s2": 1.2128700457426966
+        },
+        {
+          "bundle": "pass_06_375bfc4261006b3d",
+          "baseline_rmse_rad_s2": 1.314726159340209,
+          "stribeck_rmse_rad_s2": 2.1839945728239303
+        }
+      ],
+      "mean_held_out_rmse_rad_s2": {
+        "baseline": 1.2527932364852303,
+        "stribeck": 1.5940003859427154
+      },
+      "interpretation_flags": [
+        "Common speed band does not bracket the fitted transition.",
+        "c is on a numerical bound."
+      ]
+    }
+  },
+  "breakaway": {
+    "method": "encoder-onset-v1",
+    "quantity": "applied PWM at first persistent encoder motion",
+    "unit": "percent",
+    "breakaway_torque_mNm": null,
+    "included": 4
+  }
+}
