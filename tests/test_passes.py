@@ -49,10 +49,12 @@ class Tests(unittest.TestCase):
         class Probe:
             def coast(self, angle):
                 return angle
+            def onset(self, angle):
+                return ('onset',angle)
             def repeat_primary(self):
                 return 'backup'
         self.assertEqual([run_parabola.script(i).run(Probe()) for i in range(1,21)],
-                         [0]*3+[90]*3+[30]*3+[60]*3+['backup']*8)
+                         [0]*3+[90]*3+[30]*3+[60]*3+['backup']+[('onset',a) for a in (60,30,90,0)]+['backup']*3)
         with contextlib.redirect_stdout(io.StringIO()),patch('builtins.input',side_effect=['20','6']):
             self.assertEqual(run_parabola.main([]),0)
 

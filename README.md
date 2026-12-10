@@ -4,7 +4,7 @@
 >
 > Install and check the software with the wheel stationary. Each powered pass requires an operator at the guarded fixture with the independent motor-branch switch within reach. Use that switch if drive must be interrupted independently of the Pi.
 
-This repository runs the Pittman motor and flywheel experiment from a Raspberry Pi. Each primary pass spins the wheel to a measured plateau near 500 RPM, releases it and records the coast and standstill. One entry script selects the pass, fixture angle and operating mode. For a new Pi, start with [Installation and Setup](#installation-and-setup).
+This repository runs the Pittman motor and flywheel experiment from a Raspberry Pi. Each coast pass spins the wheel to a measured plateau near 500 RPM, releases it and records the coast and standstill. Dedicated startup passes measure applied PWM at first persistent encoder motion. One entry script selects the pass, fixture angle and operating mode. For a new Pi, start with [Installation and Setup](#installation-and-setup).
 
 | Component | Role |
 |---|---|
@@ -139,15 +139,25 @@ Close any serial monitor first. If the uploader asks for Program mode, press the
 | 4–6 | 90° | Three independent releases, one per pass |
 | 7–9 | 30° | Three independent releases, one per pass |
 | 10–12 | 60° | Three independent releases, one per pass |
-| 13–20 | Latch of the selected primary | One manually selected repeat per backup |
+| 13 | Latch of the selected coast | Backup for passes 1–12 |
+| 14, 15, 16, 17 | 60°, 30°, 90°, 0°, respectively | One forward breakaway screen per pass |
+| 18–20 | Latch of the selected experiment | Backup for any coast (1–12) or breakaway screen (14–17) |
 
 1. **Prepare the fixture.** With the wheel stationary and drive isolated, secure the scheduled latch and close the guard. Confirm the encoder, thermistor, clamp and independent stop are in service. For an authorized pass, power the motor branch and stay at the switch.
-2. **Select one pass.** From the checkout root, run `python3 run_parabola.py`. Enter the pass number. Choose **G** for a powered ground rehearsal, **R** for an authorized reduced-gravity pass, or press Enter to preview. A backup prompts for the primary pass (1–12) to repeat. A blank answer leaves the backup unused.
+2. **Select one pass.** From the checkout root, run `python3 run_parabola.py`. Enter the pass number. Choose **G** for a powered ground rehearsal, **R** for an authorized reduced-gravity pass, or press Enter to preview. A backup prompts for the scheduled pass to repeat. Pass 13 retains its original coast role. A blank answer leaves the backup unused.
 3. **Confirm readiness.** Enter your name and the exact slot and angle shown in the READY prompt. For example, pass 1 requires `READY 1 0`. Preflight checks the stationary fixture under **1 g**. Keep both USB ports free of other tools.
 4. **Start the window.** Wait for `Stationary reference acquired`. Enter `START` and press Enter at the intended phase entry, within 60 seconds of that prompt. The Pi timestamps receipt. Ground mode opens a timed 20 s rehearsal. Reduced-g mode also requires a team-approved specific-force ceiling in g. START must be inside that band, and the first band exit closes the window.
-5. **Observe completion.** The runner applies 10% duty, releases at the detected plateau or release ceiling, and continues recording through standstill. Enter `END` to close the science window early. An early exit during drive initiates release. Wait for the recording and archive result, and verify physical standstill before isolating drive and changing the latch.
+5. **Observe completion.** For a coast pass, the runner applies 10% duty, releases at the detected plateau or release ceiling, and continues recording through standstill. Enter `END` to close the science window early. An early exit during drive initiates release. Wait for the recording and archive result, and verify physical standstill before isolating drive and changing the latch.
 
 The tested profile uses a 650 RPM release ceiling, 750 RPM hard speed cutoff, 15 s drive cap and command-52 release at 32,768 duty counts/s. The host guards are ±1.78 A, 21.7–24.4 V and 40 °C at the motor surface, with a 50 ms telemetry guard. The measured plateau and stop time are recorded for every pass. Reduced-gravity operation requires separate approval for the apparatus and environment. [Pass configuration](config/release500.json)
+
+### Breakaway passes
+
+Use the same selector, READY, stationary 1 g latch check and START cue for passes 14–17. A preview such as `python3 run_parabola.py --slot 14 --preview` identifies the latch and ramp. After START, the recorder checks at least 2 s of stationary, zero-drive samples. It then requests 0.25% more forward PWM every 0.5 s up to 3%. A candidate starts at the first encoder count above the resting count. Three consecutive samples above rest and at least two counts of net displacement confirm onset. Release follows immediately. The ramp also ends at a 30 RPM release ceiling, a 6.5 s powered time cap or phase exit. All runs use the existing current, voltage, temperature, telemetry and standstill checks, with a 100 RPM hard speed cutoff for this ramp. Each authorized pass allows one start. One pass per angle gives an initial comparison. Use independent repeats to quantify its variation.
+
+The per-pass `model.json` records the last sample before the crossing, the first crossing and its confirmation, including timestamps, count, command, applied PWM, signed current and bus voltage. The raw file retains temperature, IMU data and all steps. An undetected start through the cap is recorded explicitly. The measured quantity is applied PWM at detectable forward motion. Controller current is uncalibrated, so the report leaves absolute breakaway torque empty.
+
+**Pittman motor reference.** The 9236S009-R1-SP product sheet lists an E30B encoder with 500 cycles/rev. Nominal ×4 quadrature gives 2,000 counts/rev or 0.18° per count. Sub-count motion can precede detection. At 25 °C the listed torque constant is 6.49 oz·in/A (45.8 mN·m/A), terminal resistance 2.49 Ω, inductance 2.6 mH and electrical time constant 1.1 ms. The 0.5 s step dwell is much longer than the nominal motor electrical time constant. Torque conversion would require actual armature current. The motor-only Coulomb torque of 0.8 oz·in (5.65 mN·m) and viscous damping of 0.053 oz·in/krpm are moving-loss references. The data sheet gives no assembled static-friction calibration. [Pittman specifications, p. 1 and nominal conditions on the performance plot](https://github.com/andres-permuy/microg-joint-friction/blob/26887be/sources/hardware_specs/Ametek_Pittman_9236S009.pdf)
 
 ## Recordings and Replay
 
@@ -181,6 +191,8 @@ After the last pass, run the offline analysis from the checkout root. Install th
 ```
 
 For flight data, use `--mode reduced-g`. The script reads every published pass in the selected environment and verifies its checksums. Each eligible release, including a backup, contributes equal weight within its fixture angle. To select a single collection, add `--series recordings/SERIES_NAME`. This also includes nested attempts. A faulted or duplicate recording is listed with its exclusion reason.
+
+Run the same command after the new passes. It reuses the archived coast positions and adds a separate onset-versus-angle panel in applied PWM percent for eligible breakaway passes. Each marker is one run. A triangle indicates no confirmed onset at the tested cap. Faulted and interrupted acquisitions retain their reason in the inventory. The coast fits keep their original torque scale and inputs. For a series filter, use the same recording root for coasts and ramps or omit the filter to include all matched bundles in that environment.
 
 Open **Stribeck_Model.svg** in `model_results/ground/` or `model_results/reduced-g/`. The companion **Stribeck_Model.json** lists the input digests, coefficients in angular units, fit flags and errors for each held-out release. A series selection gets its own subfolder. The script prints both output paths. [Ground figure](model_results/ground/Stribeck_Model.svg) · [Ground coefficients and validation](model_results/ground/Stribeck_Model.json)
 

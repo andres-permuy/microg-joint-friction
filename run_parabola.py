@@ -30,21 +30,30 @@ class Session:
         self.primary = args.slot
 
     def repeat_primary(self):
+        choices = tuple(range(1,13)) if self.args.slot == 13 else (*range(1,13), *range(14,18))
+        label = '1–12' if self.args.slot == 13 else '1–12 or 14–17'
         if self.args.repeat is None:
-            answer = input('Primary pass to repeat (1–12), or Enter to leave backup unused: ').strip()
+            answer = input(f'Pass to repeat ({label}), or Enter to leave backup unused: ').strip()
             if not answer:
                 return 0
             original = int(answer)
         else:
             original = self.args.repeat
-        if original not in range(1,13):
-            raise ValueError('A backup repeats a primary from 1 through 12')
+        if original not in choices:
+            raise ValueError(f'Select a repeat from {label}')
         self.primary = original
         return script(original).run(self)
 
     def coast(self, angle):
+        return self.acquire(angle, 'coast')
+
+    def onset(self, angle):
+        return self.acquire(angle, 'encoder-onset-v1')
+
+    def acquire(self, angle, kind):
         args = self.args
-        print(f'Pass {args.slot:02d}, primary {self.primary:02d}: {angle}° latch, nominal 500 RPM, one 20 s window.')
+        description = 'nominal 500 RPM coast' if kind == 'coast' else 'one forward onset ramp, 0.25% duty steps to 3%'
+        print(f'Pass {args.slot:02d}, primary {self.primary:02d}: {angle}° latch, {description}, one 20 s window.')
         if args.replay:
             from acquisition.results import publish
             result, summary = publish(args.replay, args.slot, self.primary, angle)
@@ -87,13 +96,13 @@ class Session:
         if not operator or input(f'Type READY {args.slot} {angle} to proceed: ').strip() != f'READY {args.slot} {angle}':
             print('Cancelled before opening hardware.')
             return 1
-        return capture(args.slot, self.primary, angle, args.output, args.max_g, operator)
+        return capture(args.slot, self.primary, angle, args.output, args.max_g, operator, kind=kind)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--slot', type=int, choices=range(1,21))
-    parser.add_argument('--repeat', type=int, choices=range(1,13), help='Primary pass for a backup slot')
+    parser.add_argument('--repeat', type=int, choices=(*range(1,13), *range(14,18)), help='Scheduled pass for a backup slot')
     parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parent/'recordings')
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--preview', action='store_true', help='Show the selected pass without starting acquisition')
@@ -113,7 +122,20 @@ def main(argv=None):
             if not answer:
                 return 0
             args.slot = int(answer)
-        if args.slot not in range(1,21) or (args.repeat is not None and args.slot <= 12):
+        # Earlier recordings used slots 13–20 solely as coast backups. Replay their captured identity.
+        if args.replay:
+            manifest = json.loads((args.replay/'manifest.json').read_text())
+            if 'slot' in manifest:
+                primary = manifest['primary']
+                if args.slot != manifest['slot'] or args.repeat not in (None,primary):
+                    raise ValueError('Recorded slot/primary differs from selection')
+                expected = 'encoder-onset-v1' if primary in range(14,18) else 'coast'
+                if primary not in (*range(1,13),*range(14,18)) or manifest.get('experiment_kind','coast') != expected:
+                    raise ValueError('Invalid recorded primary or experiment kind')
+                session = Session(args)
+                session.primary = primary
+                return script(primary).run(session)
+        if args.slot not in range(1,21) or (args.repeat is not None and args.slot not in (13,18,19,20)):
             raise ValueError('Choose a pass 1–20; only backup slots take --repeat')
         if interactive_menu and not (args.preview or args.ground or args.reduced_g or args.replay):
             choice = input('Mode: [Enter] preview, G ground rehearsal, R reduced-g acquisition: ').strip().upper()

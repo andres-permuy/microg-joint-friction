@@ -1,4 +1,4 @@
-"""Backup for a manually selected primary pass."""
+"""Backup for a coast or breakaway repeat."""
 
 
 def run(session):

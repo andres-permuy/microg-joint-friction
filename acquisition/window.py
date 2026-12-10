@@ -71,10 +71,10 @@ class WindowRun(ResearchRun):
     def frame(self, phase):
         # Apply the existing surface-temperature guard also while waiting.
         row = super().frame(phase)
-        if phase == 'WAIT_FOR_START' and self.temp_window:
+        if phase in ('WAIT_FOR_START','BREAKAWAY_REST') and self.temp_window:
             from statistics import median
             if median(x[1] for x in self.temp_window) >= self.plan['envelope']['max_surface_temp_c']:
-                raise motor.Fault('Surface temperature limit while waiting for START')
+                raise motor.Fault('Surface temperature limit during stationary reference')
         w = self.window
         if w.start is not None and w.end is None:
             sample_time = self.combined[-1]['timing']['teensy_host_midpoint_ns'] / 1e9

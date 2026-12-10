@@ -1,5 +1,5 @@
-"""Backup for a manually selected primary pass."""
+"""30° forward breakaway screen, one slow duty ramp."""
 
 
 def run(session):
-    return session.repeat_primary()
+    return session.onset(30)

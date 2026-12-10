@@ -74,6 +74,8 @@ def read_coasts(data_dir, mode, selected):
     signature = None
     settings = None
     matched = set()
+    onset_signature = None
+    assembly_signature = None
     for bundle in sorted(data_dir.glob("pass_*")):
         if not bundle.is_dir():
             continue
@@ -97,6 +99,37 @@ def read_coasts(data_dir, mode, selected):
                    angle_deg=record["operator_orientation_deg"], manifest_sha256=manifest_hash,
                    combined_sha256=hashes.get("combined.csv"), status="excluded")
         inventory.append(row)
+        if record.get("experiment_kind") == "encoder-onset-v1":
+            row["experiment_kind"] = "encoder-onset-v1"
+            if (record["outcome"] != "complete" or record["fault_latched"] or not record["final_idle_verified"]
+                    or not window["usable_window"]):
+                row["reason"] = window.get("reason",record["reason"])
+                continue
+            raw_hash = row["combined_sha256"]
+            if (not raw_hash or raw_hash != model["source_sha256"].get("combined.csv")
+                    or model.get("onset") != window or window["status"] not in ("detected","no_confirmed_onset_at_cap")
+                    or (row["slot"],row["primary"],row["angle_deg"]) != (model["slot"],model["primary"],model["angle_deg"])
+                    or record["orientation_screen"]["matched_nominal_angle_deg"] != row["angle_deg"]):
+                raise ValueError(f"Inconsistent onset bundle: {bundle}")
+            signature_now = (window["protocol"], record["research_point"], record["research_plan"]["release_accel_raw_s"])
+            if onset_signature is not None and onset_signature != signature_now:
+                raise ValueError("Different onset ramp protocols. Select a matched --series.")
+            onset_signature = signature_now
+            if raw_hash in seen:
+                row["reason"] = "Duplicate combined recording"
+                continue
+            seen.add(raw_hash)
+            row.update(status="included", onset=window)
+        if row.get("experiment_kind") == "encoder-onset-v1" or window.get("usable_window"):
+            assembly = (record["source_configs"],record["nominal_cpr"],record["research_plan"]["supply_description"],
+                        record["phase_window"]["max_specific_force_g"])
+            if assembly_signature is not None and assembly_signature != assembly:
+                raise ValueError("Different hardware, calibration, supply or phase settings. Select a matched --series.")
+            assembly_signature = assembly
+        if row.get("experiment_kind") == "encoder-onset-v1":
+            if settings is None:
+                settings = record["source_configs"]["analysis"], None
+            continue
         if (record["outcome"] != "complete" or record["fault_latched"] is not False
                 or record["final_idle_verified"] is not True or not window["usable_window"]
                 or not model["baseline"]):
@@ -142,7 +175,7 @@ def read_coasts(data_dir, mode, selected):
     if selected is not None and selected - matched:
         raise ValueError("Some selected captures have no published bundle. Replay those passes first.")
     if not seen:
-        raise ValueError(f"No eligible {mode} coasts in {data_dir}")
+        raise ValueError(f"No eligible {mode} passes in {data_dir}")
     return groups, inventory, settings
 
 
@@ -258,9 +291,11 @@ def render(report, observations, path):
     plt.rcParams.update({"font.family":"DejaVu Sans", "svg.fonttype":"none", "svg.hashsalt":"stribeck-pool-1",
                          "axes.spines.top":False, "axes.spines.right":False, "axes.labelcolor":"#33414a",
                          "text.color":"#182b35", "xtick.color":"#45545e", "ytick.color":"#45545e"})
-    fig = plt.figure(figsize=(13.4, 8.2))
+    onset_rows = [r for r in report["inventory"] if r.get("experiment_kind") == "encoder-onset-v1"
+                  and r["status"] == "included"]
+    fig = plt.figure(figsize=(13.4, 10.6 if onset_rows else 8.2))
     grid = fig.add_gridspec(2, 3, width_ratios=(1,1,.79), left=.08, right=.975, top=.80,
-                            bottom=.15, wspace=.30, hspace=.47)
+                            bottom=.36 if onset_rows else .15, wspace=.30, hspace=.47)
     mode = {"ground":"Ground rehearsal", "reduced-g":"Reduced gravity"}[report["mode"]]
     count = sum(g["n"] for g in report["orientations"].values())
     fig.text(.08,.936,"Stribeck model", fontsize=25, fontweight="bold")
@@ -310,6 +345,24 @@ def render(report, observations, path):
     notes.text(.20,.56,"Encoder loss by speed bin",va="center",fontsize=10)
     notes.text(0,.40,"Dots average the release medians.\nWhiskers span those medians.",va="top",fontsize=9,linespacing=1.5)
     notes.text(0,.16,"The signed reference is schematic.\nReverse motion and static breakaway\nwere unmeasured.",va="top",fontsize=9,linespacing=1.5)
+    if onset_rows:
+        ax = fig.add_axes([.08,.15,.55,.115])
+        ax.set_title("Forward motion onset by fixture angle",loc="left",fontsize=12,fontweight="bold")
+        # Offset repeated markers horizontally so individual runs remain visible.
+        for angle in ANGLES:
+            group = [r for r in onset_rows if r["angle_deg"] == angle]
+            for i,row in enumerate(group):
+                entry = row["onset"]
+                event = entry["event"]
+                x = angle + (i-(len(group)-1)/2)*min(2,10/len(group))
+                level = event["applied_pwm_percent"] if event else entry["peak_applied_pwm_percent"]
+                ax.scatter(x,level,marker="o" if event else "^",color=BLUE if event else ORANGE,s=28)
+        ax.set(xlim=(-10,100),ylim=(0,3.3),xticks=list(ANGLES),xlabel="Fixture angle (°)",ylabel="Applied PWM (%)")
+        ax.grid(axis="y",alpha=.22)
+        fig.text(.68,.235,"Circle   First persistent forward motion\nTriangle   No confirmed onset at cap",
+                 va="top",fontsize=9,linespacing=1.6)
+        fig.text(.68,.179,"One marker per ramp. Torque at rest\nrequires calibrated armature current or torque.",
+                 va="top",fontsize=9)
     caption = (f"Torque uses provisional total inertia J = {inertia:.7g} kg·m²." if inertia is not None
                else "The recorded calibration supplies no total inertia.")
     fig.text(.08,.065,caption+"   Curves cover the shared measured speed band at each latch.",fontsize=10)
@@ -341,6 +394,11 @@ def main():
                   law="loss = c + b*w + excess*exp(-(w/ws)^2), w in rad/s",
                   units={"c":"rad/s²","b":"1/s","excess":"rad/s²","ws":"rad/s"},
                   inventory=inventory, orientations={})
+    onset_rows = [r for r in inventory if r.get("experiment_kind") == "encoder-onset-v1"]
+    if onset_rows:
+        report["breakaway"] = dict(method="encoder-onset-v1", quantity="applied PWM at first persistent encoder motion",
+                                   unit="percent", breakaway_torque_mNm=None,
+                                   included=sum(r["status"] == "included" for r in onset_rows))
     observations = {}
     for angle, releases in groups.items():
         if releases:

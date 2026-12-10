@@ -54,7 +54,9 @@ def publish(directory, slot, primary, angle, *, root=None):
         expected = json.loads(archive.read_text())
         if any(h != expected.get('capture/'+name) for name,h in hashes.items()):
             raise ValueError('Archived capture checksum mismatch')
-    key = hashlib.sha256(json.dumps([VERSION, slot, primary, angle, hashes], sort_keys=True).encode()).hexdigest()[:16]
+    is_onset = manifest.get('experiment_kind') == 'encoder-onset-v1'
+    version = 'encoder-onset-v1' if is_onset else VERSION
+    key = hashlib.sha256(json.dumps([version, slot, primary, angle, hashes], sort_keys=True).encode()).hexdigest()[:16]
     parent = (RESULTS if root is None else Path(root))/mode
     parent.mkdir(exist_ok=True, parents=True)
     dest = parent/f'pass_{slot:02d}_{key}'
@@ -71,6 +73,10 @@ def publish(directory, slot, primary, angle, *, root=None):
             reason = f"Capture {manifest.get('outcome')}: {manifest.get('reason')}; final idle = {manifest.get('final_idle_verified')}"
             window = dict(usable_window=False, reason=reason)
             model['reason'] = reason
+        elif is_onset:
+            from acquisition.onset import review
+            window = review(temp, manifest)
+            model.update(status=window.get('status','excluded'), reason=window.get('reason'))
         else:
             try:
                 window, selected, m = review_samples(temp, angle)
@@ -88,9 +94,14 @@ def publish(directory, slot, primary, angle, *, root=None):
                     del model[name]
             else:
                 model['reason'] = window.get('reason', 'Plateau or contiguous in-window coast did not meet the recorded analysis criteria')
-        model.update(method=VERSION, slot=slot, primary=primary, angle_deg=angle, mode=mode,
-                     source_sha256=hashes, equation='-dω/dt = c + excess exp(-(ω/ws)^2) + b ω (forward motion)',
-                     scope='Single-pass net retarding loss. Torque scaling uses provisional inertia; electrical passivity and static breakaway are unverified.')
+        model.update(method=version, slot=slot, primary=primary, angle_deg=angle, mode=mode,
+                     source_sha256=hashes)
+        if is_onset:
+            model.update(experiment_kind=version, onset=window, breakaway_torque_mNm=None,
+                         scope='Applied PWM at first persistent forward encoder motion.')
+        else:
+            model.update(equation='-dω/dt = c + excess exp(-(ω/ws)^2) + b ω (forward motion)',
+                         scope='Single-pass net retarding loss. Torque scaling uses provisional inertia; electrical passivity and static breakaway are unverified.')
         dump(temp/'model.json', model)
         dump(temp/'window.json', window)
         dump(temp/'checksums.json', {p.name:checksum(p) for p in sorted(temp.iterdir())})

@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 from copy import deepcopy
 
-from acquisition import motor
+from acquisition import motor, onset
 from acquisition.combined import configs, check_envelope, export_combined, SENSOR_TIMEOUT_S
 from acquisition.storage import archive_staged_trial, sync_directory
 from acquisition.window import Window, WindowRun
@@ -28,7 +28,7 @@ def write_record(path, data):
         os.fsync(file.fileno())
 
 
-def capture(slot, primary, angle, output, max_g, operator):
+def capture(slot, primary, angle, output, max_g, operator, *, kind="coast"):
     from basicmicro import Basicmicro
     if importlib.metadata.version('basicmicro') != '2.0.10':
         raise ValueError('Expected BasicMicro 2.0.10')
@@ -47,6 +47,15 @@ def capture(slot, primary, angle, output, max_g, operator):
         or (limits['max_duty_percent'], limits['max_speed_rpm'], limits['max_drive_s'],
             limits['max_surface_temp_c'], limits['min_reported_current_a']) != (10,750,15,40,-1.78)):
         raise ValueError('Configuration differs from the matched 500 RPM pass')
+    run_class = WindowRun
+    if kind == onset.KIND:
+        if onset.ANGLES.get(primary) != angle or (slot != primary and slot not in (18,19,20)):
+            raise ValueError('Onset slot or angle mismatch')
+        plan = onset.onset_plan(plan)
+        point = plan['points'][0]
+        run_class = onset.OnsetRun
+    elif kind != 'coast':
+        raise ValueError('Unknown experiment kind')
     mode = 'ground' if max_g is None else 'reduced-g'
     root = output.resolve() / mode
     root.mkdir(parents=True, exist_ok=True)
@@ -83,7 +92,7 @@ def capture(slot, primary, angle, output, max_g, operator):
                 try:
                     if not rc.Open():
                         raise motor.Fault('Could not open RoboClaw')
-                    run = WindowRun(rc, journal, teensy, cfg, orientation=angle,
+                    run = run_class(rc, journal, teensy, cfg, orientation=angle,
                                     target=point['target_rpm'], duty_percent=point['duty_percent'],
                                     plan=plan, point=point, window=window)
                     manifest = run.execute(True)
@@ -98,6 +107,8 @@ def capture(slot, primary, angle, output, max_g, operator):
                 manifest.update(slot=slot, primary=primary, operator_orientation_deg=angle, source_configs=cfg,
                                 combined_attempts=len(records), combined_accepted=sum(r['accepted'] for r in records),
                                 orientation_screen=run.orientation_screen if run else None, mode=mode, revision=revision)
+                if kind == onset.KIND:
+                    manifest['experiment_kind'] = kind
                 journal.finish(manifest, run.rows if run else [])
                 export_combined(records, run.rows if run else [], journal.root/'combined.csv')
                 archive_staged_trial(tmp, dest)
@@ -110,7 +121,7 @@ def capture(slot, primary, angle, output, max_g, operator):
             print(f"Pass stopped: {manifest.get('reason')}. Verify physical standstill at the independent switch. "
                   f"Raw record: {dest}", flush=True)
         else:
-            print(f'Standstill verified. Raw archive: {dest}. Fitting the recorded coast.', flush=True)
+            print(f'Standstill verified. Raw archive: {dest}. Analyzing the recording.', flush=True)
         from acquisition.results import publish
         bundle, report = publish(dest/'capture', slot, primary, angle)
         write_record(dest/'window.json', report)
