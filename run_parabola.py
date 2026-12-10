@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Select and run one parabola; backup slots always require a primary pass."""
+import argparse
+import importlib
+import json
+from pathlib import Path
+import sys
+
+
+def script(number):
+    return importlib.import_module(f'parabolas.p{number:02d}')
+
+
+class Session:
+    def __init__(self, args):
+        self.args = args
+        self.primary = args.slot
+
+    def repeat_primary(self):
+        if self.args.repeat is None:
+            answer = input('Primary pass to repeat (1–12), or Enter to leave backup unused: ').strip()
+            if not answer:
+                return 0
+            original = int(answer)
+        else:
+            original = self.args.repeat
+        if original not in range(1,13):
+            raise ValueError('A backup repeats a primary from 1 through 12')
+        self.primary = original
+        return script(original).run(self)
+
+    def coast(self, angle):
+        args = self.args
+        print(f'Pass {args.slot:02d}, primary {self.primary:02d}: {angle}° latch, nominal 500 RPM, one 20 s window.')
+        if args.replay:
+            from acquisition.review import review
+            report = review(args.replay, angle)
+            print(json.dumps(report, indent=2))
+            return 0 if report['usable_window'] else 1
+        if not args.ground and not args.reduced_g:
+            print('Plan preview. Use --ground for a powered rehearsal or --reduced-g with the approved --max-g.')
+            return 0
+        if not sys.stdin.isatty():
+            raise ValueError('Powered capture requires an attended interactive terminal')
+        if args.reduced_g and (args.max_g is None or not 0 < args.max_g < 1):
+            raise ValueError('Enter the team-selected specific-force ceiling with --max-g for reduced-g acquisition')
+        print('Confirm authorization for this one pass, stationary wheel, correct secured latch, closed guard, '
+              'encoder connected, independent stop within reach and sole use of both USB devices. '
+              'Acquire the stationary fixture reference at 1 g. Any earlier fault requires review.')
+        operator = input('Operator name (Enter to cancel): ').strip()
+        if not operator or input(f'Type READY {args.slot} {angle} to proceed: ').strip() != f'READY {args.slot} {angle}':
+            print('Cancelled before opening hardware.')
+            return 1
+        from acquisition.capture import capture
+        return capture(args.slot, self.primary, angle, args.output, args.max_g, operator)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--slot', type=int, choices=range(1,21))
+    parser.add_argument('--repeat', type=int, choices=range(1,13), help='Primary pass for a backup slot')
+    parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parent/'recordings')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--ground', action='store_true', help='Supervised powered 1 g rehearsal')
+    modes.add_argument('--reduced-g', action='store_true', help='Supervised acquisition with operator cue and specific-force criterion')
+    modes.add_argument('--replay', type=Path, metavar='CAPTURE', help='Offline replay of one combined recording directory')
+    parser.add_argument('--max-g', type=float, help='Team-approved magnitude ceiling in g for the reduced-g phase')
+    args = parser.parse_args(argv)
+    if args.max_g is not None and not args.reduced_g:
+        parser.error('--max-g applies only to --reduced-g')
+    try:
+        if args.slot is None:
+            for index in range(1,21):
+                print(f'{index:2}  {script(index).__doc__}')
+            answer = input('Which parabola (1–20), or Enter to exit? ').strip()
+            if not answer:
+                return 0
+            args.slot = int(answer)
+        if args.slot not in range(1,21) or (args.repeat is not None and args.slot <= 12):
+            raise ValueError('Choose a pass 1–20; only backup slots take --repeat')
+        return script(args.slot).run(Session(args))
+    except (EOFError, KeyboardInterrupt):
+        print('Interrupted. Verify physical standstill if a capture was active.', file=sys.stderr)
+        return 1
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

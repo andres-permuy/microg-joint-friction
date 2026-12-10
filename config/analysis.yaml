@@ -1,0 +1,28 @@
+# Provisional offline analysis settings, not a physical operating envelope.
+trajectory:
+  window_s: 0.15
+  min_samples: 7
+  max_gap_s: 0.04
+  min_coverage_fraction: 0.8
+  min_rpm: 5.0
+
+# Provisional fitting eligibility and numerical search bounds, not motor limits.
+friction:
+  nominal_rotor_inertia_kg_m2: 0.00000706155
+  min_duration_s: 0.5
+  min_samples: 30
+  min_speed_span_rpm: 10.0
+  max_viscous_per_s: 20.0
+
+# Fixed p=2 moving Stribeck fit. Numerical settings, not operating limits.
+stribeck:
+  min_duration_s: 1.0
+  min_samples: 60
+  min_speed_span_rpm: 20.0
+  max_coulomb_rad_s2: 1000.0
+  max_excess_rad_s2: 1000.0
+  min_transition_rad_s: 0.1
+  max_transition_rad_s: 100.0
+  integration_step_s: 0.005
+  max_iterations: 80
+  min_relative_rmse_improvement: 0.05

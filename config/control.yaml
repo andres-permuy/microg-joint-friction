@@ -1,0 +1,58 @@
+# Synthetic test parameters ONLY. These do not establish a qualified speed,
+# duty, stopping time, or energy envelope for the physical apparatus.
+# There is deliberately no live actuation configuration in Phase 5A.
+simulation:
+  duty_raw: 655
+  max_pwm_raw: 1000
+  max_rpm: 300.0
+  preflight_timeout_s: 2.0
+  drive_duration_s: 1.0
+  release_timeout_s: 2.0
+  coast_timeout_s: 5.0
+  freewheel_dwell_s: 0.1
+  stationary_dwell_s: 0.3
+
+# Historical feedforward data: V8.1, final-second means of
+# duty_check_20261208_185632_012487.csv. Not an authorized motion envelope.
+rpm_targeting:
+  historical_cpr: 2000
+  calibration_points:  # [commanded duty percent, reported RPM]
+    - [5, 222.8447368421]
+    - [10, 488.9447368421]
+    - [20, 998.0368421053]
+    - [35, 1766.0257894737]
+    - [45, 2276.3684210526]
+    - [65, 3299.3731578947]
+    - [75, 3802.0436842105]
+    - [85, 4291.6010526316]
+  # Synthetic RPM-mode envelope; does not authorize physical motion.
+  simulation_max_pwm_raw: 2621
+  simulation_max_rpm: 450.0
+  simulation_drive_duration_s: 12.0
+  default_target_rpm: 300.0
+  # V8.1 deadband and trim law; observation timing is for offline tests.
+  target_abs_rpm: 15.0
+  target_rel_percent: 1.0
+  trim_gain_percent_per_rpm: 0.005
+  max_trim_percent: 0.25
+  speed_window_s: 1.0
+  trim_interval_s: 2.0
+  max_slope_rpm_s: 2.0
+
+# Mock command transport only. These times are not a live safety qualification.
+command_dispatch:
+  refresh_interval_s: 0.1
+  acknowledgement_budget_s: 0.05
+
+# Retrospective/synthetic plateau criteria; not qualified live settings.
+steady_state:
+  window_s: 1.0
+  confirmation_s: 0.5
+  measurement_s: 1.0
+  min_samples: 15
+  max_gap_s: 0.15
+  min_rpm: 5.0
+  abs_sd_rpm: 1.0
+  rel_sd_percent: 1.0
+  max_slope_rpm_s: 2.0
+  pwm_tolerance_raw: 1
