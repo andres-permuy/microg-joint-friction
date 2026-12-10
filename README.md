@@ -67,7 +67,7 @@ cd microg-parabola
 ./setup_roboclaw.sh
 ```
 
-The clone command uses an SSH key with repository access. For HTTPS, use `https://github.com/andres-permuy/microg-joint-friction.git` as the clone URL. On a new Ubuntu installation that lacks Git, run `sudo apt-get update` and `sudo apt-get install git` first. For an existing checkout of this branch, start with `./setup_roboclaw.sh` in its root.
+The clone command uses an SSH key with repository access. For HTTPS, use `https://github.com/andres-permuy/microg-joint-friction.git` as the clone URL. After this branch is merged into the default branch, omit `--branch parabola-experiments` to clone the default. On a new Ubuntu installation that lacks Git, run `sudo apt-get update` and `sudo apt-get install git` first. For an existing checkout of this branch, start with `./setup_roboclaw.sh` in its root.
 
 Setup creates `.venv/` **inside this clone**, installs BasicMicro 2.0.10, pySerial 3.5 and PyYAML 6.0.3, checks the SDK methods and configuration, and runs the offline test suite. Look for `Runtime and offline checks passed.` If setup adds your account to `dialout`, log out of the Pi and start a new login before opening either USB port.
 
@@ -152,7 +152,7 @@ After recording ground pass 1, check that the manifest reports `outcome: complet
 python run_parabola.py --slot 1 --replay recordings/ground/pass_01/capture
 ```
 
-New recordings use their captured phase times. Historical ground trials use a simulated 20 s window from the first preflight sample. The IMU measures specific force at the fixture, including vibration. The coast is a measurement of net retardation; mechanical friction alone, absolute breakaway torque and transient peak bus voltage require additional evidence. Ground data and model fitting are maintained on [stribeck_testing](https://github.com/andres-permuy/microg-joint-friction/tree/stribeck_testing).
+New recordings use their captured phase times. Historical ground trials use a simulated 20 s window from the first preflight sample. The IMU measures specific force at the fixture, including vibration. The coast measures net retardation. Isolating mechanical friction or reporting absolute breakaway torque or peak transient bus voltage requires additional evidence. Ground data and model fitting are maintained on [stribeck_testing](https://github.com/andres-permuy/microg-joint-friction/tree/stribeck_testing).
 
 ## Troubleshooting
 
