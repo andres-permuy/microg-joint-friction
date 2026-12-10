@@ -74,7 +74,6 @@ def read_coasts(data_dir, mode, selected):
     signature = None
     settings = None
     matched = set()
-    onset_signature = None
     assembly_signature = None
     for bundle in sorted(data_dir.glob("pass_*")):
         if not bundle.is_dir():
@@ -111,10 +110,22 @@ def read_coasts(data_dir, mode, selected):
                     or (row["slot"],row["primary"],row["angle_deg"]) != (model["slot"],model["primary"],model["angle_deg"])
                     or record["orientation_screen"]["matched_nominal_angle_deg"] != row["angle_deg"]):
                 raise ValueError(f"Inconsistent onset bundle: {bundle}")
-            signature_now = (window["protocol"], record["research_point"], record["research_plan"]["release_accel_raw_s"])
-            if onset_signature is not None and onset_signature != signature_now:
-                raise ValueError("Different onset ramp protocols. Select a matched --series.")
-            onset_signature = signature_now
+            protocol = window["protocol"]
+            steps = protocol.get("steps_percent")
+            if steps is None and protocol.get("step_percent") == .25:
+                steps = [.25*i for i in range(1,13)]
+            if not steps or any(b <= a for a,b in zip([0]+steps,steps)):
+                raise ValueError(f"Missing or invalid recorded ramp steps: {bundle}")
+            schedule = ", ".join(f"{v:g}" for v in steps)
+            row["ramp_schedule_percent"] = schedule
+            if window["event"]:
+                first_command = int(window["event"]["first"]["command_raw"])
+                commands = [round(v*32767/100) for v in steps]
+                if first_command not in commands:
+                    raise ValueError(f"Onset sample command is outside its recorded schedule: {bundle}")
+                index = commands.index(first_command)
+                row["prior_command_percent"] = steps[index-1] if index else 0.
+                row["onset_command_percent"] = steps[index]
             if raw_hash in seen:
                 row["reason"] = "Duplicate combined recording"
                 continue
@@ -356,12 +367,14 @@ def render(report, observations, path):
                 event = entry["event"]
                 x = angle + (i-(len(group)-1)/2)*min(2,10/len(group))
                 level = event["applied_pwm_percent"] if event else entry["peak_applied_pwm_percent"]
-                ax.scatter(x,level,marker="o" if event else "^",color=BLUE if event else ORANGE,s=28)
-        ax.set(xlim=(-10,100),ylim=(0,3.3),xticks=list(ANGLES),xlabel="Fixture angle (°)",ylabel="Applied PWM (%)")
+                is_pilot = "step_percent" in entry["protocol"]
+                ax.scatter(x,level,marker=("s" if is_pilot else "o") if event else "^",
+                           facecolor="white" if is_pilot else BLUE, edgecolor=ORANGE if is_pilot else BLUE,s=32)
+        ax.set(xlim=(-10,100),ylim=(0,1.15*max(r["onset"]["peak_applied_pwm_percent"] for r in onset_rows)+.015),xticks=list(ANGLES),xlabel="Fixture angle (°)",ylabel="Applied PWM (%)")
         ax.grid(axis="y",alpha=.22)
-        fig.text(.68,.235,"Circle   First persistent forward motion\nTriangle   No confirmed onset at cap",
+        fig.text(.68,.235,"Circle   Fine ramp, detected onset\nSquare   Coarse pilot, detected onset\nTriangle   No confirmed onset at cap",
                  va="top",fontsize=9,linespacing=1.6)
-        fig.text(.68,.179,"One marker per ramp. Torque at rest\nrequires calibrated armature current or torque.",
+        fig.text(.68,.179,"One marker per ramp. Each schedule is\nrecorded with its raw PWM and counts.",
                  va="top",fontsize=9)
     caption = (f"Torque uses provisional total inertia J = {inertia:.7g} kg·m²." if inertia is not None
                else "The recorded calibration supplies no total inertia.")

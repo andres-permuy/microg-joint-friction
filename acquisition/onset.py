@@ -10,7 +10,7 @@ KIND = 'encoder-onset-v1'
 ANGLES = {14: 60, 15: 30, 16: 90, 17: 0}
 REST_S = 2.0
 STEP_S = 0.5
-STEP_PERCENT = 0.25
+STEPS_PERCENT = (0.025, 0.05, 0.075, 0.10, 0.125, 0.15, 0.20, 0.25, 0.5, 1.0, 2.0, 3.0)
 CAP_PERCENT = 3
 POINT = dict(id='encoder_onset', mode='coast', duty_percent=CAP_PERCENT, target_rpm=30,
              drive_s=6.5, trials=1, max_speed_rpm=100)
@@ -31,7 +31,7 @@ def onset_plan(release_plan):
     plan['envelope'].update(max_speed_rpm=POINT['max_speed_rpm'], max_drive_s=POINT['drive_s'],
                             max_duty_percent=CAP_PERCENT)
     plan['onset_protocol'] = dict(method=KIND, minimum_rest_s=REST_S, step_s=STEP_S,
-                                  step_percent=STEP_PERCENT, persistent_frames=3, minimum_counts=2)
+                                  steps_percent=list(STEPS_PERCENT), persistent_frames=3, minimum_counts=2)
     return plan
 
 
@@ -75,10 +75,10 @@ class OnsetRun(WindowRun):
             detector = OnsetDetector(self.last)
             self.final_idle = False
             self.drive_start = self.clock()
-            for step in range(1, round(CAP_PERCENT/STEP_PERCENT)+1):
+            for percent in STEPS_PERCENT:
                 if self.clock()-self.drive_start >= self.drive_cap:
                     return 'drive_time_cap'
-                command = motor.raw_duty(step*STEP_PERCENT)
+                command = motor.raw_duty(percent)
                 self.write(command)
                 step_start = self.clock()
                 while True:

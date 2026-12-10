@@ -52,7 +52,7 @@ class Session:
 
     def acquire(self, angle, kind):
         args = self.args
-        description = 'nominal 500 RPM coast' if kind == 'coast' else 'one forward onset ramp, 0.25% duty steps to 3%'
+        description = 'nominal 500 RPM coast' if kind == 'coast' else 'one forward onset ramp, fine PWM steps from 0.025% to 3%'
         print(f'Pass {args.slot:02d}, primary {self.primary:02d}: {angle}° latch, {description}, one 20 s window.')
         if args.replay:
             from acquisition.results import publish
