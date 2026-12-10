@@ -1,0 +1,99 @@
+{
+  "status": "detected",
+  "preference": null,
+  "baseline": null,
+  "stribeck": null,
+  "reason": null,
+  "method": "encoder-onset-v1",
+  "slot": 20,
+  "primary": 16,
+  "angle_deg": 90,
+  "mode": "ground",
+  "source_sha256": {
+    "manifest.json": "e019a32d3e4d1bd7cf623a86fa20f99daa62bf0ba9b9ce70104206fbea714832",
+    "combined.csv": "6f302cb91794c0ea362e436d4cf483cbd18c7031fe9c7ddc7f18057bb3f0ecd4"
+  },
+  "experiment_kind": "encoder-onset-v1",
+  "onset": {
+    "usable_window": true,
+    "status": "detected",
+    "event": {
+      "preceding": {
+        "encoder_time_s": 16370.030664358,
+        "pwm_time_s": 16370.0316840675,
+        "current_time_s": 16370.032298028,
+        "current_A": -0.38,
+        "voltage_V": 24.2,
+        "reported_pwm": 49.0,
+        "command_raw": 49.0,
+        "unwrapped_count": 8103783.0
+      },
+      "first": {
+        "encoder_time_s": 16370.040704939001,
+        "pwm_time_s": 16370.0417317965,
+        "current_time_s": 16370.0423243675,
+        "current_A": -0.39,
+        "voltage_V": 24.2,
+        "reported_pwm": 49.0,
+        "command_raw": 49.0,
+        "unwrapped_count": 8103784.0
+      },
+      "confirmed": {
+        "encoder_time_s": 16371.480655043,
+        "pwm_time_s": 16371.481551808,
+        "current_time_s": 16371.482276203,
+        "current_A": -0.38,
+        "voltage_V": 24.2,
+        "reported_pwm": 164.0,
+        "command_raw": 164.0,
+        "unwrapped_count": 8103785.0
+      },
+      "counts_at_confirmation": 2,
+      "applied_pwm_percent": 0.14954069643238624
+    },
+    "peak_applied_pwm_percent": 0.5005035554063539,
+    "nominal_deg_per_count": 0.18,
+    "temperature_c_at_first_count": 28.92546469712164,
+    "protocol": {
+      "method": "encoder-onset-v1",
+      "minimum_rest_s": 2.0,
+      "step_s": 0.5,
+      "steps_percent": [
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125,
+        0.15,
+        0.2,
+        0.25,
+        0.5,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "persistent_frames": 3,
+      "minimum_counts": 2
+    },
+    "motor_reference": {
+      "part": "Pittman 9236S009-R1-SP",
+      "nominal_temperature_c": 25,
+      "pdf": "https://github.com/andres-permuy/microg-joint-friction/blob/26887be/sources/hardware_specs/Ametek_Pittman_9236S009.pdf",
+      "pdf_sha256": "f2f1c6d46d0ba0886ece724deafaa590b4bdc2d37e11c015129168b4dde3d831",
+      "encoder_model": "E30B",
+      "encoder_cycles_per_rev": 500,
+      "nominal_quadrature_factor": 4,
+      "torque_constant_oz_in_per_A": 6.49,
+      "terminal_resistance_ohm": 2.49,
+      "inductance_mH": 2.6,
+      "electrical_time_constant_ms": 1.1,
+      "back_emf_V_per_krpm": 4.8,
+      "coulomb_oz_in": 0.8,
+      "viscous_oz_in_per_krpm": 0.053,
+      "motor_rotor_inertia_oz_in_s2": 0.001
+    },
+    "breakaway_torque_mNm": null
+  },
+  "breakaway_torque_mNm": null,
+  "scope": "Applied PWM at first persistent forward encoder motion."
+}

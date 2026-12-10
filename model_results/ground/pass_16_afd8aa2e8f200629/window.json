@@ -1,0 +1,4 @@
+{
+  "usable_window": false,
+  "reason": "Capture fault: Fault: Stationary IMU fixture orientation does not match operator label; final idle = False"
+}
