@@ -2,9 +2,22 @@
 """Select and run one parabola; backup slots always require a primary pass."""
 import argparse
 import importlib
+import importlib.metadata
+import os
+import re
 import json
 from pathlib import Path
 import sys
+
+
+def use_checkout_python():
+    """Keep an ordinary python3 invocation in the environment created by setup."""
+    venv = Path(__file__).resolve().parent / '.venv'
+    if venv.is_dir() and Path(sys.prefix).resolve() != venv.resolve():
+        python = venv / 'bin' / 'python'
+        if not os.access(python, os.X_OK):
+            raise SystemExit('Checkout environment is incomplete. Run ./setup_roboclaw.sh.')
+        os.execv(str(python), [str(python), str(Path(__file__).resolve()), *sys.argv[1:]])
 
 
 def script(number):
@@ -33,10 +46,11 @@ class Session:
         args = self.args
         print(f'Pass {args.slot:02d}, primary {self.primary:02d}: {angle}° latch, nominal 500 RPM, one 20 s window.')
         if args.replay:
-            from acquisition.review import review
-            report = review(args.replay, angle)
-            print(json.dumps(report, indent=2))
-            return 0 if report['usable_window'] else 1
+            from acquisition.results import publish
+            result, summary = publish(args.replay, args.slot, self.primary, angle)
+            print(f'Model results: {result}')
+            print(json.dumps(summary, indent=2))
+            return 0 if summary.get('usable_window') else 1
         if not args.ground and not args.reduced_g:
             print('Plan preview. Use --ground for a powered rehearsal or --reduced-g with the approved --max-g.')
             return 0
@@ -44,6 +58,28 @@ class Session:
             raise ValueError('Powered capture requires an attended interactive terminal')
         if args.reduced_g and (args.max_g is None or not 0 < args.max_g < 1):
             raise ValueError('Enter the team-selected specific-force ceiling with --max-g for reduced-g acquisition')
+        from basicmicro import Basicmicro  # Resolve the SDK before the operator arms anything.
+        from acquisition.capture import capture
+        if importlib.metadata.version('basicmicro') != '2.0.10':
+            raise ValueError('Expected BasicMicro 2.0.10. Run ./setup_roboclaw.sh.')
+        mode = 'ground' if args.ground else 'reduced-g'
+        destination = args.output / mode / f'pass_{args.slot:02d}'
+        if destination.exists():
+            manifest_path = destination / 'capture' / 'manifest.json'
+            previous = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
+            if not (args.ground and previous.get('outcome') == 'complete' and previous.get('fault_latched') is False
+                    and previous.get('final_idle_verified') is True):
+                raise ValueError(f'Pass {args.slot} is reserved at {destination}. Review the prior attempt before selecting a backup.')
+            print(f'Completed ground pass exists at {destination}. Its data will be preserved.')
+            series = input('Separate ground rehearsal series name, or Enter to cancel: ').strip()
+            if not series:
+                return 1
+            if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}',series):
+                raise ValueError('Use letters, digits, underscores or hyphens for the series name')
+            args.output = args.output/'series'/series
+            if (args.output/mode/destination.name).exists():
+                raise ValueError('This series already contains that pass')
+            print(f'Ground series: {args.output}. Use --output with this path for its other passes.')
         print('Confirm authorization for this one pass, stationary wheel, correct secured latch, closed guard, '
               'encoder connected, independent stop within reach and sole use of both USB devices. '
               'Acquire the stationary fixture reference at 1 g. Any earlier fault requires review.')
@@ -51,7 +87,6 @@ class Session:
         if not operator or input(f'Type READY {args.slot} {angle} to proceed: ').strip() != f'READY {args.slot} {angle}':
             print('Cancelled before opening hardware.')
             return 1
-        from acquisition.capture import capture
         return capture(args.slot, self.primary, angle, args.output, args.max_g, operator)
 
 
@@ -91,10 +126,14 @@ def main(argv=None):
     except (EOFError, KeyboardInterrupt):
         print('Interrupted. Verify physical standstill if a capture was active.', file=sys.stderr)
         return 1
+    except (ModuleNotFoundError, importlib.metadata.PackageNotFoundError) as exc:
+        print(f'Missing runtime dependency ({exc}). Run ./setup_roboclaw.sh from the checkout root.', file=sys.stderr)
+        return 1
     except (OSError, ValueError, TypeError, KeyError, RuntimeError) as exc:
         print(str(exc), file=sys.stderr)
         return 1
 
 
 if __name__ == '__main__':
+    use_checkout_python()
     raise SystemExit(main())

@@ -41,6 +41,7 @@ microg-parabola/
 ├── requirements.txt          # Pinned Python runtime
 ├── requirements-firmware.txt # Pinned PlatformIO build dependencies
 ├── teensy_motor_testing/     # PlatformIO project and Teensy firmware source
+├── model_results/            # Raw CSV, window and fitted model for each pass
 └── tests/                    # Hardware-free pass and fault tests
 ```
 
@@ -90,7 +91,7 @@ The earlier testing-branch installer ran `motor_velocity_trial_v8_1.py --self-te
 
 ### 3. Activate and verify the installation
 
-From the checkout root in each new terminal, activate the environment. For the fresh clone above, the path is `~/microg-parabola`.
+The entry script selects this checkout’s installed virtual environment even when launched with system `python3`. For direct package and diagnostic commands, activate the environment. For the fresh clone above, the path is `~/microg-parabola`.
 
 ```bash
 source .venv/bin/activate
@@ -140,7 +141,7 @@ Close any serial monitor first. If the uploader asks for Program mode, press the
 | 13–20 | Latch of the selected primary | One manually selected repeat per backup |
 
 1. **Prepare the fixture.** With the wheel stationary and drive isolated, secure the scheduled latch and close the guard. Confirm the encoder, thermistor, clamp and independent stop are in service. For an authorized pass, power the motor branch and stay at the switch.
-2. **Select one pass.** From the activated environment, run `python run_parabola.py`. Enter the pass number. Choose **G** for a powered ground rehearsal, **R** for an authorized reduced-gravity pass, or press Enter to preview. A backup prompts for the primary pass (1–12) to repeat. A blank answer leaves the backup unused.
+2. **Select one pass.** From the checkout root, run `python3 run_parabola.py`. Enter the pass number. Choose **G** for a powered ground rehearsal, **R** for an authorized reduced-gravity pass, or press Enter to preview. A backup prompts for the primary pass (1–12) to repeat. A blank answer leaves the backup unused.
 3. **Confirm readiness.** Enter your name and the exact slot and angle shown in the READY prompt. For example, pass 1 requires `READY 1 0`. Preflight checks the stationary fixture under **1 g**. Keep both USB ports free of other tools.
 4. **Start the window.** Wait for `Stationary reference acquired`. Enter `START` and press Enter at the intended phase entry, within 60 seconds of that prompt. The Pi timestamps receipt. Ground mode opens a timed 20 s rehearsal. Reduced-g mode also requires a team-approved specific-force ceiling in g. START must be inside that band, and the first band exit closes the window.
 5. **Observe completion.** The runner applies 10% duty, releases at the detected plateau or release ceiling, and continues recording through standstill. Enter `END` to close the science window early. An early exit during drive initiates release. Wait for the recording and archive result, and verify physical standstill before isolating drive and changing the latch.
@@ -149,7 +150,9 @@ The tested profile uses a 650 RPM release ceiling, 750 RPM hard speed cutoff, 15
 
 ## Recordings and Replay
 
-Each attempted pass reserves `recordings/ground/pass_NN/` or `recordings/reduced-g/pass_NN/`. Keep one output root throughout a campaign. Use `--output DIRECTORY` for a separately identified rehearsal series.
+After standstill and archiving, the Pi fits the eligible in-window encoder samples and prints the path to **[model_results/](model_results/README.md)**. Open `model.svg` for the curves and `model.json` for coefficients, model preference and limitations. The same folder holds the input `combined.csv` and `manifest.json`. A screened-out fit carries its exclusion reason. The fitting step can take longer than the 20 s acquisition.
+
+Each attempted pass reserves `recordings/ground/pass_NN/` or `recordings/reduced-g/pass_NN/`. Keep one output root throughout a campaign. Use `--output DIRECTORY` for a separately identified rehearsal series. If you select an already completed ground pass, the menu lets you name a separate ground series before READY. A faulted attempt stays reserved for review.
 
 | File | What to inspect |
 |---|---|
@@ -159,13 +162,13 @@ Each attempted pass reserves `recordings/ground/pass_NN/` or `recordings/reduced
 | `archive_sha256.json` | File hashes verified when the RAM recording was copied to disk |
 | `window.json` | Window usability, eligible coast duration, measured plateau, stop timing and surface temperature after a completed capture |
 
-After recording ground pass 1, check that the manifest reports `outcome: complete` and `final_idle_verified: true`. Check `usable_window` separately in the window report. To replay that recording from the default location, run the same entry script.
+After recording ground pass 1, check that the manifest reports `outcome: complete` and `final_idle_verified: true`. Check `usable_window` separately in the window report. To regenerate its model from an older recording, run the same entry script. Replay checks source hashes and reuses an identical published result.
 
 ```bash
 python run_parabola.py --slot 1 --replay recordings/ground/pass_01/capture
 ```
 
-New recordings use their captured phase times. Historical ground trials use a simulated 20 s window from the first preflight sample. The IMU measures specific force at the fixture, including vibration. The coast measures net retardation. Isolating mechanical friction or reporting absolute breakaway torque or peak transient bus voltage requires additional evidence. Ground data and model fitting are maintained on [stribeck_testing](https://github.com/andres-permuy/microg-joint-friction/tree/stribeck_testing).
+New recordings use their captured phase times. Historical ground trials use a simulated 20 s window from the first preflight sample. The IMU measures specific force at the fixture, including vibration. The coast measures net retardation. Isolating mechanical friction or reporting absolute breakaway torque or peak transient bus voltage requires additional evidence. The earlier matched ground campaign and cross-trial validation are maintained on [stribeck_testing](https://github.com/andres-permuy/microg-joint-friction/tree/stribeck_testing).
 
 ## Troubleshooting
 

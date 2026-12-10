@@ -59,6 +59,11 @@ def forward_prefix(rows, cfg, current_floor):
 
 
 def review(directory, angle, *, rehearsal_duration=20):
+    report, _, _ = review_samples(directory, angle, rehearsal_duration=rehearsal_duration)
+    return report
+
+
+def review_samples(directory, angle, *, rehearsal_duration=20):
     folder = Path(directory)
     file = folder/'combined.csv'
     with file.open(newline='') as stream:
@@ -116,7 +121,7 @@ def review(directory, angle, *, rehearsal_duration=20):
     usable = (plateau.get('state') == 'complete' and len(selected) >= minimum['min_samples']
               and duration >= minimum['min_duration_s'] and max(speeds)-min(speeds) >= minimum['min_speed_span_rpm'])
     stop = number(m,'post_standstill_complete_time_s') + t0
-    return dict(environment=environment, angle_deg=angle, usable_window=usable, eligible_samples=len(selected),
+    report = dict(environment=environment, angle_deg=angle, usable_window=usable, eligible_samples=len(selected),
                 eligible_duration_s=duration, eligible_encoder_bounds_s=[number(r,'encoder_time_s') for r in
                 (selected[0],selected[-1])] if selected else [], window_bounds_monotonic_s=[start,end],
                 stop_relative_to_window_start_s=stop-start, stop_inside_window=start <= stop <= end,
@@ -124,3 +129,4 @@ def review(directory, angle, *, rehearsal_duration=20):
                 median_specific_force_g=median(forces) if forces else None,
                 combined_sha256=hashlib.sha256(file.read_bytes()).hexdigest(),
                 manifest_sha256=hashlib.sha256(manifest_path.read_bytes()).hexdigest())
+    return report, selected, m

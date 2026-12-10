@@ -104,11 +104,17 @@ def capture(slot, primary, angle, output, max_g, operator):
             finally:
                 for sig in signals:
                     signal.signal(sig, old[sig])
-        if manifest.get('outcome') != 'complete' or manifest.get('fault_latched') or not manifest.get('final_idle_verified'):
-            raise RuntimeError(f"Pass stopped: {manifest.get('reason')}. Verify physical standstill at the independent switch. Raw record: {dest}")
-        from acquisition.review import review
-        report = review(dest/'capture', angle)
+        stopped = (manifest.get('outcome') != 'complete' or manifest.get('fault_latched')
+                   or not manifest.get('final_idle_verified'))
+        if stopped:
+            print(f"Pass stopped: {manifest.get('reason')}. Verify physical standstill at the independent switch. "
+                  f"Raw record: {dest}", flush=True)
+        else:
+            print(f'Standstill verified. Raw archive: {dest}. Fitting the recorded coast.', flush=True)
+        from acquisition.results import publish
+        bundle, report = publish(dest/'capture', slot, primary, angle)
         write_record(dest/'window.json', report)
         sync_directory(dest)
+        print(f'Model results: {bundle}', flush=True)
         print(json.dumps(report, indent=2))
-        return 0 if report['usable_window'] else 1
+        return 0 if report['usable_window'] and not stopped else 1

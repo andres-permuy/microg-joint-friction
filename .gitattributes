@@ -1,0 +1,2 @@
+# Preserve the byte hashes of archived input and derived result files on every checkout.
+model_results/*/pass_*/** -text whitespace=cr-at-eol
