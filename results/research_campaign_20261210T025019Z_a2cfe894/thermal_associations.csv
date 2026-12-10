@@ -1,0 +1,37 @@
+point_id,orientation_deg,temperature_field,metric,n,baseline_boundary_count,span_c,slope_per_c,slope_se,reason
+long190,0,pre_temp_c,viscous_mNm_s_rad,5,2,0.0448631127014778,,,temperature span below 1 C (analysis screen)
+long190,0,pre_temp_c,torque50,5,2,0.0448631127014778,,,temperature span below 1 C (analysis screen)
+long190,0,coast_temp_c,viscous_mNm_s_rad,5,2,0.033646068559193054,,,temperature span below 1 C (analysis screen)
+long190,0,coast_temp_c,torque50,5,2,0.033646068559193054,,,temperature span below 1 C (analysis screen)
+plateau3,0,pre_temp_c,viscous_mNm_s_rad,3,1,0.10088022187252932,,,fewer than five independent trials
+plateau3,0,pre_temp_c,torque50,3,1,0.10088022187252932,,,fewer than five independent trials
+plateau3,0,coast_temp_c,viscous_mNm_s_rad,3,1,0.11209473408098347,,,fewer than five independent trials
+plateau3,0,coast_temp_c,torque50,3,1,0.11209473408098347,,,fewer than five independent trials
+plateau3,30,pre_temp_c,viscous_mNm_s_rad,3,1,0.08956580862428609,,,fewer than five independent trials
+plateau3,30,pre_temp_c,torque50,3,1,0.08956580862428609,,,fewer than five independent trials
+plateau3,30,coast_temp_c,viscous_mNm_s_rad,3,1,0.04478289185971107,,,fewer than five independent trials
+plateau3,30,coast_temp_c,torque50,3,1,0.04478289185971107,,,fewer than five independent trials
+plateau3,60,pre_temp_c,viscous_mNm_s_rad,3,1,0.022393927861969587,,,fewer than five independent trials
+plateau3,60,pre_temp_c,torque50,3,1,0.022393927861969587,,,fewer than five independent trials
+plateau3,60,coast_temp_c,viscous_mNm_s_rad,3,1,0.0,,,fewer than five independent trials
+plateau3,60,coast_temp_c,torque50,3,1,0.0,,,fewer than five independent trials
+plateau3,90,pre_temp_c,viscous_mNm_s_rad,3,1,0.06719672502379126,,,fewer than five independent trials
+plateau3,90,pre_temp_c,torque50,3,1,0.06719672502379126,,,fewer than five independent trials
+plateau3,90,coast_temp_c,viscous_mNm_s_rad,3,1,0.011196963930984793,,,fewer than five independent trials
+plateau3,90,coast_temp_c,torque50,3,1,0.011196963930984793,,,fewer than five independent trials
+reference120,0,pre_temp_c,viscous_mNm_s_rad,5,1,0.04485299750888316,,,temperature span below 1 C (analysis screen)
+reference120,0,pre_temp_c,torque50,5,1,0.04485299750888316,,,temperature span below 1 C (analysis screen)
+reference120,0,coast_temp_c,viscous_mNm_s_rad,5,1,0.022429024416908305,,,temperature span below 1 C (analysis screen)
+reference120,0,coast_temp_c,torque50,5,1,0.022429024416908305,,,temperature span below 1 C (analysis screen)
+reference120,30,pre_temp_c,viscous_mNm_s_rad,5,4,0.022388963997741484,,,temperature span below 1 C (analysis screen)
+reference120,30,pre_temp_c,torque50,5,4,0.022388963997741484,,,temperature span below 1 C (analysis screen)
+reference120,30,coast_temp_c,viscous_mNm_s_rad,5,4,0.03358592792872628,,,temperature span below 1 C (analysis screen)
+reference120,30,coast_temp_c,torque50,5,4,0.03358592792872628,,,temperature span below 1 C (analysis screen)
+reference120,60,pre_temp_c,viscous_mNm_s_rad,5,2,0.04478289185971107,,,temperature span below 1 C (analysis screen)
+reference120,60,pre_temp_c,torque50,5,2,0.04478289185971107,,,temperature span below 1 C (analysis screen)
+reference120,60,coast_temp_c,viscous_mNm_s_rad,5,2,0.011196963930984793,,,temperature span below 1 C (analysis screen)
+reference120,60,coast_temp_c,torque50,5,2,0.011196963930984793,,,temperature span below 1 C (analysis screen)
+reference120,90,pre_temp_c,viscous_mNm_s_rad,5,2,0.0447928320464257,,,temperature span below 1 C (analysis screen)
+reference120,90,pre_temp_c,torque50,5,2,0.0447928320464257,,,temperature span below 1 C (analysis screen)
+reference120,90,coast_temp_c,viscous_mNm_s_rad,5,2,0.0447928320464257,,,temperature span below 1 C (analysis screen)
+reference120,90,coast_temp_c,torque50,5,2,0.0447928320464257,,,temperature span below 1 C (analysis screen)

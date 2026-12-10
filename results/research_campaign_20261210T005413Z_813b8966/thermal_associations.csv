@@ -1,0 +1,5 @@
+point_id,orientation_deg,temperature_field,metric,n,baseline_boundary_count,span_c,slope_per_c,slope_se,reason
+reference120,0,pre_temp_c,viscous_mNm_s_rad,1,0,0.0,,,fewer than five independent trials
+reference120,0,pre_temp_c,torque50,1,0,0.0,,,fewer than five independent trials
+reference120,0,coast_temp_c,viscous_mNm_s_rad,1,0,0.0,,,fewer than five independent trials
+reference120,0,coast_temp_c,torque50,1,0,0.0,,,fewer than five independent trials

@@ -1,0 +1,63 @@
+{
+  "schema": "research-matrix-1",
+  "plan": {
+    "schema": "research-matrix-1",
+    "thermistor_attachment": "Thermal paste at motor surface; operator report, not calibrated winding temperature",
+    "orientations": [
+      0,
+      90,
+      30,
+      60
+    ],
+    "seed": 20261209,
+    "pause_s": 5,
+    "envelope": {
+      "qualified_by": "Andres",
+      "qualification_reference": "Andres",
+      "max_speed_rpm": 220,
+      "max_drive_s": 8,
+      "max_surface_temp_c": 40
+    },
+    "points": [
+      {
+        "id": "reference120",
+        "mode": "coast",
+        "duty_percent": 4,
+        "target_rpm": 120,
+        "drive_s": 2.5,
+        "trials": 5
+      },
+      {
+        "id": "long190",
+        "mode": "coast",
+        "duty_percent": 5,
+        "target_rpm": 190,
+        "drive_s": 4,
+        "trials": 5
+      },
+      {
+        "id": "plateau3",
+        "mode": "plateau",
+        "duty_percent": 3,
+        "target_rpm": 120,
+        "drive_s": 8,
+        "trials": 3
+      }
+    ]
+  },
+  "plan_sha256": "6f153109009b87040649a8ca701c6d8b2092556c12be272ef755b1dd8b276cd7",
+  "status": "stopped_no_retry",
+  "reason": "Trial failed (1); see results/research_campaign_20261210T004254Z_d460990b/angle_00_reference120_01/console.log. No retry.",
+  "trials": [],
+  "attempts": [
+    {
+      "orientation_deg": 0,
+      "point_id": "reference120",
+      "index": 1,
+      "status": "stopped",
+      "directory": "results/research_campaign_20261210T004254Z_d460990b/angle_00_reference120_01",
+      "reason": "Trial failed (1); see results/research_campaign_20261210T004254Z_d460990b/angle_00_reference120_01/console.log. No retry."
+    }
+  ],
+  "interpretation": "Exploratory net retarding torque, surface temperature associations, no passivity/calibration certificate."
+}

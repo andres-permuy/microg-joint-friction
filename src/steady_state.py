@@ -143,3 +143,38 @@ class SteadyStateDetector:
                                  measurement_start_s=self._measure_since)
         return PlateauResult(PlateauState.COMPLETE, "Speed plateau criteria satisfied", **metrics,
                              measurement_start_s=self._measure_since, measurement_end_s=t)
+
+
+class EncoderPlateauSpeed:
+    """Trailing count-displacement average for scientific plateau detection.
+
+    Not a safety estimator. All original overspeed checks remain independent.
+    Require a full 250 ms window and never bridge a missing telemetry interval.
+    """
+    WINDOW_S = 0.25
+    MAX_GAP_S = 0.05
+    POLICY = "encoder-displacement-250ms-v1"
+
+    def __init__(self, counts_per_revolution):
+        if type(counts_per_revolution) not in (int, float) or not math.isfinite(counts_per_revolution) or counts_per_revolution <= 0:
+            raise ValueError("Invalid encoder CPR")
+        self.cpr = counts_per_revolution
+        self.reset()
+
+    def reset(self):
+        self._history = deque()
+
+    def update(self, t, count):
+        if not math.isfinite(t) or not math.isfinite(count):
+            self.reset()
+            raise ValueError("Invalid plateau encoder observation")
+        if self._history and not 0 < t - self._history[-1][0] <= self.MAX_GAP_S:
+            self.reset()
+        self._history.append((t, count))
+        while len(self._history) > 1 and t - self._history[1][0] >= self.WINDOW_S:
+            self._history.popleft()
+        t0, c0 = self._history[0]
+        span = t - t0
+        if span < self.WINDOW_S:
+            return None
+        return 60 * (count - c0) / (self.cpr * span)

@@ -26,7 +26,10 @@ PERIOD = .01
 SPEED_LIMIT = 150.0
 MAX_DUTY = 5
 MAX_DRIVE = 2.5
-REVISION = "3.1-zero-only-observation-speed-decoding"
+DEFAULT_MIN_CURRENT_CA = -99
+MAX_CURRENT_CA = 178
+RESEARCH_MIN_CURRENT_CA = -178  # software scope, not hardware qualification
+REVISION = "3.3-research-current-envelope"
 RELEASE_OBSERVE_S = 15.0
 STANDSTILL_S = 1.0
 POST_STANDSTILL_S = 2.0
@@ -49,18 +52,20 @@ def s32(n): return ((int(n)+2**31) % 2**32)-2**31
 
 def raw_duty(d): return round(d*32767/100)
 
-def speed_signed(n, status):
+def speed_signed(n, status, *, allow_idle_direction_conflict=False):
     """Decode documented magnitude/direction and observed reverse signed wrap.
 
     Firmware 4.4.9 has returned both ordinary positive reverse magnitudes
     and uint32-encoded negative values with direction=1. Keep the raw word
     separately; never clamp speed to the operating envelope. A high-bit
-    word with forward direction is inconsistent and fails closed.
+    word with forward direction is inconsistent and fails closed by default.
+    Only the experiment runner may admit this observed encoding during
+    qualified electrical-idle settling; its sign is then ambiguous.
     """
     if type(n) is not int or type(status) is not int or status not in (0,1) or not 0 <= n < 2**32:
         raise Fault('unexpected speed reply')
     if n >= 2**31:
-        if status != 1:
+        if status != 1 and not allow_idle_direction_conflict:
             raise Fault('inconsistent signed speed and direction')
         return s32(n)
     return -n if status == 1 else n
@@ -80,6 +85,13 @@ class Journal:
         (self.root/'manifest.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
 
 class Run:
+    # Legacy commissioning behavior remains the default. Experiment runners
+    # may classify the extra commissioning margins as observations.
+    speed_limit_rpm = SPEED_LIMIT
+    min_current_ca = DEFAULT_MIN_CURRENT_CA
+    early_current_warning_only = False
+    terminal_speed_warning_only = False
+    idle_speed_direction_diagnostic = False
     def __init__(self, rc, journal, target=80, hold=False, clock=time.monotonic, sleep=time.sleep):
         self.rc, self.j, self.clock, self.sleep = rc,journal,clock,sleep
         self.target,self.hold=target,hold
@@ -94,6 +106,8 @@ class Run:
         self.observation_error=None; self.observation_frames=0
         self.stop_confirmed_time=None; self.post_stop_complete_time=None
         self.settling_started=False; self.idle_qualified=False
+        self.current_warning_count=0; self.terminal_speed_warning_count=0
+        self.speed_direction_conflict_count=0
     def read(self,name,n):
         t=self.clock()
         try: r=getattr(self.rc,name)(ADDRESS)
@@ -127,9 +141,25 @@ class Run:
         for name,n in READS.items(): vals[name],stamps[name]=self.read(name,n)
         end=self.clock()
         enc,es=vals['ReadEncM1']; sp,ss=vals['ReadSpeedM1']; pwm,pwm2=vals['ReadPWMs']; ca,ca2=vals['ReadCurrents']; v,=vals['ReadMainBatteryVoltage']; status,=vals['ReadError']
-        te=stamps['ReadEncM1']; count=s32(enc); srpm=speed_signed(sp,ss)*60/CPR
+        te=stamps['ReadEncM1']; count=s32(enc)
+        # A signed negative word and forward direction were observed together
+        # during electrically idle terminal settling (2026-12-09). The signed
+        # value is a magnitude proxy, not authoritative physical direction.
+        # Keep strict decoding outside the already qualified zero-only state.
+        idle_conflict_allowed = (self.idle_speed_direction_diagnostic and
+            self.release_latched and self.idle_qualified and self.settling_started and
+            phase in ('TERMINAL_SETTLING','POST_STANDSTILL') and self.command==0 and
+            pwm==pwm2==0 and abs(ca)<=5 and abs(ca2)<=5 and status==IDLE)
+        decoded_speed=speed_signed(sp,ss,allow_idle_direction_conflict=idle_conflict_allowed)
+        srpm=decoded_speed*60/CPR
         if sp >= 2**31:
-            self.j.log('reverse_speed_uint32_decoded',speed_raw=sp,speed_status_raw=ss,decoded_counts_per_s=speed_signed(sp,ss),reported_rpm=srpm)
+            self.j.log('reverse_speed_uint32_decoded',speed_raw=sp,speed_status_raw=ss,decoded_counts_per_s=decoded_speed,reported_rpm=srpm)
+            if ss==0:
+                self.speed_direction_conflict_count+=1
+                self.j.log('idle_speed_direction_conflict',speed_raw=sp,speed_status_raw=ss,
+                    decoded_counts_per_s=decoded_speed,reported_rpm=srpm,
+                    encoder_raw=enc,encoder_status_raw=es,phase=phase,
+                    policy='signed magnitude retained for hard overspeed; direction ambiguous; use encoder displacement')
         delta=0 if not self.last else s32(enc-self.last['encoder_raw'])
         pos=count if not self.last else self.last['unwrapped_count']+delta
         interval=None if not self.last else te-self.last['encoder_time_s']
@@ -142,12 +172,26 @@ class Run:
         self.rows.append(row); self.last=row; self.j.log('frame',**row)
         if end-t>.05 or (interval is not None and not 0<interval<=.05): raise Fault('telemetry timing limit')
         if status not in (IDLE,ACTIVE): raise Fault(f'controller status {status:#010x}')
-        if not 217<=v<=244 or not -99<=ca<=178: raise Fault('electrical cutoff')
+        violations=[]
+        if not 217<=v<=244:
+            violations.append(f'bus voltage {v/10:.1f} V outside [21.7, 24.4] V')
+        if not self.min_current_ca<=ca<=MAX_CURRENT_CA:
+            violations.append(f'M1 reported current {ca/100:.2f} A outside [{self.min_current_ca/100:.2f}, {MAX_CURRENT_CA/100:.2f}] A')
+        if violations:
+            self.j.log('electrical_cutoff',violations=violations,frame=row,
+                       current_cutoffs_A=[self.min_current_ca/100,MAX_CURRENT_CA/100],voltage_window_V=[21.7,24.4])
+            raise Fault('electrical cutoff: '+'; '.join(violations))
         if pwm2!=0 or abs(ca2)>5: raise Fault('unexpected M2 activity')
         if pwm<0 or pwm>raw_duty(MAX_DUTY)+1: raise Fault('unexpected applied PWM')
-        if max(abs(srpm),abs(irpm or 0),abs(roll or 0))>=SPEED_LIMIT: raise Fault('speed cutoff')
+        if max(abs(srpm),abs(irpm or 0),abs(roll or 0))>=self.speed_limit_rpm:
+            self.j.log('speed_cutoff',frame=row,limit_rpm=self.speed_limit_rpm)
+            raise Fault(f'speed cutoff: instantaneous={irpm or 0:.2f}, rolling={roll or 0:.2f}, controller={srpm:.2f} RPM; limit={self.speed_limit_rpm:.2f} RPM')
         self.check_reversal(row)
         if ca<=-80 or ca>=160:
+            if self.early_current_warning_only and not self.fault_latched:
+                self.current_warning_count+=1
+                self.j.log('commissioning_current_margin',frame=row)
+                return row
             if not self.fault_latched:
                 self.early_current_event=row.copy()
                 raise EarlyCurrentTrip('current near existing cutoff')
@@ -165,7 +209,7 @@ class Run:
         if self.settling_started:
             self.terminal_travel+=abs(delta)
             if not self.electrical_idle(r): raise Fault('electrical activity during terminal settling')
-            if speed>TERMINAL_SPEED_RPM: raise Fault('terminal settling speed limit')
+            self.check_terminal_speed(r,speed,'terminal settling speed limit')
             if self.terminal_reversal is None and (delta<0 or srpm<0):
                 self.terminal_reversal=r.copy()
                 self.j.log('terminal_reversal_review',frame=r,policy='zero-only bounded settling')
@@ -173,13 +217,18 @@ class Run:
         self.reverse_counts=max(0,self.reverse_counts-delta)
         if (phase in ('COAST_CANDIDATE','FAULT_OBSERVE') and self.idle_qualified
                 and self.electrical_idle(r) and (delta<0 or srpm<0)):
-            if speed>TERMINAL_SPEED_RPM: raise Fault('reverse speed outside terminal settling envelope')
+            self.check_terminal_speed(r,speed,'reverse speed outside terminal settling envelope')
             self.terminal_reversal=r.copy(); self.terminal_travel=abs(delta)
             self.settling_started=True
             self.j.log('terminal_reversal_review',frame=r,
                        policy='end forward interval; zero-only bounded settling')
             return
         if self.reverse_counts>=5 or srpm<-5: raise Fault('unexpected reversal')
+    def check_terminal_speed(self,row,speed,reason):
+        if speed <= TERMINAL_SPEED_RPM: return
+        if not self.terminal_speed_warning_only: raise Fault(reason)
+        self.terminal_speed_warning_count+=1
+        self.j.log('terminal_speed_diagnostic',frame=row,speed_rpm=speed)
     @staticmethod
     def electrical_idle(r):
         return (r['command_raw']==0 and r['reported_pwm']==r['pwm_m2']==0
@@ -332,7 +381,7 @@ class Run:
             raw=raw_duty(duty); rows=[r for r in self.rows if r['phase']=='DRIVE' and r['command_raw']==raw]; full=[r for r in rows if abs(r['reported_pwm']-raw)<=1]
             if rows:
                 duty_summary.append({'requested_duty_percent':duty,'drive_frames':len(rows),'full_pwm_frames':len(full),'net_encoder_counts':sum(r['delta_count'] for r in rows),'peak_reported_rpm':max(r['reported_rpm'] for r in rows),'full_pwm_current_mean_A':statistics.mean(r['current_A'] for r in full) if full else None,'full_pwm_current_min_A':min((r['current_A'] for r in full),default=None),'full_pwm_current_max_A':max((r['current_A'] for r in full),default=None)})
-        return {'revision':REVISION,'fault_latched':self.fault_latched,'early_current_event':self.early_current_event,'early_current_observations':self.early_current_observations,'fault_observation_frames':self.observation_frames,'fault_observation_error':self.observation_error,'reported_standstill_confirmed_time_s':self.stop_confirmed_time,'post_standstill_complete_time_s':self.post_stop_complete_time,'release_observation_cap_s':RELEASE_OBSERVE_S,'standstill_dwell_s':STANDSTILL_S,'post_standstill_dwell_s':POST_STANDSTILL_S,'terminal_speed_limit_rpm':TERMINAL_SPEED_RPM,'electrical_release_deadline_s':RELEASE_IDLE_DEADLINE_S,'terminal_reversal':self.terminal_reversal,'terminal_travel_counts':self.terminal_travel,'duty_summary':duty_summary,'release_start':self.release_start,'outcome':outcome,'reason':reason,'mode':'live' if live else 'stationary','final_idle_verified':self.final_idle,'fault_zero_ack':stop_ack,'breakaway_screen':self.breakaway,'plateau_screen':self.plateau,'frames':len(self.rows),'missed_slots':self.missed,'peak_abs_reported_rpm':max((abs(r['reported_rpm']) for r in self.rows),default=0),'peak_abs_rolling_rpm':max((abs(r['rolling_rpm'] or 0) for r in self.rows),default=0),'current_min_A':min((r['current_A'] for r in self.rows),default=None),'current_max_A':max((r['current_A'] for r in self.rows),default=None),'voltage_min_V':min((r['voltage_V'] for r in self.rows),default=None),'voltage_max_V':max((r['voltage_V'] for r in self.rows),default=None),'coast_screen':{'moving_samples':len(contiguous),'duration_s':duration,'speed_span_rpm':span,'baseline_length_screen':len(contiguous)>=30 and duration>=.5 and span>=10,'stribeck_length_screen':len(contiguous)>=60 and duration>=1 and span>=20,'passive_coast_verified':False,'screen_only':True},'nominal_cpr':CPR,'target_release_rpm':self.target,'max_drive_s':MAX_DRIVE,'max_duty_percent':MAX_DUTY,'speed_trip_rpm':SPEED_LIMIT,'current_cutoffs_A':[-.99,1.78],'early_current_trip_A':[-.8,1.6],'voltage_window_V':[21.7,24.4],'current_calibrated':False,'hold_mode':self.hold}
+        return {'revision':REVISION,'fault_latched':self.fault_latched,'early_current_event':self.early_current_event,'early_current_observations':self.early_current_observations,'fault_observation_frames':self.observation_frames,'fault_observation_error':self.observation_error,'reported_standstill_confirmed_time_s':self.stop_confirmed_time,'post_standstill_complete_time_s':self.post_stop_complete_time,'release_observation_cap_s':RELEASE_OBSERVE_S,'standstill_dwell_s':STANDSTILL_S,'post_standstill_dwell_s':POST_STANDSTILL_S,'terminal_speed_limit_rpm':TERMINAL_SPEED_RPM,'electrical_release_deadline_s':RELEASE_IDLE_DEADLINE_S,'terminal_reversal':self.terminal_reversal,'terminal_travel_counts':self.terminal_travel,'duty_summary':duty_summary,'release_start':self.release_start,'outcome':outcome,'reason':reason,'mode':'live' if live else 'stationary','final_idle_verified':self.final_idle,'fault_zero_ack':stop_ack,'breakaway_screen':self.breakaway,'plateau_screen':self.plateau,'frames':len(self.rows),'missed_slots':self.missed,'peak_abs_reported_rpm':max((abs(r['reported_rpm']) for r in self.rows),default=0),'peak_abs_rolling_rpm':max((abs(r['rolling_rpm'] or 0) for r in self.rows),default=0),'current_min_A':min((r['current_A'] for r in self.rows),default=None),'current_max_A':max((r['current_A'] for r in self.rows),default=None),'voltage_min_V':min((r['voltage_V'] for r in self.rows),default=None),'voltage_max_V':max((r['voltage_V'] for r in self.rows),default=None),'coast_screen':{'moving_samples':len(contiguous),'duration_s':duration,'speed_span_rpm':span,'baseline_length_screen':len(contiguous)>=30 and duration>=.5 and span>=10,'stribeck_length_screen':len(contiguous)>=60 and duration>=1 and span>=20,'passive_coast_verified':False,'screen_only':True},'nominal_cpr':CPR,'target_release_rpm':self.target,'max_drive_s':MAX_DRIVE,'max_duty_percent':MAX_DUTY,'speed_trip_rpm':self.speed_limit_rpm,'current_cutoffs_A':[self.min_current_ca/100,MAX_CURRENT_CA/100],'early_current_trip_A':[-.8,1.6],'voltage_window_V':[21.7,24.4],'current_calibrated':False,'hold_mode':self.hold}
 
 
 # Reuse the original deterministic test fixtures (not hardware models).

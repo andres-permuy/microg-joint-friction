@@ -1,0 +1,139 @@
+{
+  "schema": "research-matrix-1",
+  "plan": {
+    "schema": "research-matrix-1",
+    "thermistor_attachment": "Thermal paste at motor surface; operator report, not calibrated winding temperature",
+    "orientations": [
+      0,
+      90,
+      30,
+      60
+    ],
+    "seed": 20261209,
+    "pause_s": 5,
+    "envelope": {
+      "qualified_by": "Andres",
+      "qualification_reference": "Andres",
+      "max_speed_rpm": 220,
+      "max_drive_s": 8,
+      "max_surface_temp_c": 40,
+      "min_reported_current_a": -1.78,
+      "current_limit_reference": "Andres"
+    },
+    "points": [
+      {
+        "id": "reference120",
+        "mode": "coast",
+        "duty_percent": 4,
+        "target_rpm": 120,
+        "drive_s": 2.5,
+        "trials": 5
+      },
+      {
+        "id": "long190",
+        "mode": "coast",
+        "duty_percent": 5,
+        "target_rpm": 190,
+        "drive_s": 4,
+        "trials": 5
+      },
+      {
+        "id": "plateau3",
+        "mode": "plateau",
+        "duty_percent": 3,
+        "target_rpm": 120,
+        "drive_s": 8,
+        "trials": 3
+      }
+    ]
+  },
+  "plan_sha256": "e714626b42517906551104449796772d77968e6e8ab0c4ea6523862ccd406dac",
+  "status": "stopped_no_retry",
+  "reason": "Trial failed (1); see results/research_campaign_20261210T005413Z_813b8966/angle_00_long190_01/console.log. No retry.",
+  "trials": [
+    {
+      "directory": "/home/stribeck/microg_project/microg-joint-friction/results/research_campaign_20261210T005413Z_813b8966/angle_00_reference120_01/combined_commissioning_20261210T005420Z_691003f5",
+      "source_sha256": "2a6b9335410bb2c4b5c520e4783e448310e77684601ae0c5aa1dd858fe851dca",
+      "report": "/home/stribeck/microg_project/microg-joint-friction/results/research_campaign_20261210T005413Z_813b8966/angle_00_reference120_01/combined_commissioning_20261210T005420Z_691003f5/offline_model_6e817ee2/report.json",
+      "config_sha256": "af1e4267f15bca54922493bb47894323fad22385da5c08d973d38a902cb25095",
+      "research_plan_sha256": "e714626b42517906551104449796772d77968e6e8ab0c4ea6523862ccd406dac",
+      "thermistor_attachment": "Thermal paste at motor surface; operator report, not calibrated winding temperature",
+      "orientation_deg": 0,
+      "point_id": "reference120",
+      "mode": "coast",
+      "duty_percent": 4,
+      "target_rpm": 120,
+      "release_reason": "target_release",
+      "drive_duration_s": 1.4443573934997858,
+      "initial_encoder_count": 19,
+      "relative_start_phase_deg": 3.42,
+      "pre_orientation_deg": 0.30238057467949986,
+      "post_orientation_deg": 0.2868190312273139,
+      "orientation_verified_both": true,
+      "pre_temp_c": 28.520957203061926,
+      "drive_temp_c": 28.543386227478834,
+      "coast_temp_c": 28.520957203061926,
+      "post_temp_c": 28.520957203061926,
+      "temp_delta_c": 0.0,
+      "drive_temp_mad_c": 0.08968583982857581,
+      "drive_temp_raw_min_c": 27.538904889384924,
+      "drive_temp_raw_max_c": 32.74661874614043,
+      "drive_temp_outliers": 4,
+      "drive_accel_residual_rms_g": 0.0022701640142013266,
+      "drive_gyro_rms_deg_s": 0.055162433244375905,
+      "release_rolling_rpm": 120.7154631420889,
+      "peak_rpm": 121.76772608206133,
+      "min_current_a": -1.35,
+      "missed_slots": 13,
+      "max_combined_ms": 26.258103,
+      "max_host_midpoint_skew_ms": 23.732931,
+      "coast_samples": 89,
+      "coast_duration_s": 0.8796431929997652,
+      "baseline_present": true,
+      "stribeck_present": false,
+      "stribeck_preferred": false,
+      "stribeck_flags": "",
+      "stribeck_error": "Insufficient Stribeck moving duration",
+      "speed_min_rpm": 6.748690830785847,
+      "speed_max_rpm": 80.26071691971275,
+      "coulomb_mNm": 2.2560950141391998,
+      "viscous_mNm_s_rad": 0.05557901380017331,
+      "baseline_boundary_hit": false,
+      "baseline_c_rad_s2": 9.93605044156177,
+      "baseline_beta_per_s": 0.24477510084896945,
+      "baseline_rmse_rad": 0.021895785143429315,
+      "stribeck_transition_rad_s": null,
+      "stribeck_c_rad_s2": null,
+      "stribeck_excess_rad_s2": null,
+      "stribeck_beta_per_s": null,
+      "inertia_kg_m2": 0.00022706155,
+      "plateau_complete": false,
+      "live_plateau_complete": false,
+      "plateau_mean_rpm": null,
+      "plateau_sd_rpm": null,
+      "plateau_slope_rpm_s": null,
+      "plateau_current_mean_a": null,
+      "accepted_scientific_trial": false,
+      "passive_coast_verified": false
+    }
+  ],
+  "attempts": [
+    {
+      "orientation_deg": 0,
+      "point_id": "reference120",
+      "index": 1,
+      "status": "complete",
+      "directory": "results/research_campaign_20261210T005413Z_813b8966/angle_00_reference120_01",
+      "source_sha256": "2a6b9335410bb2c4b5c520e4783e448310e77684601ae0c5aa1dd858fe851dca"
+    },
+    {
+      "orientation_deg": 0,
+      "point_id": "long190",
+      "index": 1,
+      "status": "stopped",
+      "directory": "results/research_campaign_20261210T005413Z_813b8966/angle_00_long190_01",
+      "reason": "Trial failed (1); see results/research_campaign_20261210T005413Z_813b8966/angle_00_long190_01/console.log. No retry."
+    }
+  ],
+  "interpretation": "Exploratory net retarding torque, surface temperature associations, no passivity/calibration certificate."
+}

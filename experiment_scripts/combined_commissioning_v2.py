@@ -25,7 +25,7 @@ from src.thermistor import Thermistor
 from src.teensy_interface import TeensyInterface
 from src.roboclaw_interface import MotorFrame
 from src.motor_telemetry import MotorTelemetry
-from src.steady_state import SteadyStateDetector, PlateauObservation
+from src.steady_state import SteadyStateDetector, PlateauObservation, EncoderPlateauSpeed
 from src.coastdown import ReleaseSample, assess_release
 from src.trajectory import EncoderObservation, reconstruct
 from src.model_report import compare_models, write_tables, write_svg
@@ -215,21 +215,49 @@ def analyze_rows(rows, manifest, cfg, output):
             'fault_latched':manifest.get('fault_latched',manifest.get('outcome')=='fault'),
             'reported_standstill_verified':manifest.get('final_idle_verified',False),
             'terminal_reversal':manifest.get('terminal_reversal')}
+    # Legacy recordings retain the original floor. For research recordings,
+    # use the actual recorded live threshold for the release audit, while
+    # retaining the stricter electrical-idle evidence and native fit criteria.
+    current_floor=-.99
+    if manifest.get('reported_current_policy')=='research-profile-floor-1':
+        limits=manifest['current_cutoffs_A']
+        floor=manifest['research_envelope'].get('min_reported_current_a',-.99)
+        if (type(floor) not in (int,float) or not -1.78<=floor<=-.99
+                or limits != [round(floor*100)/100,1.78]
+                or not abs(floor-round(floor*100)/100)<1e-9):
+            raise ValueError('Invalid captured research current envelope')
+        current_floor=limits[0]
+    report['capture_current_cutoffs_A']=[current_floor,1.78]
+    audit_hw=deepcopy(cfg['hardware'])
+    audit_hw['safety']['regen_current_limit_a']=-current_floor
     detector=SteadyStateDetector(cfg['control'])
     def number(r,k): return float(r[k])
     def integer(r,k): return int(r[k])
+    policy=manifest.get('plateau_speed_policy','legacy-rolling')
+    if policy not in ('legacy-rolling',EncoderPlateauSpeed.POLICY):
+        raise ValueError('Unknown captured plateau speed policy')
+    plateau_speed=EncoderPlateauSpeed(manifest['nominal_cpr']) if policy==EncoderPlateauSpeed.POLICY else None
+    report['plateau_speed_policy']=policy
     for r in rows:
         if r['phase']!='DRIVE': continue
-        if str(r.get('combined_accepted','True')).lower()!='true': detector.reset(); continue
-        if r.get('rolling_rpm') in ('',None): detector.reset(); continue
-        value=detector.update(PlateauObservation(number(r,'encoder_time_s'),number(r,'rolling_rpm'),integer(r,'command_raw'),integer(r,'reported_pwm')))
+        if str(r.get('combined_accepted','True')).lower()!='true':
+            detector.reset()
+            if plateau_speed is not None: plateau_speed.reset()
+            continue
+        t=number(r,'encoder_time_s')
+        if plateau_speed is not None:
+            rpm=plateau_speed.update(t,integer(r,'unwrapped_count'))
+        else:
+            rpm=None if r.get('rolling_rpm') in ('',None) else number(r,'rolling_rpm')
+        if rpm is None: detector.reset(); continue
+        value=detector.update(PlateauObservation(t,rpm,integer(r,'command_raw'),integer(r,'reported_pwm')))
         report['plateau']=asdict(value)
     release=[r for r in rows if r['phase'] in ('RELEASE','COAST_CANDIDATE','TERMINAL_SETTLING','POST_STANDSTILL','FAULT_OBSERVE')]
     if release:
         samples=[ReleaseSample(number(r,'encoder_time_s'),integer(r,'encoder_count'),number(r,'reported_rpm'),
             integer(r,'reported_pwm'),number(r,'current_A'),number(r,'voltage_V'),integer(r,'status_raw'),True,
             str(r.get('combined_accepted','True')).lower()!='true') for r in release]
-        report['release_audit']=assess_release(samples,cfg['hardware'],cfg['control'])
+        report['release_audit']=assess_release(samples,audit_hw,cfg['control'])
         if report['fault_latched']:
             report['release_audit']['latched_fault_at_capture']=True
     prefix=[]; started=False; last=None
@@ -248,7 +276,7 @@ def analyze_rows(rows, manifest, cfg, output):
             or number(r,'reported_rpm')<0 or integer(r,'delta_count')<0
             or integer(r,'status_raw') not in (v3.IDLE,v3.ACTIVE)
             or not 21.7<=number(r,'voltage_V')<=24.4
-            or not -0.99<=number(r,'current_A')<=1.78): break
+            or not current_floor<=number(r,'current_A')<=1.78): break
         if not valid:
             if started or r['phase']=='COAST_CANDIDATE': break
             idle_since=None; continue
@@ -262,6 +290,11 @@ def analyze_rows(rows, manifest, cfg, output):
             if started: break
             continue
         started=True; prefix.append(EncoderObservation(t,integer(r,'encoder_count')))
+    if manifest.get('experiment_policy') in ('fixed-duty-1','fixed-duty-1.1','research-matrix-1'):
+        report['capture_complete'] = (manifest.get('outcome') == 'complete' and
+            manifest.get('final_idle_verified') is True and not report['fault_latched'])
+        report['release_audit_scope'] = ('Legacy forward-only audit: a terminal reversal can reject it '
+            'without invalidating the earlier exploratory forward prefix or completed stopping record.')
     report['prefix_samples']=len(prefix)
     report['prefix_duration_s']=prefix[-1].time_s-prefix[0].time_s if len(prefix)>1 else 0
     if prefix:
@@ -295,15 +328,17 @@ def offline_analysis(directory, cfg):
     return report
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
+def main(run_class=CombinedRun, experiment=False, *, argv=None, target_choices=None, run_options=None):
+    p=argparse.ArgumentParser(description=run_class.__doc__ if experiment else __doc__)
     mode=p.add_mutually_exclusive_group(); mode.add_argument('--preflight',action='store_true'); mode.add_argument('--run',action='store_true'); mode.add_argument('--analyze',type=Path)
-    p.add_argument('--bench-qualified',action='store_true'); p.add_argument('--encoder-qualified',action='store_true',help='Physically verified M1 feedback remains connected and operative')
-    p.add_argument('--orientation-deg',type=int,choices=(0,30,60,90)); p.add_argument('--target-rpm',type=int,choices=(60,80,100),default=100)
+    p.add_argument('--bench-qualified',action='store_true',help='Operator confirms independent protection and the original electrical envelope at selected duty/speed'); p.add_argument('--encoder-qualified',action='store_true',help='Physically verified M1 feedback remains connected and operative')
+    p.add_argument('--orientation-deg',type=int,choices=(0,30,60,90)); p.add_argument('--target-rpm',type=int,choices=target_choices or ((60,80,100,110,120) if experiment else (60,80,100)),default=100)
+    if experiment:
+        p.add_argument('--duty-percent',type=int,choices=(3,4,5),default=3,help='Fixed duty for one trial; use only a team-qualified operating point')
     p.add_argument('--output',type=Path,default=Path('results'))
-    args=p.parse_args(); cfg=configs(); check_envelope(cfg)
+    args=p.parse_args(argv); cfg=configs(); check_envelope(cfg)
     if args.analyze: offline_analysis(args.analyze,cfg); return 0
-    if not(args.run or args.preflight): print('PLAN ONLY. Combined capture uses unchanged V3 limits; --preflight for read-only hardware capture.'); return 0
+    if not(args.run or args.preflight): print('PLAN ONLY. No hardware access. --preflight for read-only capture; --run for one trial.'); return 0
     if args.run and not(args.bench_qualified and args.encoder_qualified and args.orientation_deg is not None):
         p.error('Live operation requires actual bench and encoder qualification, and a fixture label')
     if importlib.metadata.version('basicmicro')!='2.0.10': p.error('Expected BasicMicro 2.0.10')
@@ -314,14 +349,14 @@ def main():
     def interrupt(signum,frame): raise KeyboardInterrupt(f'signal {signum}')
     signal.signal(signal.SIGTERM,interrupt)
     try:
-        journal.log('start',revision=REVISION,configs=cfg,teensy_timeout_s=SENSOR_TIMEOUT_S,operator_orientation_deg=args.orientation_deg)
+        journal.log('start',revision=REVISION,configs=cfg,teensy_timeout_s=SENSOR_TIMEOUT_S,operator_orientation_deg=args.orientation_deg,experiment_policy=experiment, fixed_duty_percent=args.duty_percent if experiment else None)
         # Open and verify sensor protocol before opening the motor connection.
         with TeensyInterface(hw) as teensy:
             journal.log('teensy_protocol',replies=teensy.check_protocol(),port=teensy.port)
             rc=Basicmicro(v3.PORT,38400,timeout=.01,retries=2)
             try:
                 if not rc.Open(): raise v3.Fault('Could not open motor controller')
-                run=CombinedRun(rc,journal,teensy,cfg,orientation=args.orientation_deg,target=args.target_rpm)
+                run=run_class(rc,journal,teensy,cfg,orientation=args.orientation_deg,target=args.target_rpm,**({'duty_percent':args.duty_percent} if experiment else {}), **(run_options or {}))
                 manifest=run.execute(args.run)
             finally:
                 rc.close(); rc=None
@@ -333,7 +368,7 @@ def main():
             try: rc.close()
             except Exception as exc: journal.log('close_failure',error=repr(exc))
         records=run.combined if run else []
-        manifest.update(integration_revision=REVISION,operator_orientation_deg=args.orientation_deg,
+        manifest.update(integration_revision='10-fixed-duty-experiment-1' if experiment else REVISION,operator_orientation_deg=args.orientation_deg,
             operator_encoder_qualified=args.encoder_qualified,operator_bench_qualified=args.bench_qualified,
             combined_attempts=len(records),combined_accepted=sum(r['accepted'] for r in records),
             combined_errors=[r['error'] for r in records if r['error']],
@@ -347,8 +382,15 @@ def main():
     print(json.dumps({k:v for k,v in manifest.items() if k!='source_configs'},indent=2)); print('Results:',root)
     if not manifest.get('final_idle_verified'): print('IDLE NOT VERIFIED. Use independent stop. Do not rerun automatically.',file=sys.stderr)
     elif manifest.get('fault_latched'): print('FAULT REMAINS LATCHED. Reported stop observed; independent stop and operator review required.',file=sys.stderr)
-    elif manifest.get('outcome')=='terminal_reversal_review': print('Terminal reversal requires operator review; no automatic rearm.',file=sys.stderr)
-    return 0 if manifest.get('outcome') in ('stationary_pass','complete') and manifest.get('final_idle_verified') else 1
+    elif manifest.get('outcome')=='terminal_reversal_review' and not experiment: print('Terminal reversal requires operator review; no automatic rearm.',file=sys.stderr)
+    # Motor and Teensy handles are closed; analysis cannot delay a stop.
+    analysis_failed=False
+    if experiment and args.run and run is not None:
+        try: offline_analysis(root,cfg)
+        except Exception as exc:
+            analysis_failed=True
+            print(f'Offline analysis failed (raw capture preserved): {exc}',file=sys.stderr)
+    return 0 if manifest.get('outcome') in ('stationary_pass','complete') and manifest.get('final_idle_verified') and not analysis_failed else 1
 
 
 if __name__=='__main__': raise SystemExit(main())

@@ -1,0 +1,29 @@
+{
+  "schema": "research-matrix-1",
+  "thermistor_attachment": "Thermal paste at motor surface; operator report, not calibrated winding temperature",
+  "orientations": [
+    0,
+    90,
+    30,
+    60
+  ],
+  "seed": 20261209,
+  "pause_s": 5,
+  "envelope": {
+    "qualified_by": "",
+    "qualification_reference": "",
+    "max_speed_rpm": 150,
+    "max_drive_s": 2.5,
+    "max_surface_temp_c": null
+  },
+  "points": [
+    {
+      "id": "reference120",
+      "mode": "coast",
+      "duty_percent": 4,
+      "target_rpm": 120,
+      "drive_s": 2.5,
+      "trials": 5
+    }
+  ]
+}

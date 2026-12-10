@@ -1,0 +1,466 @@
+{
+  "revision": "3.3-research-current-envelope",
+  "fault_latched": false,
+  "early_current_event": null,
+  "early_current_observations": 0,
+  "fault_observation_frames": 0,
+  "fault_observation_error": null,
+  "reported_standstill_confirmed_time_s": 4.209096332000627,
+  "post_standstill_complete_time_s": 6.218343493999782,
+  "release_observation_cap_s": 15.0,
+  "standstill_dwell_s": 1.0,
+  "post_standstill_dwell_s": 2.0,
+  "electrical_release_deadline_s": 1.0,
+  "terminal_reversal": {
+    "phase": "COAST_CANDIDATE",
+    "time_s": 2.5798273095006152,
+    "frame_start_s": 8388.220404066,
+    "frame_end_s": 8388.223606872,
+    "encoder_time_s": 8388.2208178955,
+    "encoder_raw": 308947,
+    "encoder_status_raw": 130,
+    "encoder_count": 308947,
+    "unwrapped_count": 308947,
+    "delta_count": -1,
+    "actual_dt_s": 0.010014839499490336,
+    "calculated_rpm": -2.9955547466863277,
+    "rolling_rpm": 1.4993277763564434,
+    "speed_raw": 225,
+    "speed_status_raw": 1,
+    "reported_rpm": -6.75,
+    "speed_time_s": 8388.2215503155,
+    "command_raw": 0,
+    "commanded_duty_percent": 0.0,
+    "reported_pwm": 0,
+    "pwm_m2": 0,
+    "pwm_time_s": 8388.221992089,
+    "current_raw_ca": 0,
+    "current_m2_raw_ca": 0,
+    "current_A": 0.0,
+    "current_time_s": 8388.222478048,
+    "voltage_raw_dv": 242,
+    "voltage_V": 24.2,
+    "voltage_time_s": 8388.222938331,
+    "status_raw": 50331648,
+    "status_time_s": 8388.2233618275
+  },
+  "terminal_travel_counts": 3,
+  "duty_summary": [
+    {
+      "requested_duty_percent": 4,
+      "drive_frames": 86,
+      "full_pwm_frames": 66,
+      "net_encoder_counts": 2359,
+      "peak_reported_rpm": 115.8,
+      "full_pwm_current_mean_A": -1.2842424242424242,
+      "full_pwm_current_min_A": -1.37,
+      "full_pwm_current_max_A": -1.26
+    }
+  ],
+  "release_start": {
+    "phase": "DRIVE",
+    "time_s": 1.3296161755006324,
+    "frame_start_s": 8386.970400634,
+    "frame_end_s": 8386.973850974,
+    "encoder_time_s": 8386.9706067615,
+    "encoder_raw": 306407,
+    "encoder_status_raw": 128,
+    "encoder_count": 306407,
+    "unwrapped_count": 306407,
+    "delta_count": 42,
+    "actual_dt_s": 0.00997120100146276,
+    "calculated_rpm": 126.3639154215385,
+    "rolling_rpm": 120.29934256267555,
+    "speed_raw": 3860,
+    "speed_status_raw": 0,
+    "reported_rpm": 115.8,
+    "speed_time_s": 8386.971132525,
+    "command_raw": 1311,
+    "commanded_duty_percent": 4.000976592303232,
+    "reported_pwm": 1311,
+    "pwm_m2": 0,
+    "pwm_time_s": 8386.9716299285,
+    "current_raw_ca": -128,
+    "current_m2_raw_ca": 0,
+    "current_A": -1.28,
+    "current_time_s": 8386.972152026,
+    "voltage_raw_dv": 242,
+    "voltage_V": 24.2,
+    "voltage_time_s": 8386.9726530125,
+    "status_raw": 33554432,
+    "status_time_s": 8386.973322959999
+  },
+  "outcome": "complete",
+  "reason": "target_release",
+  "mode": "live",
+  "final_idle_verified": true,
+  "fault_zero_ack": null,
+  "breakaway_screen": {
+    "time_s": 0.5035203079987696,
+    "command_raw": 1311,
+    "reported_pwm": 917,
+    "displacement_counts": 20,
+    "rolling_rpm": 5.680563214627156
+  },
+  "plateau_screen": null,
+  "frames": 607,
+  "missed_slots": 14,
+  "peak_abs_reported_rpm": 121.32,
+  "peak_abs_rolling_rpm": 125.3943334285281,
+  "current_min_A": -1.37,
+  "current_max_A": 0.0,
+  "voltage_min_V": 24.1,
+  "voltage_max_V": 24.2,
+  "coast_screen": {
+    "moving_samples": 88,
+    "duration_s": 0.8702013205002004,
+    "speed_span_rpm": 90.77354382772322,
+    "baseline_length_screen": true,
+    "stribeck_length_screen": false,
+    "passive_coast_verified": false,
+    "screen_only": true
+  },
+  "nominal_cpr": 2000,
+  "target_release_rpm": 120,
+  "max_drive_s": 2.5,
+  "max_duty_percent": 5,
+  "speed_trip_rpm": 220,
+  "current_cutoffs_A": [
+    -1.78,
+    1.78
+  ],
+  "voltage_window_V": [
+    21.7,
+    24.4
+  ],
+  "current_calibrated": false,
+  "hold_mode": false,
+  "commissioning_current_warning_A": [
+    -0.8,
+    1.6
+  ],
+  "terminal_speed_diagnostic_rpm": 15.0,
+  "experiment_policy": "research-matrix-1",
+  "fixed_duty_percent": 4,
+  "commissioning_current_policy": "warning_only",
+  "commissioning_current_warning_frames": 107,
+  "terminal_speed_policy": "diagnostic_after_electrical_idle",
+  "terminal_speed_warning_frames": 0,
+  "release_target_estimates": [
+    "rolling_rpm",
+    "reported_rpm"
+  ],
+  "hard_speed_estimates": [
+    "calculated_rpm",
+    "rolling_rpm",
+    "reported_rpm"
+  ],
+  "idle_speed_direction_policy": "diagnostic_only_in_qualified_terminal_settling",
+  "idle_speed_direction_conflict_frames": 0,
+  "physical_envelope_independently_verified": false,
+  "research_plan_sha256": "e714626b42517906551104449796772d77968e6e8ab0c4ea6523862ccd406dac",
+  "research_point": {
+    "id": "reference120",
+    "mode": "coast",
+    "duty_percent": 4,
+    "target_rpm": 120,
+    "drive_s": 2.5,
+    "trials": 5
+  },
+  "research_envelope": {
+    "qualified_by": "Andres",
+    "qualification_reference": "Andres",
+    "max_speed_rpm": 220,
+    "max_drive_s": 8,
+    "max_surface_temp_c": 40,
+    "min_reported_current_a": -1.78,
+    "current_limit_reference": "Andres"
+  },
+  "research_plan": {
+    "schema": "research-matrix-1",
+    "thermistor_attachment": "Thermal paste at motor surface; operator report, not calibrated winding temperature",
+    "orientations": [
+      0,
+      90,
+      30,
+      60
+    ],
+    "seed": 20261209,
+    "pause_s": 5,
+    "envelope": {
+      "qualified_by": "Andres",
+      "qualification_reference": "Andres",
+      "max_speed_rpm": 220,
+      "max_drive_s": 8,
+      "max_surface_temp_c": 40,
+      "min_reported_current_a": -1.78,
+      "current_limit_reference": "Andres"
+    },
+    "points": [
+      {
+        "id": "reference120",
+        "mode": "coast",
+        "duty_percent": 4,
+        "target_rpm": 120,
+        "drive_s": 2.5,
+        "trials": 5
+      },
+      {
+        "id": "long190",
+        "mode": "coast",
+        "duty_percent": 5,
+        "target_rpm": 190,
+        "drive_s": 4,
+        "trials": 5
+      },
+      {
+        "id": "plateau3",
+        "mode": "plateau",
+        "duty_percent": 3,
+        "target_rpm": 120,
+        "drive_s": 8,
+        "trials": 3
+      }
+    ]
+  },
+  "live_plateau": null,
+  "plateau_speed_policy": "legacy-rolling",
+  "thermistor_attachment": "Thermal paste at motor surface; operator report, not calibrated winding temperature",
+  "reported_current_policy": "research-profile-floor-1",
+  "current_limit_reference": "Andres",
+  "current_limit_is_calibrated_armature_or_bus_measurement": false,
+  "integration_revision": "10-fixed-duty-experiment-1",
+  "operator_orientation_deg": 30,
+  "operator_encoder_qualified": true,
+  "operator_bench_qualified": true,
+  "combined_attempts": 607,
+  "combined_accepted": 607,
+  "combined_errors": [],
+  "orientation_screen": {
+    "estimated_fixture_angle_deg": 30.769176204656766,
+    "matched_nominal_angle_deg": 30,
+    "nearest_nominal_angle_deg": 30,
+    "error_to_nearest_deg": 0.7691762046567661
+  },
+  "teensy_timeout_s": 0.015,
+  "timestamp_semantics": "Host transaction midpoints; Teensy device micros not synchronized to Pi clock",
+  "max_combined_ms": 29.769596,
+  "max_host_midpoint_skew_ms": 23.64912,
+  "source_configs": {
+    "hardware": {
+      "roboclaw": {
+        "port": "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00",
+        "address": 128,
+        "baud_rate": 38400,
+        "expected_firmware": "USB Roboclaw 2x7A v4.4.9",
+        "motor_channel": 1,
+        "expected_m1_current_limits_ca": [
+          178,
+          199
+        ],
+        "expected_main_voltage_limits_dv": [
+          207,
+          244,
+          0
+        ],
+        "expected_pwm_idle": [
+          0.0,
+          false,
+          1.0,
+          false
+        ],
+        "expected_timeout_s": 1.0,
+        "expected_encoder_modes": [
+          0,
+          0
+        ],
+        "expected_pin_functions": [
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        "expected_idle_status": 50331648
+      },
+      "motor": {
+        "manufacturer": "Pittman",
+        "model": "9236S009-SP",
+        "nominal_voltage_v": 24.0,
+        "nominal_current_a": 1.8,
+        "nominal_torque_constant_nm_per_a": 0.04583,
+        "nominal_counts_per_revolution": 2000
+      },
+      "teensy": {
+        "usb_vid": 5824,
+        "usb_pid": 1155,
+        "baud_rate": 115200,
+        "serial_timeout_s": 2.0
+      },
+      "imu": {
+        "accelerometer_scale_g_per_count": 6.1e-05,
+        "gyroscope_scale_deg_s_per_count": 0.00875,
+        "configured_odr_hz": 104
+      },
+      "fixture": {
+        "nominal_angles_deg": [
+          0,
+          30,
+          60,
+          90
+        ],
+        "match_tolerance_deg": 2.0,
+        "min_specific_force_g": 0.95,
+        "max_specific_force_g": 1.05
+      },
+      "thermistor": {
+        "adc_resolution_bits": 12,
+        "nominal_resistance_ohm": 10000,
+        "fixed_resistance_ohm": 10000,
+        "nominal_temperature_c": 25.0,
+        "beta_k": 3988
+      },
+      "safety": {
+        "allow_motor_motion": false,
+        "motor_current_limit_a": 1.78,
+        "regen_current_limit_a": 0.99,
+        "min_bus_voltage_v": 21.7,
+        "max_bus_voltage_v": 24.4,
+        "idle_current_tolerance_a": 0.05,
+        "max_telemetry_gap_s": 0.25
+      }
+    },
+    "calibration": {
+      "motor": {
+        "counts_per_revolution": null,
+        "current_offset_a": null,
+        "current_gain": null,
+        "torque_constant_nm_per_a": null,
+        "flywheel_inertia_kg_m2": 0.00022
+      },
+      "imu": {
+        "accelerometer_bias_g": null,
+        "gyroscope_bias_deg_s": [
+          -0.97290375,
+          -3.59988125,
+          -0.05994916666666667
+        ],
+        "shaft_axis_imu": null,
+        "fixture_zero_specific_force_g": [
+          0.009160065,
+          -0.009628341666666667,
+          -1.0028343066666667
+        ]
+      },
+      "thermistor": {
+        "fixed_resistance_ohm": null,
+        "temperature_offset_c": null
+      }
+    },
+    "control": {
+      "simulation": {
+        "duty_raw": 655,
+        "max_pwm_raw": 1000,
+        "max_rpm": 300.0,
+        "preflight_timeout_s": 2.0,
+        "drive_duration_s": 1.0,
+        "release_timeout_s": 2.0,
+        "coast_timeout_s": 5.0,
+        "freewheel_dwell_s": 0.1,
+        "stationary_dwell_s": 0.3
+      },
+      "rpm_targeting": {
+        "historical_cpr": 2000,
+        "calibration_points": [
+          [
+            5,
+            222.8447368421
+          ],
+          [
+            10,
+            488.9447368421
+          ],
+          [
+            20,
+            998.0368421053
+          ],
+          [
+            35,
+            1766.0257894737
+          ],
+          [
+            45,
+            2276.3684210526
+          ],
+          [
+            65,
+            3299.3731578947
+          ],
+          [
+            75,
+            3802.0436842105
+          ],
+          [
+            85,
+            4291.6010526316
+          ]
+        ],
+        "simulation_max_pwm_raw": 2621,
+        "simulation_max_rpm": 450.0,
+        "simulation_drive_duration_s": 12.0,
+        "default_target_rpm": 300.0,
+        "target_abs_rpm": 15.0,
+        "target_rel_percent": 1.0,
+        "trim_gain_percent_per_rpm": 0.005,
+        "max_trim_percent": 0.25,
+        "speed_window_s": 1.0,
+        "trim_interval_s": 2.0,
+        "max_slope_rpm_s": 2.0
+      },
+      "command_dispatch": {
+        "refresh_interval_s": 0.1,
+        "acknowledgement_budget_s": 0.05
+      },
+      "steady_state": {
+        "window_s": 1.0,
+        "confirmation_s": 0.5,
+        "measurement_s": 1.0,
+        "min_samples": 15,
+        "max_gap_s": 0.15,
+        "min_rpm": 5.0,
+        "abs_sd_rpm": 1.0,
+        "rel_sd_percent": 1.0,
+        "max_slope_rpm_s": 2.0,
+        "pwm_tolerance_raw": 1
+      }
+    },
+    "analysis": {
+      "trajectory": {
+        "window_s": 0.15,
+        "min_samples": 7,
+        "max_gap_s": 0.04,
+        "min_coverage_fraction": 0.8,
+        "min_rpm": 5.0
+      },
+      "friction": {
+        "nominal_rotor_inertia_kg_m2": 7.06155e-06,
+        "min_duration_s": 0.5,
+        "min_samples": 30,
+        "min_speed_span_rpm": 10.0,
+        "max_viscous_per_s": 20.0
+      },
+      "stribeck": {
+        "min_duration_s": 1.0,
+        "min_samples": 60,
+        "min_speed_span_rpm": 20.0,
+        "max_coulomb_rad_s2": 1000.0,
+        "max_excess_rad_s2": 1000.0,
+        "min_transition_rad_s": 0.1,
+        "max_transition_rad_s": 100.0,
+        "integration_step_s": 0.005,
+        "max_iterations": 80,
+        "min_relative_rmse_improvement": 0.05
+      }
+    }
+  }
+}

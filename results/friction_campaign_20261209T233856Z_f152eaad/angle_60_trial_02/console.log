@@ -1,0 +1,120 @@
+FAULT: Fault: electrical cutoff; independent stop required; do not rerun automatically.
+IDLE NOT VERIFIED. Use independent stop. Do not rerun automatically.
+{
+  "revision": "3.2-idle-speed-direction",
+  "fault_latched": true,
+  "early_current_event": null,
+  "early_current_observations": 0,
+  "fault_observation_frames": 0,
+  "fault_observation_error": null,
+  "reported_standstill_confirmed_time_s": null,
+  "post_standstill_complete_time_s": null,
+  "release_observation_cap_s": 15.0,
+  "standstill_dwell_s": 1.0,
+  "post_standstill_dwell_s": 2.0,
+  "electrical_release_deadline_s": 1.0,
+  "terminal_reversal": null,
+  "terminal_travel_counts": 0,
+  "duty_summary": [
+    {
+      "requested_duty_percent": 4,
+      "drive_frames": 126,
+      "full_pwm_frames": 109,
+      "net_encoder_counts": 2804,
+      "peak_reported_rpm": 114.3,
+      "full_pwm_current_mean_A": -0.6586238532110091,
+      "full_pwm_current_min_A": -1.04,
+      "full_pwm_current_max_A": -0.6
+    }
+  ],
+  "release_start": null,
+  "outcome": "fault",
+  "reason": "Fault: electrical cutoff",
+  "mode": "live",
+  "final_idle_verified": false,
+  "fault_zero_ack": true,
+  "breakaway_screen": {
+    "time_s": 0.5375000690000888,
+    "command_raw": 1311,
+    "reported_pwm": 1157,
+    "displacement_counts": 22,
+    "rolling_rpm": 5.738036475172043
+  },
+  "plateau_screen": null,
+  "frames": 159,
+  "missed_slots": 5,
+  "peak_abs_reported_rpm": 114.3,
+  "peak_abs_rolling_rpm": 116.98467559153572,
+  "current_min_A": -1.04,
+  "current_max_A": 0.0,
+  "voltage_min_V": 24.1,
+  "voltage_max_V": 24.2,
+  "coast_screen": {
+    "moving_samples": 0,
+    "duration_s": 0,
+    "speed_span_rpm": 0,
+    "baseline_length_screen": false,
+    "stribeck_length_screen": false,
+    "passive_coast_verified": false,
+    "screen_only": true
+  },
+  "nominal_cpr": 2000,
+  "target_release_rpm": 120,
+  "max_drive_s": 2.5,
+  "max_duty_percent": 5,
+  "speed_trip_rpm": 150.0,
+  "current_cutoffs_A": [
+    -0.99,
+    1.78
+  ],
+  "voltage_window_V": [
+    21.7,
+    24.4
+  ],
+  "current_calibrated": false,
+  "hold_mode": false,
+  "commissioning_current_warning_A": [
+    -0.8,
+    1.6
+  ],
+  "terminal_speed_diagnostic_rpm": 15.0,
+  "experiment_policy": "fixed-duty-1.1",
+  "fixed_duty_percent": 4,
+  "commissioning_current_policy": "warning_only",
+  "commissioning_current_warning_frames": 1,
+  "terminal_speed_policy": "diagnostic_after_electrical_idle",
+  "terminal_speed_warning_frames": 0,
+  "release_target_estimates": [
+    "rolling_rpm",
+    "reported_rpm"
+  ],
+  "hard_speed_estimates": [
+    "calculated_rpm",
+    "rolling_rpm",
+    "reported_rpm"
+  ],
+  "idle_speed_direction_policy": "diagnostic_only_in_qualified_terminal_settling",
+  "idle_speed_direction_conflict_frames": 0,
+  "physical_envelope_independently_verified": false,
+  "integration_revision": "10-fixed-duty-experiment-1",
+  "operator_orientation_deg": 60,
+  "operator_encoder_qualified": true,
+  "operator_bench_qualified": true,
+  "combined_attempts": 159,
+  "combined_accepted": 158,
+  "combined_errors": [
+    "Fault: electrical cutoff"
+  ],
+  "orientation_screen": {
+    "estimated_fixture_angle_deg": 61.64074980152298,
+    "matched_nominal_angle_deg": 60,
+    "nearest_nominal_angle_deg": 60,
+    "error_to_nearest_deg": 1.6407498015229791
+  },
+  "teensy_timeout_s": 0.015,
+  "timestamp_semantics": "Host transaction midpoints; Teensy device micros not synchronized to Pi clock",
+  "max_combined_ms": 17.014505,
+  "max_host_midpoint_skew_ms": 14.176011
+}
+Results: results/friction_campaign_20261209T233856Z_f152eaad/angle_60_trial_02/combined_commissioning_20261209T234059Z_9ae24047
+Offline analysis: results/friction_campaign_20261209T233856Z_f152eaad/angle_60_trial_02/combined_commissioning_20261209T234059Z_9ae24047/offline_model_d0d89757

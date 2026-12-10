@@ -1,0 +1,3647 @@
+{
+  "source_outcome": "complete",
+  "passive_coast_verified": false,
+  "cpr_calibrated": false,
+  "inertia_provisional": true,
+  "accepted_scientific_trial": false,
+  "analysis_scope": "exploratory forward prefix; not a qualified friction measurement",
+  "release_audit": {
+    "outcome": "rejected",
+    "reason": "Unexpected reverse speed in forward trial",
+    "release_row_count": 554,
+    "audited_duration_s": 1.9400909685000443,
+    "first_zero_pwm_s": 0.250078682000094,
+    "coast_candidate_s": 0.3600676135001777,
+    "coast_candidate_rpm": 153.6,
+    "standstill_observed_s": null,
+    "standstill_confirmed_s": null,
+    "fresh_electrical_rows": 195,
+    "last_rpm": -4.5,
+    "last_pwm_raw": 0,
+    "first_negative_speed_rpm": -4.5,
+    "first_negative_speed_s": 1.9400909685000443,
+    "passive_coast_verified": false
+  },
+  "model": {
+    "status": "exploratory",
+    "reason": null,
+    "preference": "nonlinear_not_established",
+    "baseline": {
+      "coulomb_rad_s2": 6.34919903427168,
+      "viscous_per_s": 0.5996082742421533,
+      "initial_omega_rad_s": 15.59691821584874,
+      "initial_angle_rad": -0.11474779576889538,
+      "position_rmse_rad": 0.04125573205554742,
+      "duration_s": 1.5100042250001025,
+      "samples": 152,
+      "speed_span_rpm": 124.2449106570107,
+      "boundary_hit": false,
+      "total_inertia_kg_m2": 0.00022706155,
+      "equivalent_coulomb_nm": 0.0014416589739802308,
+      "equivalent_viscous_nm_s_rad": 0.00013614798414224842
+    },
+    "stribeck": {
+      "coulomb_rad_s2": 6.350394335434965,
+      "excess_rad_s2": 0.0007386560055063689,
+      "viscous_per_s": 0.599228338536503,
+      "transition_rad_s": 8.34529808690857,
+      "exponent": 2,
+      "initial_omega_rad_s": 15.595882309974657,
+      "initial_angle_rad": -0.11494457074563853,
+      "position_rmse_rad": 0.041225123604302645,
+      "baseline_rmse_rad": 0.04125573205554742,
+      "relative_rmse_improvement": 0.000741919964080684,
+      "observed_min_rad_s": 0.7093886014493415,
+      "observed_max_rad_s": 13.72028522031551,
+      "samples": 152,
+      "duration_s": 1.5100042250001025,
+      "starts": 4,
+      "converged": true,
+      "boundary_hit": false,
+      "transition_covered": true,
+      "interpretation_flags": [
+        "limited improvement over Coulomb-viscous baseline"
+      ],
+      "total_inertia_kg_m2": 0.00022706155,
+      "equivalent_coulomb_nm": 0.001441930380915083,
+      "equivalent_excess_nm": 1.6772037752708466e-07,
+      "equivalent_low_speed_limit_nm": 0.00144209810129261,
+      "equivalent_viscous_nm_s_rad": 0.0001360617153520231
+    },
+    "stribeck_error": null,
+    "positions": [
+      {
+        "time_s": 0.0,
+        "angle_rad": 0.0,
+        "baseline_rad": -0.11474779576889538,
+        "stribeck_rad": -0.11494457074563853,
+        "baseline_residual_rad": 0.11474779576889538,
+        "stribeck_residual_rad": 0.11494457074563853
+      },
+      {
+        "time_s": 0.009996937000096295,
+        "angle_rad": 0.1445132620651305,
+        "baseline_rad": 0.040390597184566716,
+        "stribeck_rad": 0.04018373105058039,
+        "baseline_residual_rad": 0.10412266488056376,
+        "stribeck_residual_rad": 0.1043295310145501
+      },
+      {
+        "time_s": 0.020012687999951595,
+        "angle_rad": 0.289026524130261,
+        "baseline_rad": 0.19425676764331457,
+        "stribeck_rad": 0.19404031612653133,
+        "baseline_residual_rad": 0.09476975648694641,
+        "stribeck_residual_rad": 0.09498620800372964
+      },
+      {
+        "time_s": 0.030002661500020622,
+        "angle_rad": 0.4303981935418017,
+        "baseline_rad": 0.34617663711414065,
+        "stribeck_rad": 0.3459511389296961,
+        "baseline_residual_rad": 0.08422155642766105,
+        "stribeck_residual_rad": 0.08444705461210561
+      },
+      {
+        "time_s": 0.0400406070000372,
+        "angle_rad": 0.5717698629533424,
+        "baseline_rad": 0.4972758953514081,
+        "stribeck_rad": 0.49704181497129146,
+        "baseline_residual_rad": 0.07449396760193433,
+        "stribeck_residual_rad": 0.07472804798205096
+      },
+      {
+        "time_s": 0.05003174750004291,
+        "angle_rad": 0.7131415323648831,
+        "baseline_rad": 0.6461368424119939,
+        "stribeck_rad": 0.6458947163855998,
+        "baseline_residual_rad": 0.06700468995288922,
+        "stribeck_residual_rad": 0.06724681597928328
+      },
+      {
+        "time_s": 0.059995998999966105,
+        "angle_rad": 0.8513716091228339,
+        "baseline_rad": 0.7930822624200705,
+        "stribeck_rad": 0.7928325968756578,
+        "baseline_residual_rad": 0.05828934670276342,
+        "stribeck_residual_rad": 0.05853901224717617
+      },
+      {
+        "time_s": 0.06999609300009979,
+        "angle_rad": 0.9896016858807849,
+        "baseline_rad": 0.9390443093088771,
+        "stribeck_rad": 0.9387875547163383,
+        "baseline_residual_rad": 0.05055737657190784,
+        "stribeck_residual_rad": 0.05081413116444655
+      },
+      {
+        "time_s": 0.07999452000012752,
+        "angle_rad": 1.1278317626387357,
+        "baseline_rad": 1.083476778400801,
+        "stribeck_rad": 1.083213405485247,
+        "baseline_residual_rad": 0.044354984237934714,
+        "stribeck_residual_rad": 0.04461835715348883
+      },
+      {
+        "time_s": 0.09001314200008892,
+        "angle_rad": 1.2629202467430969,
+        "baseline_rad": 1.226700321136293,
+        "stribeck_rad": 1.2264307787080346,
+        "baseline_residual_rad": 0.03621992560680387,
+        "stribeck_residual_rad": 0.036489468035062256
+      },
+      {
+        "time_s": 0.10000306900019496,
+        "angle_rad": 1.398008730847458,
+        "baseline_rad": 1.3680268714417958,
+        "stribeck_rad": 1.367751629187097,
+        "baseline_residual_rad": 0.029981859405662226,
+        "stribeck_residual_rad": 0.030257101660360997
+      },
+      {
+        "time_s": 0.11001007100003335,
+        "angle_rad": 1.5299556222982293,
+        "baseline_rad": 1.5081154302484048,
+        "stribeck_rad": 1.5078349223704837,
+        "baseline_residual_rad": 0.02184019204982457,
+        "stribeck_residual_rad": 0.02212069992774568
+      },
+      {
+        "time_s": 0.11999812800013387,
+        "angle_rad": 1.6587609210954108,
+        "baseline_rad": 1.6464709892123457,
+        "stribeck_rad": 1.6461856602624385,
+        "baseline_residual_rad": 0.012289931883065153,
+        "stribeck_residual_rad": 0.012575260832972335
+      },
+      {
+        "time_s": 0.13000789750003605,
+        "angle_rad": 1.7907078125461822,
+        "baseline_rad": 1.7836649261138913,
+        "stribeck_rad": 1.7833751927663486,
+        "baseline_residual_rad": 0.007042886432290896,
+        "stribeck_residual_rad": 0.007332619779833571
+      },
+      {
+        "time_s": 0.1400071675000163,
+        "angle_rad": 1.9195131113433637,
+        "baseline_rad": 1.9192620231088349,
+        "stribeck_rad": 1.9189683085743334,
+        "baseline_residual_rad": 0.0002510882345287957,
+        "stribeck_residual_rad": 0.0005448027690302393
+      },
+      {
+        "time_s": 0.15000982600008683,
+        "angle_rad": 2.0451768174869556,
+        "baseline_rad": 2.053460850062124,
+        "stribeck_rad": 2.0531635632881993,
+        "baseline_residual_rad": -0.00828403257516852,
+        "stribeck_residual_rad": -0.0079867458012437
+      },
+      {
+        "time_s": 0.1600108555001043,
+        "angle_rad": 2.170840523630547,
+        "baseline_rad": 2.1862023434974938,
+        "stribeck_rad": 2.1859018871177813,
+        "baseline_residual_rad": -0.015361819866946735,
+        "stribeck_residual_rad": -0.015061363487234303
+      },
+      {
+        "time_s": 0.17001155150001068,
+        "angle_rad": 2.296504229774139,
+        "baseline_rad": 2.31751270243017,
+        "stribeck_rad": 2.3172094704058304,
+        "baseline_residual_rad": -0.021008472656030897,
+        "stribeck_residual_rad": -0.020705240631691435
+      },
+      {
+        "time_s": 0.18000207100021726,
+        "angle_rad": 2.419026343264141,
+        "baseline_rad": 2.447273449064589,
+        "stribeck_rad": 2.4469678294089316,
+        "baseline_residual_rad": -0.028247105800448313,
+        "stribeck_residual_rad": -0.02794148614479086
+      },
+      {
+        "time_s": 0.19000591500002884,
+        "angle_rad": 2.5415484567541426,
+        "baseline_rad": 2.5757976302972425,
+        "stribeck_rad": 2.5754899975858616,
+        "baseline_residual_rad": -0.034249173543099865,
+        "stribeck_residual_rad": -0.033941540831718964
+      },
+      {
+        "time_s": 0.20001149050017375,
+        "angle_rad": 2.6640705702441445,
+        "baseline_rad": 2.702941556878549,
+        "stribeck_rad": 2.7026322809280034,
+        "baseline_residual_rad": -0.03887098663440458,
+        "stribeck_residual_rad": -0.03856171068385894
+      },
+      {
+        "time_s": 0.2100089085001855,
+        "angle_rad": 2.786592683734147,
+        "baseline_rad": 2.8285892937492556,
+        "stribeck_rad": 2.8282787377727,
+        "baseline_residual_rad": -0.04199661001510879,
+        "stribeck_residual_rad": -0.04168605403855308
+      },
+      {
+        "time_s": 0.22001478950005549,
+        "angle_rad": 2.9059732045705586,
+        "baseline_rad": 2.9529579981992726,
+        "stribeck_rad": 2.952646515486672,
+        "baseline_residual_rad": -0.046984793628713994,
+        "stribeck_residual_rad": -0.046673310916113486
+      },
+      {
+        "time_s": 0.23001657800023168,
+        "angle_rad": 3.025353725406971,
+        "baseline_rad": 3.0758989850958125,
+        "stribeck_rad": 3.0755869225879904,
+        "baseline_residual_rad": -0.050545259688841604,
+        "stribeck_residual_rad": -0.050233197181019484
+      },
+      {
+        "time_s": 0.24002008849993217,
+        "angle_rad": 3.144734246243383,
+        "baseline_rad": 3.197492449667528,
+        "stribeck_rad": 3.1971801461638383,
+        "baseline_residual_rad": -0.052758203424144945,
+        "stribeck_residual_rad": -0.05244589992045512
+      },
+      {
+        "time_s": 0.25001613600011297,
+        "angle_rad": 3.2609731744262054,
+        "baseline_rad": 3.31763609962997,
+        "stribeck_rad": 3.3173238862526366,
+        "baseline_residual_rad": -0.05666292520376448,
+        "stribeck_residual_rad": -0.056350711826431255
+      },
+      {
+        "time_s": 0.26001398000016707,
+        "angle_rad": 3.3772121026090276,
+        "baseline_rad": 3.436450504919628,
+        "stribeck_rad": 3.4361387050518126,
+        "baseline_residual_rad": -0.05923840231060051,
+        "stribeck_residual_rad": -0.058926602442785025
+      },
+      {
+        "time_s": 0.2700160459999097,
+        "angle_rad": 3.4934510307918503,
+        "baseline_rad": 3.5539713504594905,
+        "stribeck_rad": 3.55366028039347,
+        "baseline_residual_rad": -0.060520319667640265,
+        "stribeck_residual_rad": -0.060209249601619774
+      },
+      {
+        "time_s": 0.2800067510002009,
+        "angle_rad": 3.6096899589746725,
+        "baseline_rad": 3.670024998095535,
+        "stribeck_rad": 3.669714965239476,
+        "baseline_residual_rad": -0.060335039120862355,
+        "stribeck_residual_rad": -0.06002500626480334
+      },
+      {
+        "time_s": 0.2900284004999776,
+        "angle_rad": 3.7259288871574947,
+        "baseline_rad": 3.78510696006761,
+        "stribeck_rad": 3.784798269746544,
+        "baseline_residual_rad": -0.05917807291011545,
+        "stribeck_residual_rad": -0.05886938258904939
+      },
+      {
+        "time_s": 0.3000250135000897,
+        "angle_rad": 3.8390262226867273,
+        "baseline_rad": 3.898581153637609,
+        "stribeck_rad": 3.8982740966406313,
+        "baseline_residual_rad": -0.0595549309508816,
+        "stribeck_residual_rad": -0.05924787395390396
+      },
+      {
+        "time_s": 0.31001849650010627,
+        "angle_rad": 3.95526515086955,
+        "baseline_rad": 4.010709704588952,
+        "stribeck_rad": 4.0104045668114665,
+        "baseline_residual_rad": -0.055444553719401934,
+        "stribeck_residual_rad": -0.055139415941916514
+      },
+      {
+        "time_s": 0.3200181085001077,
+        "angle_rad": 4.065220893745193,
+        "baseline_rad": 4.12160374596258,
+        "stribeck_rad": 4.121300808036829,
+        "baseline_residual_rad": -0.05638285221738748,
+        "stribeck_residual_rad": -0.05607991429163661
+      },
+      {
+        "time_s": 0.33002965600007883,
+        "angle_rad": 4.178318229274425,
+        "baseline_rad": 4.231331946244816,
+        "stribeck_rad": 4.231031483709504,
+        "baseline_residual_rad": -0.05301371697039059,
+        "stribeck_residual_rad": -0.052713254435079016
+      },
+      {
+        "time_s": 0.3400105095001891,
+        "angle_rad": 4.285132379496478,
+        "baseline_rad": 4.339438452526191,
+        "stribeck_rad": 4.339140722575402,
+        "baseline_residual_rad": -0.05430607302971335,
+        "stribeck_residual_rad": -0.05400834307892399
+      },
+      {
+        "time_s": 0.3500124555000639,
+        "angle_rad": 4.395088122372121,
+        "baseline_rad": 4.446493734229512,
+        "stribeck_rad": 4.4461990008631505,
+        "baseline_residual_rad": -0.05140561185739134,
+        "stribeck_residual_rad": -0.05111087849102969
+      },
+      {
+        "time_s": 0.360036947000026,
+        "angle_rad": 4.501902272594174,
+        "baseline_rad": 4.5525126453858,
+        "stribeck_rad": 4.552221167765357,
+        "baseline_residual_rad": -0.050610372791625835,
+        "stribeck_residual_rad": -0.050318895171182376
+      },
+      {
+        "time_s": 0.37002175399993575,
+        "angle_rad": 4.608716422816227,
+        "baseline_rad": 4.6568479200960065,
+        "stribeck_rad": 4.656559929650849,
+        "baseline_residual_rad": -0.04813149727977972,
+        "stribeck_residual_rad": -0.04784350683462257
+      },
+      {
+        "time_s": 0.3800238665000961,
+        "angle_rad": 4.71238898038469,
+        "baseline_rad": 4.760106882267599,
+        "stribeck_rad": 4.759822622689347,
+        "baseline_residual_rad": -0.04771790188290925,
+        "stribeck_residual_rad": -0.0474336423046573
+      },
+      {
+        "time_s": 0.39007889599997725,
+        "angle_rad": 4.8160615379531535,
+        "baseline_rad": 4.862651500753086,
+        "stribeck_rad": 4.862371224695575,
+        "baseline_residual_rad": -0.046589962799932216,
+        "stribeck_residual_rad": -0.046309686742421086
+      },
+      {
+        "time_s": 0.4000644345001092,
+        "angle_rad": 4.916592502868027,
+        "baseline_rad": 4.96324401817422,
+        "stribeck_rad": 4.962967922503046,
+        "baseline_residual_rad": -0.04665151530619305,
+        "stribeck_residual_rad": -0.046375419635019455
+      },
+      {
+        "time_s": 0.4100179170000047,
+        "angle_rad": 5.0171234677829,
+        "baseline_rad": 5.0622878433571445,
+        "stribeck_rad": 5.062016130599348,
+        "baseline_residual_rad": -0.04516437557424435,
+        "stribeck_residual_rad": -0.04489266281644788
+      },
+      {
+        "time_s": 0.4200416405001306,
+        "angle_rad": 5.114512840044184,
+        "baseline_rad": 5.160801218051985,
+        "stribeck_rad": 5.160534130434635,
+        "baseline_residual_rad": -0.04628837800780072,
+        "stribeck_residual_rad": -0.046021290390450886
+      },
+      {
+        "time_s": 0.4300376145001792,
+        "angle_rad": 5.211902212305467,
+        "baseline_rad": 5.257820608445044,
+        "stribeck_rad": 5.257558337792531,
+        "baseline_residual_rad": -0.04591839613957749,
+        "stribeck_residual_rad": -0.045656125487064436
+      },
+      {
+        "time_s": 0.4400392914999429,
+        "angle_rad": 5.3092915845667505,
+        "baseline_rad": 5.353682040764594,
+        "stribeck_rad": 5.353424787863187,
+        "baseline_residual_rad": -0.044390456197843875,
+        "stribeck_residual_rad": -0.04413320329643611
+      },
+      {
+        "time_s": 0.45002650600008565,
+        "angle_rad": 5.403539364174445,
+        "baseline_rad": 5.448201067416433,
+        "stribeck_rad": 5.447949016269719,
+        "baseline_residual_rad": -0.044661703241988704,
+        "stribeck_residual_rad": -0.04440965209527459
+      },
+      {
+        "time_s": 0.4600204795001446,
+        "angle_rad": 5.497787143782138,
+        "baseline_rad": 5.541587115922558,
+        "stribeck_rad": 5.541340455015132,
+        "baseline_residual_rad": -0.04379997214041964,
+        "stribeck_residual_rad": -0.04355331123299422
+      },
+      {
+        "time_s": 0.4700360735000686,
+        "angle_rad": 5.592034923389832,
+        "baseline_rad": 5.633981133412547,
+        "stribeck_rad": 5.6337400537128,
+        "baseline_residual_rad": -0.041946210022715036,
+        "stribeck_residual_rad": -0.041705130322967854
+      },
+      {
+        "time_s": 0.4800310005000483,
+        "angle_rad": 5.683141110343936,
+        "baseline_rad": 5.724999971477257,
+        "stribeck_rad": 5.724764634160912,
+        "baseline_residual_rad": -0.04185886113332149,
+        "stribeck_residual_rad": -0.04162352381697598
+      },
+      {
+        "time_s": 0.49002857599998606,
+        "angle_rad": 5.77424729729804,
+        "baseline_rad": 5.814866233784921,
+        "stribeck_rad": 5.814636806762162,
+        "baseline_residual_rad": -0.04061893648688031,
+        "stribeck_residual_rad": -0.04038950946412179
+      },
+      {
+        "time_s": 0.5000297905000934,
+        "angle_rad": 5.865353484252144,
+        "baseline_rad": 5.903594751274088,
+        "stribeck_rad": 5.9033713970580095,
+        "baseline_residual_rad": -0.0382412670219443,
+        "stribeck_residual_rad": -0.03801791280586553
+      },
+      {
+        "time_s": 0.510000412500176,
+        "angle_rad": 5.953318078552658,
+        "baseline_rad": 5.990893516137687,
+        "stribeck_rad": 5.990676369755408,
+        "baseline_residual_rad": -0.037575437585029015,
+        "stribeck_residual_rad": -0.03735829120275014
+      },
+      {
+        "time_s": 0.520023302500249,
+        "angle_rad": 6.041282672853172,
+        "baseline_rad": 6.07749120711828,
+        "stribeck_rad": 6.077280449648203,
+        "baseline_residual_rad": -0.03620853426510795,
+        "stribeck_residual_rad": -0.03599777679503102
+      },
+      {
+        "time_s": 0.5300352295000721,
+        "angle_rad": 6.129247267153687,
+        "baseline_rad": 6.162841277454338,
+        "stribeck_rad": 6.162637044595093,
+        "baseline_residual_rad": -0.0335940103006509,
+        "stribeck_residual_rad": -0.03338977744140603
+      },
+      {
+        "time_s": 0.5400338145000205,
+        "angle_rad": 6.2140702688006115,
+        "baseline_rad": 6.246934524413379,
+        "stribeck_rad": 6.24673694386613,
+        "baseline_residual_rad": -0.0328642556127674,
+        "stribeck_residual_rad": -0.0326666750655189
+      },
+      {
+        "time_s": 0.5500481120002405,
+        "angle_rad": 6.298893270447536,
+        "baseline_rad": 6.330021755382817,
+        "stribeck_rad": 6.329830968347545,
+        "baseline_residual_rad": -0.031128484935281087,
+        "stribeck_residual_rad": -0.030937697900008665
+      },
+      {
+        "time_s": 0.5599881875000392,
+        "angle_rad": 6.38371627209446,
+        "baseline_rad": 6.411373472495644,
+        "stribeck_rad": 6.411189552267511,
+        "baseline_residual_rad": -0.027657200401184134,
+        "stribeck_residual_rad": -0.027473280173051506
+      },
+      {
+        "time_s": 0.5700354855000569,
+        "angle_rad": 6.468539273741384,
+        "baseline_rad": 6.492475845009423,
+        "stribeck_rad": 6.492298985069354,
+        "baseline_residual_rad": -0.023936571268039053,
+        "stribeck_residual_rad": -0.023759711327969946
+      },
+      {
+        "time_s": 0.5800493475001076,
+        "angle_rad": 6.5533622753883085,
+        "baseline_rad": 6.572187786714294,
+        "stribeck_rad": 6.572018077294166,
+        "baseline_residual_rad": -0.018825511325985644,
+        "stribeck_residual_rad": -0.01865580190585714
+      },
+      {
+        "time_s": 0.5899880435001705,
+        "angle_rad": 6.635043684381643,
+        "baseline_rad": 6.650201905478735,
+        "stribeck_rad": 6.650039399572758,
+        "baseline_residual_rad": -0.015158221097091307,
+        "stribeck_residual_rad": -0.0149957151911142
+      },
+      {
+        "time_s": 0.5999918135000826,
+        "angle_rad": 6.716725093374978,
+        "baseline_rad": 6.727627298973367,
+        "stribeck_rad": 6.727472145492398,
+        "baseline_residual_rad": -0.010902205598388726,
+        "stribeck_residual_rad": -0.010747052117419997
+      },
+      {
+        "time_s": 0.6100399540000581,
+        "angle_rad": 6.798406502368313,
+        "baseline_rad": 6.8042922762015525,
+        "stribeck_rad": 6.804144604941408,
+        "baseline_residual_rad": -0.005885773833239405,
+        "stribeck_residual_rad": -0.0057381025730949275
+      },
+      {
+        "time_s": 0.6200067885001772,
+        "angle_rad": 6.8769463187080575,
+        "baseline_rad": 6.879250566435001,
+        "stribeck_rad": 6.879110407605495,
+        "baseline_residual_rad": -0.002304247726943487,
+        "stribeck_residual_rad": -0.002164088897437466
+      },
+      {
+        "time_s": 0.6300401880000663,
+        "angle_rad": 6.955486135047803,
+        "baseline_rad": 6.953623229256576,
+        "stribeck_rad": 6.953490718872589,
+        "baseline_residual_rad": 0.0018629057912269431,
+        "stribeck_residual_rad": 0.0019954161752133714
+      },
+      {
+        "time_s": 0.6400062445000003,
+        "angle_rad": 7.034025951387547,
+        "baseline_rad": 7.026424239310675,
+        "stribeck_rad": 7.026299405954997,
+        "baseline_residual_rad": 0.0076017120768723245,
+        "stribeck_residual_rad": 0.00772654543255058
+      },
+      {
+        "time_s": 0.6500246165001045,
+        "angle_rad": 7.112565767727292,
+        "baseline_rad": 7.098536560794043,
+        "stribeck_rad": 7.098419519721447,
+        "baseline_residual_rad": 0.01402920693324905,
+        "stribeck_residual_rad": 0.014146248005845408
+      },
+      {
+        "time_s": 0.6600180625000576,
+        "angle_rad": 7.191105584067037,
+        "baseline_rad": 7.1694062069557,
+        "stribeck_rad": 7.169297008395286,
+        "baseline_residual_rad": 0.021699377111336737,
+        "stribeck_residual_rad": 0.021808575671751207
+      },
+      {
+        "time_s": 0.6700148135000745,
+        "angle_rad": 7.263362215099602,
+        "baseline_rad": 7.239243183975886,
+        "stribeck_rad": 7.239141894884548,
+        "baseline_residual_rad": 0.02411903112371583,
+        "stribeck_residual_rad": 0.02422032021505416
+      },
+      {
+        "time_s": 0.6800259080000615,
+        "angle_rad": 7.335618846132167,
+        "baseline_rad": 7.308128136713587,
+        "stribeck_rad": 7.308034827795534,
+        "baseline_residual_rad": 0.027490709418580117,
+        "stribeck_residual_rad": 0.027584018336633598
+      },
+      {
+        "time_s": 0.6900256495000576,
+        "angle_rad": 7.407875477164732,
+        "baseline_rad": 7.375890065457178,
+        "stribeck_rad": 7.375804781861299,
+        "baseline_residual_rad": 0.03198541170755398,
+        "stribeck_residual_rad": 0.03207069530343354
+      },
+      {
+        "time_s": 0.7000219384999582,
+        "angle_rad": 7.480132108197298,
+        "baseline_rad": 7.44259106810768,
+        "stribeck_rad": 7.442513856165385,
+        "baseline_residual_rad": 0.037541040089617894,
+        "stribeck_residual_rad": 0.037618252031912824
+      },
+      {
+        "time_s": 0.7100215225000284,
+        "angle_rad": 7.549247146576273,
+        "baseline_rad": 7.508282395995792,
+        "stribeck_rad": 7.508213302502933,
+        "baseline_residual_rad": 0.0409647505804811,
+        "stribeck_residual_rad": 0.041033844073339765
+      },
+      {
+        "time_s": 0.7200216445000933,
+        "angle_rad": 7.618362184955249,
+        "baseline_rad": 7.5729515121537965,
+        "stribeck_rad": 7.572890576764008,
+        "baseline_residual_rad": 0.04541067280145228,
+        "stribeck_residual_rad": 0.04547160819124052
+      },
+      {
+        "time_s": 0.7300153495000359,
+        "angle_rad": 7.684335630680635,
+        "baseline_rad": 7.636560469096931,
+        "stribeck_rad": 7.636507720885493,
+        "baseline_residual_rad": 0.04777516158370343,
+        "stribeck_residual_rad": 0.047827909795142176
+      },
+      {
+        "time_s": 0.7400106565000897,
+        "angle_rad": 7.74716748375243,
+        "baseline_rad": 7.699167130146787,
+        "stribeck_rad": 7.69912259991967,
+        "baseline_residual_rad": 0.048000353605643475,
+        "stribeck_residual_rad": 0.048044883832759844
+      },
+      {
+        "time_s": 0.7500218155000766,
+        "angle_rad": 7.813140929477816,
+        "baseline_rad": 7.760864165904254,
+        "stribeck_rad": 7.760827891487971,
+        "baseline_residual_rad": 0.05227676357356259,
+        "stribeck_residual_rad": 0.05231303798984488
+      },
+      {
+        "time_s": 0.7600200390002101,
+        "angle_rad": 7.872831189896022,
+        "baseline_rad": 7.821479748659389,
+        "stribeck_rad": 7.821451739437548,
+        "baseline_residual_rad": 0.05135144123663338,
+        "stribeck_residual_rad": 0.05137945045847392
+      },
+      {
+        "time_s": 0.7700255125000695,
+        "angle_rad": 7.935663042967818,
+        "baseline_rad": 7.8811431043182445,
+        "stribeck_rad": 7.881123381681514,
+        "baseline_residual_rad": 0.05451993864957316,
+        "stribeck_residual_rad": 0.05453966128630405
+      },
+      {
+        "time_s": 0.7800243195001713,
+        "angle_rad": 7.995353303386024,
+        "baseline_rad": 7.939777112676202,
+        "stribeck_rad": 7.939765681887378,
+        "baseline_residual_rad": 0.05557619070982156,
+        "stribeck_residual_rad": 0.05558762149864549
+      },
+      {
+        "time_s": 0.7900214780001988,
+        "angle_rad": 8.05504356380423,
+        "baseline_rad": 7.99741834678905,
+        "stribeck_rad": 7.997415212712802,
+        "baseline_residual_rad": 0.057625217015179864,
+        "stribeck_residual_rad": 0.05762835109142728
+      },
+      {
+        "time_s": 0.8000253130001056,
+        "angle_rad": 8.111592231568846,
+        "baseline_rad": 8.054119947326491,
+        "stribeck_rad": 8.054125117245594,
+        "baseline_residual_rad": 0.05747228424235473,
+        "stribeck_residual_rad": 0.05746711432325213
+      },
+      {
+        "time_s": 0.8100165089999791,
+        "angle_rad": 8.168140899333462,
+        "baseline_rad": 8.1097791452554,
+        "stribeck_rad": 8.109792605984106,
+        "baseline_residual_rad": 0.05836175407806188,
+        "stribeck_residual_rad": 0.058348293349355984
+      },
+      {
+        "time_s": 0.8200194730000021,
+        "angle_rad": 8.224689567098078,
+        "baseline_rad": 8.164537844218017,
+        "stribeck_rad": 8.164559598439247,
+        "baseline_residual_rad": 0.06015172288006099,
+        "stribeck_residual_rad": 0.060129968658831245
+      },
+      {
+        "time_s": 0.8300227985000674,
+        "angle_rad": 8.278096642209105,
+        "baseline_rad": 8.218337623147848,
+        "stribeck_rad": 8.218367659740672,
+        "baseline_residual_rad": 0.059759019061257135,
+        "stribeck_residual_rad": 0.0597289824684335
+      },
+      {
+        "time_s": 0.8400108740001997,
+        "angle_rad": 8.331503717320132,
+        "baseline_rad": 8.271102394898445,
+        "stribeck_rad": 8.27114068557205,
+        "baseline_residual_rad": 0.06040132242168639,
+        "stribeck_residual_rad": 0.06036303174808211
+      },
+      {
+        "time_s": 0.8500116160000744,
+        "angle_rad": 8.381769199777569,
+        "baseline_rad": 8.322985708019655,
+        "stribeck_rad": 8.323032243339219,
+        "baseline_residual_rad": 0.05878349175791442,
+        "stribeck_residual_rad": 0.05873695643835042
+      },
+      {
+        "time_s": 0.860026358000141,
+        "angle_rad": 8.432034682235006,
+        "baseline_rad": 8.373996370565305,
+        "stribeck_rad": 8.374051137936059,
+        "baseline_residual_rad": 0.058038311669701415,
+        "stribeck_residual_rad": 0.057983544298947365
+      },
+      {
+        "time_s": 0.8700263220002853,
+        "angle_rad": 8.482300164692441,
+        "baseline_rad": 8.423993555633288,
+        "stribeck_rad": 8.424056514686725,
+        "baseline_residual_rad": 0.0583066090591533,
+        "stribeck_residual_rad": 0.05824365000571596
+      },
+      {
+        "time_s": 0.8800276110000596,
+        "angle_rad": 8.529424054496289,
+        "baseline_rad": 8.47306527553178,
+        "stribeck_rad": 8.473136395082163,
+        "baseline_residual_rad": 0.05635877896450836,
+        "stribeck_residual_rad": 0.05628765941412617
+      },
+      {
+        "time_s": 0.8900921495001057,
+        "angle_rad": 8.573406351646545,
+        "baseline_rad": 8.521511956609634,
+        "stribeck_rad": 8.521591251627838,
+        "baseline_residual_rad": 0.05189439503691062,
+        "stribeck_residual_rad": 0.05181510001870748
+      },
+      {
+        "time_s": 0.9000244285000463,
+        "angle_rad": 8.617388648796803,
+        "baseline_rad": 8.56840758367799,
+        "stribeck_rad": 8.5684949067694,
+        "baseline_residual_rad": 0.04898106511881295,
+        "stribeck_residual_rad": 0.04889374202740271
+      },
+      {
+        "time_s": 0.9100224850001268,
+        "angle_rad": 8.661370945947061,
+        "baseline_rad": 8.614701860139103,
+        "stribeck_rad": 8.614797220492196,
+        "baseline_residual_rad": 0.0466690858079577,
+        "stribeck_residual_rad": 0.0465737254548646
+      },
+      {
+        "time_s": 0.9200334680001561,
+        "angle_rad": 8.702211650443727,
+        "baseline_rad": 8.660144753667094,
+        "stribeck_rad": 8.660248113616039,
+        "baseline_residual_rad": 0.042066896776633556,
+        "stribeck_residual_rad": 0.04196353682768894
+      },
+      {
+        "time_s": 0.9300326550001046,
+        "angle_rad": 8.743052354940394,
+        "baseline_rad": 8.704629329876134,
+        "stribeck_rad": 8.70474062819156,
+        "baseline_residual_rad": 0.038423025064259875,
+        "stribeck_residual_rad": 0.03831172674883376
+      },
+      {
+        "time_s": 0.9399952490000487,
+        "angle_rad": 8.783893059437062,
+        "baseline_rad": 8.748057200954591,
+        "stribeck_rad": 8.74817635337609,
+        "baseline_residual_rad": 0.035835858482471394,
+        "stribeck_residual_rad": 0.035716706060972214
+      },
+      {
+        "time_s": 0.9499789540000165,
+        "angle_rad": 8.827875356587318,
+        "baseline_rad": 8.79068732930369,
+        "stribeck_rad": 8.790814293521112,
+        "baseline_residual_rad": 0.037188027283628244,
+        "stribeck_residual_rad": 0.037061063066206046
+      },
+      {
+        "time_s": 0.9599944550000146,
+        "angle_rad": 8.865574468430397,
+        "baseline_rad": 8.832563600229252,
+        "stribeck_rad": 8.832698338182457,
+        "baseline_residual_rad": 0.03301086820114563,
+        "stribeck_residual_rad": 0.03287613024794034
+      },
+      {
+        "time_s": 0.969994586499979,
+        "angle_rad": 8.906415172927064,
+        "baseline_rad": 8.87349193361938,
+        "stribeck_rad": 8.87363436689345,
+        "baseline_residual_rad": 0.03292323930768326,
+        "stribeck_residual_rad": 0.032780806033613885
+      },
+      {
+        "time_s": 0.9801122910000686,
+        "angle_rad": 8.94411428477014,
+        "baseline_rad": 8.914008233119256,
+        "stribeck_rad": 8.914158380962938,
+        "baseline_residual_rad": 0.030106051650884424,
+        "stribeck_residual_rad": 0.02995590380720259
+      },
+      {
+        "time_s": 0.9903338570002234,
+        "angle_rad": 8.98181339661322,
+        "baseline_rad": 8.954033624795525,
+        "stribeck_rad": 8.954191489988405,
+        "baseline_residual_rad": 0.027779771817694865,
+        "stribeck_residual_rad": 0.02762190662481423
+      },
+      {
+        "time_s": 1.0000849789998938,
+        "angle_rad": 9.019512508456296,
+        "baseline_rad": 8.991372462707549,
+        "stribeck_rad": 8.991537615125353,
+        "baseline_residual_rad": 0.02814004574874751,
+        "stribeck_residual_rad": 0.02797489333094383
+      },
+      {
+        "time_s": 1.0101205820001269,
+        "angle_rad": 9.054070027645784,
+        "baseline_rad": 9.028944836638997,
+        "stribeck_rad": 9.02911740911731,
+        "baseline_residual_rad": 0.02512519100678645,
+        "stribeck_residual_rad": 0.024952618528473636
+      },
+      {
+        "time_s": 1.0200248800001646,
+        "angle_rad": 9.088627546835273,
+        "baseline_rad": 9.065179517465905,
+        "stribeck_rad": 9.06535933033585,
+        "baseline_residual_rad": 0.023448029369367518,
+        "stribeck_residual_rad": 0.023268216499422678
+      },
+      {
+        "time_s": 1.0300265390001186,
+        "angle_rad": 9.12318506602476,
+        "baseline_rad": 9.10092251875526,
+        "stribeck_rad": 9.101109556675365,
+        "baseline_residual_rad": 0.022262547269500388,
+        "stribeck_residual_rad": 0.022075509349395617
+      },
+      {
+        "time_s": 1.0400981510001657,
+        "angle_rad": 9.157742585214248,
+        "baseline_rad": 9.136059675365718,
+        "stribeck_rad": 9.136253897751324,
+        "baseline_residual_rad": 0.021682909848529164,
+        "stribeck_residual_rad": 0.02148868746292365
+      },
+      {
+        "time_s": 1.0522210280000763,
+        "angle_rad": 9.198583289710914,
+        "baseline_rad": 9.17722144961945,
+        "stribeck_rad": 9.177424193860684,
+        "baseline_residual_rad": 0.02136184009146369,
+        "stribeck_residual_rad": 0.021159095850229903
+      },
+      {
+        "time_s": 1.0625075105001542,
+        "angle_rad": 9.233140808900403,
+        "baseline_rad": 9.211184678859428,
+        "stribeck_rad": 9.211394542324392,
+        "baseline_residual_rad": 0.021956130040974742,
+        "stribeck_residual_rad": 0.02174626657601131
+      },
+      {
+        "time_s": 1.0730614555000102,
+        "angle_rad": 9.264556735436301,
+        "baseline_rad": 9.245117895325368,
+        "stribeck_rad": 9.245334952803395,
+        "baseline_residual_rad": 0.019438840110932887,
+        "stribeck_residual_rad": 0.01922178263290597
+      },
+      {
+        "time_s": 1.0828148465002414,
+        "angle_rad": 9.29283106931861,
+        "baseline_rad": 9.275659914622423,
+        "stribeck_rad": 9.275883518026436,
+        "baseline_residual_rad": 0.01717115469618591,
+        "stribeck_residual_rad": 0.016947551292172847
+      },
+      {
+        "time_s": 1.094224836000194,
+        "angle_rad": 9.333671773815276,
+        "baseline_rad": 9.310399392915357,
+        "stribeck_rad": 9.31063052543181,
+        "baseline_residual_rad": 0.023272380899918232,
+        "stribeck_residual_rad": 0.023041248383465884
+      },
+      {
+        "time_s": 1.1037467645001016,
+        "angle_rad": 9.349379737083225,
+        "baseline_rad": 9.338578183175922,
+        "stribeck_rad": 9.33881548978177,
+        "baseline_residual_rad": 0.010801553907302974,
+        "stribeck_residual_rad": 0.01056424730145622
+      },
+      {
+        "time_s": 1.1131613125000968,
+        "angle_rad": 9.377654070965534,
+        "baseline_rad": 9.365717108040633,
+        "stribeck_rad": 9.36596041888981,
+        "baseline_residual_rad": 0.011936962924901096,
+        "stribeck_residual_rad": 0.011693652075724259
+      },
+      {
+        "time_s": 1.1229639535001752,
+        "angle_rad": 9.402786812194252,
+        "baseline_rad": 9.393216142567,
+        "stribeck_rad": 9.393465596723205,
+        "baseline_residual_rad": 0.009570669627251505,
+        "stribeck_residual_rad": 0.00932121547104714
+      },
+      {
+        "time_s": 1.131583586500028,
+        "angle_rad": 9.42477796076938,
+        "baseline_rad": 9.416760587888858,
+        "stribeck_rad": 9.417015350497774,
+        "baseline_residual_rad": 0.008017372880521734,
+        "stribeck_residual_rad": 0.007762610271605297
+      },
+      {
+        "time_s": 1.1402850440001657,
+        "angle_rad": 9.44048592403733,
+        "baseline_rad": 9.43992820158847,
+        "stribeck_rad": 9.440188232464651,
+        "baseline_residual_rad": 0.0005577224488586552,
+        "stribeck_residual_rad": 0.00029769157267800495
+      },
+      {
+        "time_s": 1.1499918795000212,
+        "angle_rad": 9.462477072612458,
+        "baseline_rad": 9.465064733300089,
+        "stribeck_rad": 9.465330531591004,
+        "baseline_residual_rad": -0.002587660687630944,
+        "stribeck_residual_rad": -0.002853458978545831
+      },
+      {
+        "time_s": 1.1600056585000402,
+        "angle_rad": 9.481326628533996,
+        "baseline_rad": 9.490218202729823,
+        "stribeck_rad": 9.490489827250764,
+        "baseline_residual_rad": -0.00889157419582709,
+        "stribeck_residual_rad": -0.009163198716768406
+      },
+      {
+        "time_s": 1.1700437890001467,
+        "angle_rad": 9.500176184455535,
+        "baseline_rad": 9.514644636333612,
+        "stribeck_rad": 9.514921972708533,
+        "baseline_residual_rad": -0.014468451878077104,
+        "stribeck_residual_rad": -0.014745788252998437
+      },
+      {
+        "time_s": 1.1799908185000731,
+        "angle_rad": 9.519025740377074,
+        "baseline_rad": 9.53807559082545,
+        "stribeck_rad": 9.53835845771434,
+        "baseline_residual_rad": -0.019049850448375594,
+        "stribeck_residual_rad": -0.019332717337265493
+      },
+      {
+        "time_s": 1.1900439770001867,
+        "angle_rad": 9.537875296298612,
+        "baseline_rad": 9.560978583445266,
+        "stribeck_rad": 9.561266906337861,
+        "baseline_residual_rad": -0.023103287146653884,
+        "stribeck_residual_rad": -0.0233916100392495
+      },
+      {
+        "time_s": 1.2000140899999678,
+        "angle_rad": 9.553583259566562,
+        "baseline_rad": 9.58292457527809,
+        "stribeck_rad": 9.58321817406944,
+        "baseline_residual_rad": -0.029341315711528537,
+        "stribeck_residual_rad": -0.029634914502878473
+      },
+      {
+        "time_s": 1.2100040355001056,
+        "angle_rad": 9.56929122283451,
+        "baseline_rad": 9.604151902663482,
+        "stribeck_rad": 9.604450650548324,
+        "baseline_residual_rad": -0.0348606798289719,
+        "stribeck_residual_rad": -0.03515942771381475
+      },
+      {
+        "time_s": 1.2200190370001565,
+        "angle_rad": 9.588140778756049,
+        "baseline_rad": 9.624671095933818,
+        "stribeck_rad": 9.624974865484516,
+        "baseline_residual_rad": -0.036530317177769334,
+        "stribeck_residual_rad": -0.036834086728466886
+      },
+      {
+        "time_s": 1.2300068065001142,
+        "angle_rad": 9.603848742023999,
+        "baseline_rad": 9.64437981070011,
+        "stribeck_rad": 9.644688445977046,
+        "baseline_residual_rad": -0.04053106867611156,
+        "stribeck_residual_rad": -0.040839703953047035
+      },
+      {
+        "time_s": 1.2399894010000025,
+        "angle_rad": 9.619556705291947,
+        "baseline_rad": 9.663329742242489,
+        "stribeck_rad": 9.6636430964525,
+        "baseline_residual_rad": -0.04377303695054202,
+        "stribeck_residual_rad": -0.04408639116055291
+      },
+      {
+        "time_s": 1.2500200315000711,
+        "angle_rad": 9.635264668559897,
+        "baseline_rad": 9.68162157886212,
+        "stribeck_rad": 9.681939527169698,
+        "baseline_residual_rad": -0.04635691030222411,
+        "stribeck_residual_rad": -0.04667485860980136
+      },
+      {
+        "time_s": 1.2599917740001274,
+        "angle_rad": 9.650972631827845,
+        "baseline_rad": 9.699065997099911,
+        "stribeck_rad": 9.699388363728904,
+        "baseline_residual_rad": -0.048093365272066535,
+        "stribeck_residual_rad": -0.04841573190105919
+      },
+      {
+        "time_s": 1.2700038494999717,
+        "angle_rad": 9.669822187749384,
+        "baseline_rad": 9.715843078890183,
+        "stribeck_rad": 9.716169730268346,
+        "baseline_residual_rad": -0.04602089114079888,
+        "stribeck_residual_rad": -0.046347542518962115
+      },
+      {
+        "time_s": 1.27999748000002,
+        "angle_rad": 9.685530151017332,
+        "baseline_rad": 9.731856315591209,
+        "stribeck_rad": 9.73218709036567,
+        "baseline_residual_rad": -0.04632616457387684,
+        "stribeck_residual_rad": -0.046656939348338256
+      },
+      {
+        "time_s": 1.2900093425000705,
+        "angle_rad": 9.701238114285282,
+        "baseline_rad": 9.74716889193511,
+        "stribeck_rad": 9.74750364179604,
+        "baseline_residual_rad": -0.04593077764982745,
+        "stribeck_residual_rad": -0.04626552751075863
+      },
+      {
+        "time_s": 1.3000036405001083,
+        "angle_rad": 9.716946077553231,
+        "baseline_rad": 9.761730341984471,
+        "stribeck_rad": 9.762068902344136,
+        "baseline_residual_rad": -0.04478426443123951,
+        "stribeck_residual_rad": -0.045122824790905014
+      },
+      {
+        "time_s": 1.3100015495001571,
+        "angle_rad": 9.735795633474769,
+        "baseline_rad": 9.775577363307878,
+        "stribeck_rad": 9.775919575972983,
+        "baseline_residual_rad": -0.039781729833109125,
+        "stribeck_residual_rad": -0.04012394249821405
+      },
+      {
+        "time_s": 1.320004189500196,
+        "angle_rad": 9.751503596742719,
+        "baseline_rad": 9.788714911664474,
+        "stribeck_rad": 9.78906061668051,
+        "baseline_residual_rad": -0.037211314921755445,
+        "stribeck_residual_rad": -0.03755701993779148
+      },
+      {
+        "time_s": 1.3299964410002758,
+        "angle_rad": 9.767211560010667,
+        "baseline_rad": 9.801128010119392,
+        "stribeck_rad": 9.801477040461226,
+        "baseline_residual_rad": -0.033916450108725016,
+        "stribeck_residual_rad": -0.03426548045055888
+      },
+      {
+        "time_s": 1.3400380160001077,
+        "angle_rad": 9.782919523278617,
+        "baseline_rad": 9.812890960393165,
+        "stribeck_rad": 9.813243166045176,
+        "baseline_residual_rad": -0.02997143711454875,
+        "stribeck_residual_rad": -0.03032364276655919
+      },
+      {
+        "time_s": 1.3500043880001158,
+        "angle_rad": 9.795485893892975,
+        "baseline_rad": 9.823864850384632,
+        "stribeck_rad": 9.82422004074754,
+        "baseline_residual_rad": -0.028378956491657448,
+        "stribeck_residual_rad": -0.02873414685456588
+      },
+      {
+        "time_s": 1.3599866670001575,
+        "angle_rad": 9.811193857160925,
+        "baseline_rad": 9.834160435120932,
+        "stribeck_rad": 9.834518446561015,
+        "baseline_residual_rad": -0.02296657796000723,
+        "stribeck_residual_rad": -0.02332458940009019
+      },
+      {
+        "time_s": 1.3700071964999552,
+        "angle_rad": 9.823760227775283,
+        "baseline_rad": 9.843799270706075,
+        "stribeck_rad": 9.844159942750911,
+        "baseline_residual_rad": -0.02003904293079195,
+        "stribeck_residual_rad": -0.020399714975628314
+      },
+      {
+        "time_s": 1.3799955770000452,
+        "angle_rad": 9.836326598389643,
+        "baseline_rad": 9.852717152322821,
+        "stribeck_rad": 9.853080303911486,
+        "baseline_residual_rad": -0.016390553933177898,
+        "stribeck_residual_rad": -0.016753705521843187
+      },
+      {
+        "time_s": 1.390083337500073,
+        "angle_rad": 9.848892969004002,
+        "baseline_rad": 9.861028719839194,
+        "stribeck_rad": 9.861394199083321,
+        "baseline_residual_rad": -0.012135750835192027,
+        "stribeck_residual_rad": -0.01250123007931947
+      },
+      {
+        "time_s": 1.4000740980000046,
+        "angle_rad": 9.858317746964772,
+        "baseline_rad": 9.868576049845226,
+        "stribeck_rad": 9.868943657803696,
+        "baseline_residual_rad": -0.010258302880453485,
+        "stribeck_residual_rad": -0.010625910838923502
+      },
+      {
+        "time_s": 1.4099956370000655,
+        "angle_rad": 9.867742524925541,
+        "baseline_rad": 9.875401167336095,
+        "stribeck_rad": 9.87577071376257,
+        "baseline_residual_rad": -0.0076586424105542505,
+        "stribeck_residual_rad": -0.008028188837029049
+      },
+      {
+        "time_s": 1.4200217030002023,
+        "angle_rad": 9.87716730288631,
+        "baseline_rad": 9.881624057223615,
+        "stribeck_rad": 9.881995383285481,
+        "baseline_residual_rad": -0.004456754337304858,
+        "stribeck_residual_rad": -0.004828080399171597
+      },
+      {
+        "time_s": 1.4300010375000056,
+        "angle_rad": 9.88659208084708,
+        "baseline_rad": 9.887149020681413,
+        "stribeck_rad": 9.887521937590906,
+        "baseline_residual_rad": -0.0005569398343325815,
+        "stribeck_residual_rad": -0.0009298567438253968
+      },
+      {
+        "time_s": 1.4399975575001918,
+        "angle_rad": 9.89287526615426,
+        "baseline_rad": 9.892018415008176,
+        "stribeck_rad": 9.892392743442047,
+        "baseline_residual_rad": 0.0008568511460840256,
+        "stribeck_residual_rad": 0.0004825227122129405
+      },
+      {
+        "time_s": 1.4500248090000696,
+        "angle_rad": 9.899158451461439,
+        "baseline_rad": 9.896238048476631,
+        "stribeck_rad": 9.896613608213134,
+        "baseline_residual_rad": 0.0029204029848077795,
+        "stribeck_residual_rad": 0.002544843248305284
+      },
+      {
+        "time_s": 1.459992652999972,
+        "angle_rad": 9.905441636768618,
+        "baseline_rad": 9.89977677998155,
+        "stribeck_rad": 9.900153379065173,
+        "baseline_residual_rad": 0.005664856787067407,
+        "stribeck_residual_rad": 0.005288257703444543
+      },
+      {
+        "time_s": 1.4700208395001937,
+        "angle_rad": 9.911724822075797,
+        "baseline_rad": 9.902680978207261,
+        "stribeck_rad": 9.90305843571022,
+        "baseline_residual_rad": 0.009043843868536072,
+        "stribeck_residual_rad": 0.008666386365577594
+      },
+      {
+        "time_s": 1.4800132020000092,
+        "angle_rad": 9.914866414729387,
+        "baseline_rad": 9.904924298437464,
+        "stribeck_rad": 9.905302423118435,
+        "baseline_residual_rad": 0.009942116291922432,
+        "stribeck_residual_rad": 0.009563991610951561
+      },
+      {
+        "time_s": 1.4900144350001483,
+        "angle_rad": 9.918008007382978,
+        "baseline_rad": 9.906523295793953,
+        "stribeck_rad": 9.906901898793427,
+        "baseline_residual_rad": 0.01148471158902531,
+        "stribeck_residual_rad": 0.011106108589551411
+      },
+      {
+        "time_s": 1.499994370999957,
+        "angle_rad": 9.921149600036568,
+        "baseline_rad": 9.907478200732026,
+        "stribeck_rad": 9.90785709077443,
+        "baseline_residual_rad": 0.013671399304541865,
+        "stribeck_residual_rad": 0.013292509262138097
+      },
+      {
+        "time_s": 1.5100042250001025,
+        "angle_rad": 9.924291192690157,
+        "baseline_rad": 9.90779692503702,
+        "stribeck_rad": 9.90817591077327,
+        "baseline_residual_rad": 0.016494267653136774,
+        "stribeck_residual_rad": 0.01611528191688727
+      }
+    ],
+    "derivatives": [
+      {
+        "time_s": 0.06999609300009979,
+        "speed_rpm": 131.01907280663326,
+        "loss_rad_s2": 12.49371852789797,
+        "conditional_net_mnm": 2.8368430942082314
+      },
+      {
+        "time_s": 0.07999452000012752,
+        "speed_rpm": 129.78942561859748,
+        "loss_rad_s2": 13.095282290824482,
+        "conditional_net_mnm": 2.973435094642158
+      },
+      {
+        "time_s": 0.09001314200008892,
+        "speed_rpm": 128.52641938233873,
+        "loss_rad_s2": 13.578503843296527,
+        "conditional_net_mnm": 3.0831561293398666
+      },
+      {
+        "time_s": 0.10000306900019496,
+        "speed_rpm": 127.29348279193377,
+        "loss_rad_s2": 13.886942993567006,
+        "conditional_net_mnm": 3.1531908008809646
+      },
+      {
+        "time_s": 0.11001007100003335,
+        "speed_rpm": 126.00062745971464,
+        "loss_rad_s2": 14.021149484254703,
+        "conditional_net_mnm": 3.183663934676573
+      },
+      {
+        "time_s": 0.11999812800013387,
+        "speed_rpm": 124.69445130378277,
+        "loss_rad_s2": 13.782286311139917,
+        "conditional_net_mnm": 3.1294272923512114
+      },
+      {
+        "time_s": 0.13000789750003605,
+        "speed_rpm": 123.4499813109455,
+        "loss_rad_s2": 13.364397336962027,
+        "conditional_net_mnm": 3.0345407741464703
+      },
+      {
+        "time_s": 0.1400071675000163,
+        "speed_rpm": 122.26312519786227,
+        "loss_rad_s2": 12.420005847637213,
+        "conditional_net_mnm": 2.8201057787735695
+      },
+      {
+        "time_s": 0.15000982600008683,
+        "speed_rpm": 121.0961459836217,
+        "loss_rad_s2": 11.55335862601689,
+        "conditional_net_mnm": 2.6233235173292653
+      },
+      {
+        "time_s": 0.1600108555001043,
+        "speed_rpm": 120.01591603928524,
+        "loss_rad_s2": 10.911540499846167,
+        "conditional_net_mnm": 2.477591298782845
+      },
+      {
+        "time_s": 0.17001155150001068,
+        "speed_rpm": 118.9931981636957,
+        "loss_rad_s2": 10.086008629760993,
+        "conditional_net_mnm": 2.290144752786907
+      },
+      {
+        "time_s": 0.18000207100021726,
+        "speed_rpm": 118.01929660983662,
+        "loss_rad_s2": 9.848122639520778,
+        "conditional_net_mnm": 2.236129991119679
+      },
+      {
+        "time_s": 0.19000591500002884,
+        "speed_rpm": 117.06421634444915,
+        "loss_rad_s2": 9.689175273402565,
+        "conditional_net_mnm": 2.2000391558004604
+      },
+      {
+        "time_s": 0.20001149050017375,
+        "speed_rpm": 116.1020758971343,
+        "loss_rad_s2": 9.112579901836655,
+        "conditional_net_mnm": 2.0691165170098786
+      },
+      {
+        "time_s": 0.2100089085001855,
+        "speed_rpm": 115.25838298392956,
+        "loss_rad_s2": 8.770317632351848,
+        "conditional_net_mnm": 1.9914019155941407
+      },
+      {
+        "time_s": 0.22001478950005549,
+        "speed_rpm": 114.49403569922488,
+        "loss_rad_s2": 8.463046245283278,
+        "conditional_net_mnm": 1.9216323981757013
+      },
+      {
+        "time_s": 0.23001657800023168,
+        "speed_rpm": 113.69875071698424,
+        "loss_rad_s2": 8.200971890604407,
+        "conditional_net_mnm": 1.862125388987067
+      },
+      {
+        "time_s": 0.24002008849993217,
+        "speed_rpm": 112.99108587678789,
+        "loss_rad_s2": 7.4931992916955945,
+        "conditional_net_mnm": 1.7014174456313038
+      },
+      {
+        "time_s": 0.25001613600011297,
+        "speed_rpm": 112.25198260165332,
+        "loss_rad_s2": 7.569063728444505,
+        "conditional_net_mnm": 1.7186433422293883
+      },
+      {
+        "time_s": 0.26001398000016707,
+        "speed_rpm": 111.52382569009634,
+        "loss_rad_s2": 7.308748169994036,
+        "conditional_net_mnm": 1.6595356880385095
+      },
+      {
+        "time_s": 0.2700160459999097,
+        "speed_rpm": 110.693131160876,
+        "loss_rad_s2": 7.627852615789277,
+        "conditional_net_mnm": 1.7319920381126677
+      },
+      {
+        "time_s": 0.2800067510002009,
+        "speed_rpm": 109.88251610817176,
+        "loss_rad_s2": 7.879340999706802,
+        "conditional_net_mnm": 1.789095380371976
+      },
+      {
+        "time_s": 0.2900284004999776,
+        "speed_rpm": 109.05330197516889,
+        "loss_rad_s2": 8.698422711706705,
+        "conditional_net_mnm": 1.9750773434753277
+      },
+      {
+        "time_s": 0.3000250135000897,
+        "speed_rpm": 108.18628586933362,
+        "loss_rad_s2": 9.33957690328641,
+        "conditional_net_mnm": 2.120658808004412
+      },
+      {
+        "time_s": 0.31001849650010627,
+        "speed_rpm": 107.24377035236695,
+        "loss_rad_s2": 10.250357568219236,
+        "conditional_net_mnm": 2.3274620774940904
+      },
+      {
+        "time_s": 0.3200181085001077,
+        "speed_rpm": 106.26482100135733,
+        "loss_rad_s2": 11.367290599767964,
+        "conditional_net_mnm": 2.5810746228837433
+      },
+      {
+        "time_s": 0.33002965600007883,
+        "speed_rpm": 105.16311604115644,
+        "loss_rad_s2": 12.350557258351335,
+        "conditional_net_mnm": 2.804336674445005
+      },
+      {
+        "time_s": 0.3400105095001891,
+        "speed_rpm": 104.00368888844996,
+        "loss_rad_s2": 12.880627511063368,
+        "conditional_net_mnm": 2.924695247634691
+      },
+      {
+        "time_s": 0.3500124555000639,
+        "speed_rpm": 102.73922228667186,
+        "loss_rad_s2": 13.411823512394411,
+        "conditional_net_mnm": 3.0453094350507195
+      },
+      {
+        "time_s": 0.360036947000026,
+        "speed_rpm": 101.44445784382212,
+        "loss_rad_s2": 13.73365307203699,
+        "conditional_net_mnm": 3.1183845536989803
+      },
+      {
+        "time_s": 0.37002175399993575,
+        "speed_rpm": 100.18086713069019,
+        "loss_rad_s2": 13.788736098421214,
+        "conditional_net_mnm": 3.1308917910484735
+      },
+      {
+        "time_s": 0.3800238665000961,
+        "speed_rpm": 98.85504299436677,
+        "loss_rad_s2": 13.557264445639984,
+        "conditional_net_mnm": 3.0783334787869054
+      },
+      {
+        "time_s": 0.39007889599997725,
+        "speed_rpm": 97.61141512927776,
+        "loss_rad_s2": 13.667292786856967,
+        "conditional_net_mnm": 3.1033166844875626
+      },
+      {
+        "time_s": 0.4000644345001092,
+        "speed_rpm": 96.36315899790443,
+        "loss_rad_s2": 13.111716501406775,
+        "conditional_net_mnm": 2.9771666719699996
+      },
+      {
+        "time_s": 0.4100179170000047,
+        "speed_rpm": 95.17042196408886,
+        "loss_rad_s2": 13.023549950657141,
+        "conditional_net_mnm": 2.9571474382986342
+      },
+      {
+        "time_s": 0.4200416405001306,
+        "speed_rpm": 93.93239308402251,
+        "loss_rad_s2": 12.352754747014657,
+        "conditional_net_mnm": 2.8048356396270058
+      },
+      {
+        "time_s": 0.4300376145001792,
+        "speed_rpm": 92.79391890243704,
+        "loss_rad_s2": 11.716112500217385,
+        "conditional_net_mnm": 2.660278664273735
+      },
+      {
+        "time_s": 0.4400392914999429,
+        "speed_rpm": 91.65447250318395,
+        "loss_rad_s2": 11.158627251487387,
+        "conditional_net_mnm": 2.5336951995949657
+      },
+      {
+        "time_s": 0.45002650600008565,
+        "speed_rpm": 90.5791640623298,
+        "loss_rad_s2": 10.927698882542659,
+        "conditional_net_mnm": 2.481260246203404
+      },
+      {
+        "time_s": 0.4600204795001446,
+        "speed_rpm": 89.54292220602277,
+        "loss_rad_s2": 10.549690852241074,
+        "conditional_net_mnm": 2.395429156930679
+      },
+      {
+        "time_s": 0.4700360735000686,
+        "speed_rpm": 88.51143815126514,
+        "loss_rad_s2": 10.542955551454668,
+        "conditional_net_mnm": 2.393899829094402
+      },
+      {
+        "time_s": 0.4800310005000483,
+        "speed_rpm": 87.48168866504,
+        "loss_rad_s2": 10.499625134964681,
+        "conditional_net_mnm": 2.3840611575640396
+      },
+      {
+        "time_s": 0.49002857599998606,
+        "speed_rpm": 86.52919810795291,
+        "loss_rad_s2": 10.474081294736298,
+        "conditional_net_mnm": 2.3782611336088304
+      },
+      {
+        "time_s": 0.5000297905000934,
+        "speed_rpm": 85.58125149355695,
+        "loss_rad_s2": 10.049463100000583,
+        "conditional_net_mnm": 2.2818466681539373
+      },
+      {
+        "time_s": 0.510000412500176,
+        "speed_rpm": 84.69848353410379,
+        "loss_rad_s2": 9.321112264006782,
+        "conditional_net_mnm": 2.1164661983893893
+      },
+      {
+        "time_s": 0.520023302500249,
+        "speed_rpm": 83.8549798664051,
+        "loss_rad_s2": 8.888690701802092,
+        "conditional_net_mnm": 2.018279888221771
+      },
+      {
+        "time_s": 0.5300352295000721,
+        "speed_rpm": 83.0136645984013,
+        "loss_rad_s2": 8.367279784637633,
+        "conditional_net_mnm": 1.899887517183487
+      },
+      {
+        "time_s": 0.5400338145000205,
+        "speed_rpm": 82.20760186565244,
+        "loss_rad_s2": 7.859818923829714,
+        "conditional_net_mnm": 1.7846626675641066
+      },
+      {
+        "time_s": 0.5500481120002405,
+        "speed_rpm": 81.41398660561303,
+        "loss_rad_s2": 7.849260180206532,
+        "conditional_net_mnm": 1.7822651828709744
+      },
+      {
+        "time_s": 0.5599881875000392,
+        "speed_rpm": 80.59860955570961,
+        "loss_rad_s2": 7.877814511175763,
+        "conditional_net_mnm": 1.7887487735200611
+      },
+      {
+        "time_s": 0.5700354855000569,
+        "speed_rpm": 79.803813964178,
+        "loss_rad_s2": 7.846082724839493,
+        "conditional_net_mnm": 1.781543704930279
+      },
+      {
+        "time_s": 0.5800493475001076,
+        "speed_rpm": 79.07146628216474,
+        "loss_rad_s2": 7.948495789464291,
+        "conditional_net_mnm": 1.8047977741242356
+      },
+      {
+        "time_s": 0.5899880435001705,
+        "speed_rpm": 78.37434284129316,
+        "loss_rad_s2": 7.757868544220758,
+        "conditional_net_mnm": 1.7615136563470088
+      },
+      {
+        "time_s": 0.5999918135000826,
+        "speed_rpm": 77.57168011781958,
+        "loss_rad_s2": 8.230996361007302,
+        "conditional_net_mnm": 1.8689427917746775
+      },
+      {
+        "time_s": 0.6100399540000581,
+        "speed_rpm": 76.71731417700937,
+        "loss_rad_s2": 9.194085324216173,
+        "conditional_net_mnm": 2.087623264548777
+      },
+      {
+        "time_s": 0.6200067885001772,
+        "speed_rpm": 75.79501990744933,
+        "loss_rad_s2": 9.90895130224761,
+        "conditional_net_mnm": 2.249941841562861
+      },
+      {
+        "time_s": 0.6300401880000663,
+        "speed_rpm": 74.83136638875878,
+        "loss_rad_s2": 10.190153425161276,
+        "conditional_net_mnm": 2.3137920314549283
+      },
+      {
+        "time_s": 0.6400062445000003,
+        "speed_rpm": 73.82336927373113,
+        "loss_rad_s2": 10.60446347406172,
+        "conditional_net_mnm": 2.407865913338839
+      },
+      {
+        "time_s": 0.6500246165001045,
+        "speed_rpm": 72.78935196713749,
+        "loss_rad_s2": 10.88383725363084,
+        "conditional_net_mnm": 2.4713009567571618
+      },
+      {
+        "time_s": 0.6600180625000576,
+        "speed_rpm": 71.72315950904492,
+        "loss_rad_s2": 11.561733468548645,
+        "conditional_net_mnm": 2.625225122055532
+      },
+      {
+        "time_s": 0.6700148135000745,
+        "speed_rpm": 70.54188617289185,
+        "loss_rad_s2": 12.54296782635011,
+        "conditional_net_mnm": 2.8480257162511866
+      },
+      {
+        "time_s": 0.6800259080000615,
+        "speed_rpm": 69.36767553945832,
+        "loss_rad_s2": 13.028032357816668,
+        "conditional_net_mnm": 2.9581652206160074
+      },
+      {
+        "time_s": 0.6900256495000576,
+        "speed_rpm": 68.09932670357554,
+        "loss_rad_s2": 13.948508039046107,
+        "conditional_net_mnm": 3.16716985553327
+      },
+      {
+        "time_s": 0.7000219384999582,
+        "speed_rpm": 66.8161395789922,
+        "loss_rad_s2": 14.13963995314523,
+        "conditional_net_mnm": 3.2105685642030832
+      },
+      {
+        "time_s": 0.7100215225000284,
+        "speed_rpm": 65.48299495103106,
+        "loss_rad_s2": 13.972392214712675,
+        "conditional_net_mnm": 3.172593033480593
+      },
+      {
+        "time_s": 0.7200216445000933,
+        "speed_rpm": 64.17847384840293,
+        "loss_rad_s2": 13.512777356077166,
+        "conditional_net_mnm": 3.0682321712757834
+      },
+      {
+        "time_s": 0.7300153495000359,
+        "speed_rpm": 62.881468285865544,
+        "loss_rad_s2": 13.31221701864734,
+        "conditional_net_mnm": 3.022692630190444
+      },
+      {
+        "time_s": 0.7400106565000897,
+        "speed_rpm": 61.672514487398594,
+        "loss_rad_s2": 13.527763681290745,
+        "conditional_net_mnm": 3.0716349895075825
+      },
+      {
+        "time_s": 0.7500218155000766,
+        "speed_rpm": 60.45102649160622,
+        "loss_rad_s2": 13.139787522464921,
+        "conditional_net_mnm": 2.983540521521545
+      },
+      {
+        "time_s": 0.7600200390002101,
+        "speed_rpm": 59.196539801602825,
+        "loss_rad_s2": 12.634001199274332,
+        "conditional_net_mnm": 2.868695895009089
+      },
+      {
+        "time_s": 0.7700255125000695,
+        "speed_rpm": 57.97482548604362,
+        "loss_rad_s2": 12.0097671995327,
+        "conditional_net_mnm": 2.726956355465054
+      },
+      {
+        "time_s": 0.7800243195001713,
+        "speed_rpm": 56.77562272619238,
+        "loss_rad_s2": 11.930733259768212,
+        "conditional_net_mnm": 2.709010786599523
+      },
+      {
+        "time_s": 0.7900214780001988,
+        "speed_rpm": 55.585425499944776,
+        "loss_rad_s2": 11.880269869575661,
+        "conditional_net_mnm": 2.6975524910041475
+      },
+      {
+        "time_s": 0.8000253130001056,
+        "speed_rpm": 54.46954256534427,
+        "loss_rad_s2": 11.963049302535255,
+        "conditional_net_mnm": 2.716348517360074
+      },
+      {
+        "time_s": 0.8100165089999791,
+        "speed_rpm": 53.33475957467916,
+        "loss_rad_s2": 12.265715557608722,
+        "conditional_net_mnm": 2.785072386369751
+      },
+      {
+        "time_s": 0.8200194730000021,
+        "speed_rpm": 52.07475480953696,
+        "loss_rad_s2": 12.634203498387045,
+        "conditional_net_mnm": 2.868741829359185
+      },
+      {
+        "time_s": 0.8300227985000674,
+        "speed_rpm": 50.85374163353606,
+        "loss_rad_s2": 13.386472491455672,
+        "conditional_net_mnm": 3.0395531929422868
+      },
+      {
+        "time_s": 0.8400108740001997,
+        "speed_rpm": 49.570817393314606,
+        "loss_rad_s2": 13.42206393497061,
+        "conditional_net_mnm": 3.0476346412735262
+      },
+      {
+        "time_s": 0.8500116160000744,
+        "speed_rpm": 48.284374310664646,
+        "loss_rad_s2": 13.785451238552378,
+        "conditional_net_mnm": 3.1301459256751225
+      },
+      {
+        "time_s": 0.860026358000141,
+        "speed_rpm": 46.98571570581556,
+        "loss_rad_s2": 13.889051057117253,
+        "conditional_net_mnm": 3.153669461058182
+      },
+      {
+        "time_s": 0.8700263220002853,
+        "speed_rpm": 45.746553214261915,
+        "loss_rad_s2": 13.776808103779945,
+        "conditional_net_mnm": 3.128183402096835
+      },
+      {
+        "time_s": 0.8800276110000596,
+        "speed_rpm": 44.614971108732675,
+        "loss_rad_s2": 12.554255307390864,
+        "conditional_net_mnm": 2.8505886691918962
+      },
+      {
+        "time_s": 0.8900921495001057,
+        "speed_rpm": 43.47585560104704,
+        "loss_rad_s2": 11.544286406602145,
+        "conditional_net_mnm": 2.6212635651270135
+      },
+      {
+        "time_s": 0.9000244285000463,
+        "speed_rpm": 42.48989260834605,
+        "loss_rad_s2": 10.353104478687628,
+        "conditional_net_mnm": 2.350791950242755
+      },
+      {
+        "time_s": 0.9100224850001268,
+        "speed_rpm": 41.51759912383403,
+        "loss_rad_s2": 9.285458803458667,
+        "conditional_net_mnm": 2.1083706683744703
+      },
+      {
+        "time_s": 0.9200334680001561,
+        "speed_rpm": 40.61320451134702,
+        "loss_rad_s2": 8.551558978940943,
+        "conditional_net_mnm": 1.9417302366747478
+      },
+      {
+        "time_s": 0.9300326550001046,
+        "speed_rpm": 39.78843954179921,
+        "loss_rad_s2": 7.4744753248589895,
+        "conditional_net_mnm": 1.6971659526992358
+      },
+      {
+        "time_s": 0.9399952490000487,
+        "speed_rpm": 38.98400032935653,
+        "loss_rad_s2": 6.926294011140354,
+        "conditional_net_mnm": 1.572695053925246
+      },
+      {
+        "time_s": 0.9499789540000165,
+        "speed_rpm": 38.26288883848954,
+        "loss_rad_s2": 6.983429111990809,
+        "conditional_net_mnm": 1.5856682384837566
+      },
+      {
+        "time_s": 0.9599944550000146,
+        "speed_rpm": 37.582299123215286,
+        "loss_rad_s2": 7.323664702152158,
+        "conditional_net_mnm": 1.6629226589509571
+      },
+      {
+        "time_s": 0.969994586499979,
+        "speed_rpm": 36.88892027293903,
+        "loss_rad_s2": 7.408965144740213,
+        "conditional_net_mnm": 1.682291109660687
+      },
+      {
+        "time_s": 0.9801122910000686,
+        "speed_rpm": 36.21242903679939,
+        "loss_rad_s2": 7.426147064333859,
+        "conditional_net_mnm": 1.6861924629555958
+      },
+      {
+        "time_s": 0.9903338570002234,
+        "speed_rpm": 35.577637514741085,
+        "loss_rad_s2": 7.454124450152889,
+        "conditional_net_mnm": 1.6925450515446128
+      },
+      {
+        "time_s": 1.0000849789998938,
+        "speed_rpm": 34.8807010624564,
+        "loss_rad_s2": 7.569525086959703,
+        "conditional_net_mnm": 1.718748099008955
+      },
+      {
+        "time_s": 1.0101205820001269,
+        "speed_rpm": 34.09202501312623,
+        "loss_rad_s2": 7.645133702429552,
+        "conditional_net_mnm": 1.7359159084308928
+      },
+      {
+        "time_s": 1.0200248800001646,
+        "speed_rpm": 33.44464720241086,
+        "loss_rad_s2": 6.501729573089502,
+        "conditional_net_mnm": 1.4762927945465407
+      },
+      {
+        "time_s": 1.0300265390001186,
+        "speed_rpm": 32.622123833571905,
+        "loss_rad_s2": 7.91354623848883,
+        "conditional_net_mnm": 1.7968620749079434
+      },
+      {
+        "time_s": 1.0400981510001657,
+        "speed_rpm": 31.784490070315975,
+        "loss_rad_s2": 8.339949558232007,
+        "conditional_net_mnm": 1.8936818736139747
+      },
+      {
+        "time_s": 1.0522210280000763,
+        "speed_rpm": 30.78770260879044,
+        "loss_rad_s2": 9.101001759489822,
+        "conditional_net_mnm": 2.066487566062486
+      },
+      {
+        "time_s": 1.0625075105001542,
+        "speed_rpm": 29.897106199155107,
+        "loss_rad_s2": 9.583315257919093,
+        "conditional_net_mnm": 2.176002416601759
+      },
+      {
+        "time_s": 1.0730614555000102,
+        "speed_rpm": 28.80041693471716,
+        "loss_rad_s2": 10.602949354637055,
+        "conditional_net_mnm": 2.4075221150353894
+      },
+      {
+        "time_s": 1.0828148465002414,
+        "speed_rpm": 27.798118740598355,
+        "loss_rad_s2": 11.699437144155127,
+        "conditional_net_mnm": 2.6564923320794365
+      },
+      {
+        "time_s": 1.094224836000194,
+        "speed_rpm": 26.479359901473583,
+        "loss_rad_s2": 12.613218801688861,
+        "conditional_net_mnm": 2.8639770116006154
+      },
+      {
+        "time_s": 1.1037467645001016,
+        "speed_rpm": 25.334682627616644,
+        "loss_rad_s2": 13.173028348685358,
+        "conditional_net_mnm": 2.991088235046438
+      },
+      {
+        "time_s": 1.1131613125000968,
+        "speed_rpm": 24.21751062117305,
+        "loss_rad_s2": 13.18730547553997,
+        "conditional_net_mnm": 2.9943300215995925
+      },
+      {
+        "time_s": 1.1229639535001752,
+        "speed_rpm": 23.096930296102407,
+        "loss_rad_s2": 12.658706660080231,
+        "conditional_net_mnm": 2.8743055552331405
+      },
+      {
+        "time_s": 1.131583586500028,
+        "speed_rpm": 22.108497673734142,
+        "loss_rad_s2": 12.087331690347204,
+        "conditional_net_mnm": 2.744568268974356
+      },
+      {
+        "time_s": 1.1402850440001657,
+        "speed_rpm": 21.163108835382047,
+        "loss_rad_s2": 11.613748339040086,
+        "conditional_net_mnm": 2.6370356991723676
+      },
+      {
+        "time_s": 1.1499918795000212,
+        "speed_rpm": 20.18012479366487,
+        "loss_rad_s2": 10.143120706763982,
+        "conditional_net_mnm": 2.303112709514925
+      },
+      {
+        "time_s": 1.1600056585000402,
+        "speed_rpm": 19.193243962522654,
+        "loss_rad_s2": 8.261703422088953,
+        "conditional_net_mnm": 1.8759151846598219
+      },
+      {
+        "time_s": 1.1700437890001467,
+        "speed_rpm": 18.558901423981492,
+        "loss_rad_s2": 8.204538336294808,
+        "conditional_net_mnm": 1.8629351916735204
+      },
+      {
+        "time_s": 1.1799908185000731,
+        "speed_rpm": 17.740058108242298,
+        "loss_rad_s2": 6.3264333227817025,
+        "conditional_net_mnm": 1.4364897562424637
+      },
+      {
+        "time_s": 1.1900439770001867,
+        "speed_rpm": 17.12187749953268,
+        "loss_rad_s2": 5.086776062853368,
+        "conditional_net_mnm": 1.1550112573343831
+      },
+      {
+        "time_s": 1.2000140899999678,
+        "speed_rpm": 16.71544411772249,
+        "loss_rad_s2": 3.721709535449608,
+        "conditional_net_mnm": 0.8450571357689679
+      },
+      {
+        "time_s": 1.2100040355001056,
+        "speed_rpm": 16.438998542985562,
+        "loss_rad_s2": 3.0839379764031167,
+        "conditional_net_mnm": 0.7002437370259551
+      },
+      {
+        "time_s": 1.2200190370001565,
+        "speed_rpm": 16.136884941752303,
+        "loss_rad_s2": 2.105598792836557,
+        "conditional_net_mnm": 0.4781005255795975
+      },
+      {
+        "time_s": 1.2300068065001142,
+        "speed_rpm": 15.934581973668164,
+        "loss_rad_s2": 1.642760539566514,
+        "conditional_net_mnm": 0.373007754392809
+      },
+      {
+        "time_s": 1.2399894010000025,
+        "speed_rpm": 15.828004317917223,
+        "loss_rad_s2": 0.7348477507903485,
+        "conditional_net_mnm": 0.16685566930847026
+      },
+      {
+        "time_s": 1.2500200315000711,
+        "speed_rpm": 15.74076311500276,
+        "loss_rad_s2": 0.10989584522098261,
+        "conditional_net_mnm": 0.024953120954436404
+      },
+      {
+        "time_s": 1.2599917740001274,
+        "speed_rpm": 15.688267778635302,
+        "loss_rad_s2": -0.1318820367439175,
+        "conditional_net_mnm": -0.02994533968023086
+      },
+      {
+        "time_s": 1.2700038494999717,
+        "speed_rpm": 15.674706115734594,
+        "loss_rad_s2": 0.09824017740748174,
+        "conditional_net_mnm": 0.022306566954417788
+      },
+      {
+        "time_s": 1.27999748000002,
+        "speed_rpm": 15.556697834764101,
+        "loss_rad_s2": 0.7081428334691445,
+        "conditional_net_mnm": 0.16079200938889585
+      },
+      {
+        "time_s": 1.2900093425000705,
+        "speed_rpm": 15.418150009123583,
+        "loss_rad_s2": 0.9515474796152277,
+        "conditional_net_mnm": 0.216059845620027
+      },
+      {
+        "time_s": 1.3000036405001083,
+        "speed_rpm": 15.267450392179223,
+        "loss_rad_s2": 1.9225508390918147,
+        "conditional_net_mnm": 0.43653737347798804
+      },
+      {
+        "time_s": 1.3100015495001571,
+        "speed_rpm": 15.042633948490138,
+        "loss_rad_s2": 2.928689537550109,
+        "conditional_net_mnm": 0.664992785864911
+      },
+      {
+        "time_s": 1.320004189500196,
+        "speed_rpm": 14.751475106215443,
+        "loss_rad_s2": 3.797399597366965,
+        "conditional_net_mnm": 0.862243438547519
+      },
+      {
+        "time_s": 1.3299964410002758,
+        "speed_rpm": 14.331651349365826,
+        "loss_rad_s2": 4.776868572005474,
+        "conditional_net_mnm": 1.0846431821058498
+      },
+      {
+        "time_s": 1.3400380160001077,
+        "speed_rpm": 13.806057586082941,
+        "loss_rad_s2": 5.54410502241536,
+        "conditional_net_mnm": 1.2588530797524164
+      },
+      {
+        "time_s": 1.3500043880001158,
+        "speed_rpm": 13.283096357853111,
+        "loss_rad_s2": 6.528988335921345,
+        "conditional_net_mnm": 1.4824822114862213
+      },
+      {
+        "time_s": 1.3599866670001575,
+        "speed_rpm": 12.706746350798776,
+        "loss_rad_s2": 7.083415547762076,
+        "conditional_net_mnm": 1.6083713135689561
+      },
+      {
+        "time_s": 1.3700071964999552,
+        "speed_rpm": 12.020115079846452,
+        "loss_rad_s2": 7.544075798712415,
+        "conditional_net_mnm": 1.7129695441731287
+      },
+      {
+        "time_s": 1.3799955770000452,
+        "speed_rpm": 11.26051243097215,
+        "loss_rad_s2": 7.660846685260135,
+        "conditional_net_mnm": 1.7394837226675284
+      },
+      {
+        "time_s": 1.390083337500073,
+        "speed_rpm": 10.536899631592503,
+        "loss_rad_s2": 7.9488007158620615,
+        "conditional_net_mnm": 1.8048670111847493
+      },
+      {
+        "time_s": 1.4000740980000046,
+        "speed_rpm": 9.820185112488977,
+        "loss_rad_s2": 7.90514847988962,
+        "conditional_net_mnm": 1.7949552668238808
+      },
+      {
+        "time_s": 1.4099956370000655,
+        "speed_rpm": 9.066289062012741,
+        "loss_rad_s2": 8.037541876709321,
+        "conditional_net_mnm": 1.8250167167155273
+      },
+      {
+        "time_s": 1.4200217030002023,
+        "speed_rpm": 8.302743885616128,
+        "loss_rad_s2": 8.26982733066842,
+        "conditional_net_mnm": 1.877759811933934
+      },
+      {
+        "time_s": 1.4300010375000056,
+        "speed_rpm": 7.501339217561482,
+        "loss_rad_s2": 7.992699194057941,
+        "conditional_net_mnm": 1.8148346676865468
+      },
+      {
+        "time_s": 1.4399975575001918,
+        "speed_rpm": 6.77416214962255,
+        "loss_rad_s2": 7.818986431588767,
+        "conditional_net_mnm": 1.7753911785855145
+      }
+    ],
+    "curve": [
+      {
+        "speed_rpm": 6.77416214962255,
+        "baseline_rad_s2": 6.774554309353775,
+        "stribeck_rad_s2": 6.7762134263352305,
+        "baseline_conditional_mnm": 1.5382408020410476,
+        "stribeck_conditional_mnm": 1.5386175237144881
+      },
+      {
+        "speed_rpm": 7.395386702907603,
+        "baseline_rad_s2": 6.8135615156936815,
+        "stribeck_rad_s2": 6.815194900417043,
+        "baseline_conditional_mnm": 1.5470978387737566,
+        "stribeck_conditional_mnm": 1.5474687176407895
+      },
+      {
+        "speed_rpm": 8.016611256192657,
+        "baseline_rad_s2": 6.852568722033588,
+        "stribeck_rad_s2": 6.854176287031773,
+        "baseline_conditional_mnm": 1.5559548755064658,
+        "stribeck_conditional_mnm": 1.5563198917066794
+      },
+      {
+        "speed_rpm": 8.63783580947771,
+        "baseline_rad_s2": 6.891575928373496,
+        "stribeck_rad_s2": 6.893157586579121,
+        "baseline_conditional_mnm": 1.564811912239175,
+        "stribeck_conditional_mnm": 1.5651710460029142
+      },
+      {
+        "speed_rpm": 9.259060362762764,
+        "baseline_rad_s2": 6.930583134713403,
+        "stribeck_rad_s2": 6.9321387994898815,
+        "baseline_conditional_mnm": 1.573668948971884,
+        "stribeck_conditional_mnm": 1.5740221806273118
+      },
+      {
+        "speed_rpm": 9.880284916047819,
+        "baseline_rad_s2": 6.96959034105331,
+        "stribeck_rad_s2": 6.97111992622568,
+        "baseline_conditional_mnm": 1.5825259857045932,
+        "stribeck_conditional_mnm": 1.5828732956846885
+      },
+      {
+        "speed_rpm": 10.501509469332872,
+        "baseline_rad_s2": 7.008597547393217,
+        "stribeck_rad_s2": 7.010100967278694,
+        "baseline_conditional_mnm": 1.5913830224373022,
+        "stribeck_conditional_mnm": 1.5917243912867995
+      },
+      {
+        "speed_rpm": 11.122734022617925,
+        "baseline_rad_s2": 7.047604753733124,
+        "stribeck_rad_s2": 7.049081923171362,
+        "baseline_conditional_mnm": 1.6002400591700112,
+        "stribeck_conditional_mnm": 1.6005754675522703
+      },
+      {
+        "speed_rpm": 11.743958575902978,
+        "baseline_rad_s2": 7.086611960073031,
+        "stribeck_rad_s2": 7.088062794456062,
+        "baseline_conditional_mnm": 1.6090970959027204,
+        "stribeck_conditional_mnm": 1.609426524606525
+      },
+      {
+        "speed_rpm": 12.365183129188035,
+        "baseline_rad_s2": 7.125619166412938,
+        "stribeck_rad_s2": 7.127043581714786,
+        "baseline_conditional_mnm": 1.6179541326354296,
+        "stribeck_conditional_mnm": 1.618277562581711
+      },
+      {
+        "speed_rpm": 12.986407682473086,
+        "baseline_rad_s2": 7.164626372752846,
+        "stribeck_rad_s2": 7.166024285558791,
+        "baseline_conditional_mnm": 1.6268111693681389,
+        "stribeck_conditional_mnm": 1.6271285816166217
+      },
+      {
+        "speed_rpm": 13.607632235758139,
+        "baseline_rad_s2": 7.203633579092752,
+        "stribeck_rad_s2": 7.20500490662823,
+        "baseline_conditional_mnm": 1.635668206100848,
+        "stribeck_conditional_mnm": 1.6359795818566112
+      },
+      {
+        "speed_rpm": 14.228856789043192,
+        "baseline_rad_s2": 7.242640785432659,
+        "stribeck_rad_s2": 7.243985445591769,
+        "baseline_conditional_mnm": 1.644525242833557,
+        "stribeck_conditional_mnm": 1.6448305634535076
+      },
+      {
+        "speed_rpm": 14.850081342328249,
+        "baseline_rad_s2": 7.281647991772567,
+        "stribeck_rad_s2": 7.282965903146196,
+        "baseline_conditional_mnm": 1.6533822795662663,
+        "stribeck_conditional_mnm": 1.6536815265655251
+      },
+      {
+        "speed_rpm": 15.471305895613298,
+        "baseline_rad_s2": 7.3206551981124734,
+        "stribeck_rad_s2": 7.321946280015995,
+        "baseline_conditional_mnm": 1.6622393162989753,
+        "stribeck_conditional_mnm": 1.6625324713571656
+      },
+      {
+        "speed_rpm": 16.092530448898355,
+        "baseline_rad_s2": 7.35966240445238,
+        "stribeck_rad_s2": 7.360926576952925,
+        "baseline_conditional_mnm": 1.6710963530316842,
+        "stribeck_conditional_mnm": 1.6713833979991253
+      },
+      {
+        "speed_rpm": 16.713755002183408,
+        "baseline_rad_s2": 7.398669610792288,
+        "stribeck_rad_s2": 7.39990679473557,
+        "baseline_conditional_mnm": 1.6799533897643937,
+        "stribeck_conditional_mnm": 1.6802343066681904
+      },
+      {
+        "speed_rpm": 17.33497955546846,
+        "baseline_rad_s2": 7.4376768171321945,
+        "stribeck_rad_s2": 7.438886934168881,
+        "baseline_conditional_mnm": 1.6888104264971027,
+        "stribeck_conditional_mnm": 1.6890851975471342
+      },
+      {
+        "speed_rpm": 17.956204108753518,
+        "baseline_rad_s2": 7.476684023472101,
+        "stribeck_rad_s2": 7.477866996083696,
+        "baseline_conditional_mnm": 1.6976674632298117,
+        "stribeck_conditional_mnm": 1.697936070824608
+      },
+      {
+        "speed_rpm": 18.57742866203857,
+        "baseline_rad_s2": 7.515691229812009,
+        "stribeck_rad_s2": 7.516846981336255,
+        "baseline_conditional_mnm": 1.7065244999625209,
+        "stribeck_conditional_mnm": 1.706786926695031
+      },
+      {
+        "speed_rpm": 19.19865321532362,
+        "baseline_rad_s2": 7.554698436151916,
+        "stribeck_rad_s2": 7.555826890807697,
+        "baseline_conditional_mnm": 1.7153815366952299,
+        "stribeck_conditional_mnm": 1.7156377653584765
+      },
+      {
+        "speed_rpm": 19.819877768608677,
+        "baseline_rad_s2": 7.593705642491823,
+        "stribeck_rad_s2": 7.594806725403542,
+        "baseline_conditional_mnm": 1.724238573427939,
+        "stribeck_conditional_mnm": 1.7244885870205526
+      },
+      {
+        "speed_rpm": 20.441102321893727,
+        "baseline_rad_s2": 7.63271284883173,
+        "stribeck_rad_s2": 7.633786486053162,
+        "baseline_conditional_mnm": 1.7330956101606483,
+        "stribeck_conditional_mnm": 1.7333393918922841
+      },
+      {
+        "speed_rpm": 21.062326875178783,
+        "baseline_rad_s2": 7.671720055171637,
+        "stribeck_rad_s2": 7.672766173709239,
+        "baseline_conditional_mnm": 1.7419526468933575,
+        "stribeck_conditional_mnm": 1.742190180189989
+      },
+      {
+        "speed_rpm": 21.683551428463833,
+        "baseline_rad_s2": 7.710727261511543,
+        "stribeck_rad_s2": 7.711745789347212,
+        "baseline_conditional_mnm": 1.7508096836260665,
+        "stribeck_conditional_mnm": 1.7510409521351515
+      },
+      {
+        "speed_rpm": 22.30477598174889,
+        "baseline_rad_s2": 7.749734467851451,
+        "stribeck_rad_s2": 7.750725333964713,
+        "baseline_conditional_mnm": 1.7596667203587757,
+        "stribeck_conditional_mnm": 1.7598917079542955
+      },
+      {
+        "speed_rpm": 22.926000535033946,
+        "baseline_rad_s2": 7.788741674191358,
+        "stribeck_rad_s2": 7.789704808580986,
+        "baseline_conditional_mnm": 1.7685237570914847,
+        "stribeck_conditional_mnm": 1.7687424478788518
+      },
+      {
+        "speed_rpm": 23.547225088319,
+        "baseline_rad_s2": 7.827748880531265,
+        "stribeck_rad_s2": 7.8286842142363025,
+        "baseline_conditional_mnm": 1.777380793824194,
+        "stribeck_conditional_mnm": 1.7775931721450269
+      },
+      {
+        "speed_rpm": 24.168449641604052,
+        "baseline_rad_s2": 7.866756086871172,
+        "stribeck_rad_s2": 7.867663551991367,
+        "baseline_conditional_mnm": 1.7862378305569029,
+        "stribeck_conditional_mnm": 1.7864438809936654
+      },
+      {
+        "speed_rpm": 24.789674194889106,
+        "baseline_rad_s2": 7.905763293211079,
+        "stribeck_rad_s2": 7.906642822926704,
+        "baseline_conditional_mnm": 1.795094867289612,
+        "stribeck_conditional_mnm": 1.795294574670113
+      },
+      {
+        "speed_rpm": 25.41089874817416,
+        "baseline_rad_s2": 7.9447704995509865,
+        "stribeck_rad_s2": 7.945622028142049,
+        "baseline_conditional_mnm": 1.8039519040223213,
+        "stribeck_conditional_mnm": 1.8041452534240772
+      },
+      {
+        "speed_rpm": 26.03212330145921,
+        "baseline_rad_s2": 7.983777705890893,
+        "stribeck_rad_s2": 7.984601168755712,
+        "baseline_conditional_mnm": 1.8128089407550303,
+        "stribeck_conditional_mnm": 1.8129959175094834
+      },
+      {
+        "speed_rpm": 26.653347854744265,
+        "baseline_rad_s2": 8.0227849122308,
+        "stribeck_rad_s2": 8.02358024590396,
+        "baseline_conditional_mnm": 1.8216659774877395,
+        "stribeck_conditional_mnm": 1.8218465671843342
+      },
+      {
+        "speed_rpm": 27.27457240802932,
+        "baseline_rad_s2": 8.061792118570708,
+        "stribeck_rad_s2": 8.062559260740361,
+        "baseline_conditional_mnm": 1.8305230142204485,
+        "stribeck_conditional_mnm": 1.8306972027105606
+      },
+      {
+        "speed_rpm": 27.895796961314375,
+        "baseline_rad_s2": 8.100799324910614,
+        "stribeck_rad_s2": 8.101538214435143,
+        "baseline_conditional_mnm": 1.8393800509531577,
+        "stribeck_conditional_mnm": 1.8395478243538759
+      },
+      {
+        "speed_rpm": 28.517021514599424,
+        "baseline_rad_s2": 8.139806531250521,
+        "stribeck_rad_s2": 8.14051710817454,
+        "baseline_conditional_mnm": 1.8482370876858667,
+        "stribeck_conditional_mnm": 1.8483984323836289
+      },
+      {
+        "speed_rpm": 29.138246067884484,
+        "baseline_rad_s2": 8.17881373759043,
+        "stribeck_rad_s2": 8.179495943160132,
+        "baseline_conditional_mnm": 1.8570941244185764,
+        "stribeck_conditional_mnm": 1.8572490270726514
+      },
+      {
+        "speed_rpm": 29.759470621169537,
+        "baseline_rad_s2": 8.217820943930336,
+        "stribeck_rad_s2": 8.218474720608167,
+        "baseline_conditional_mnm": 1.8659511611512853,
+        "stribeck_conditional_mnm": 1.8660996086971073
+      },
+      {
+        "speed_rpm": 30.38069517445459,
+        "baseline_rad_s2": 8.256828150270243,
+        "stribeck_rad_s2": 8.257453441748904,
+        "baseline_conditional_mnm": 1.8748081978839943,
+        "stribeck_conditional_mnm": 1.8749501775363409
+      },
+      {
+        "speed_rpm": 31.00191972773964,
+        "baseline_rad_s2": 8.29583535661015,
+        "stribeck_rad_s2": 8.296432107825924,
+        "baseline_conditional_mnm": 1.8836652346167033,
+        "stribeck_conditional_mnm": 1.8838007338727214
+      },
+      {
+        "speed_rpm": 31.623144281024697,
+        "baseline_rad_s2": 8.334842562950056,
+        "stribeck_rad_s2": 8.335410720095458,
+        "baseline_conditional_mnm": 1.8925222713494123,
+        "stribeck_conditional_mnm": 1.8926512779914908
+      },
+      {
+        "speed_rpm": 32.24436883430975,
+        "baseline_rad_s2": 8.373849769289965,
+        "stribeck_rad_s2": 8.374389279825696,
+        "baseline_conditional_mnm": 1.9013793080821217,
+        "stribeck_conditional_mnm": 1.9015018101806063
+      },
+      {
+        "speed_rpm": 32.86559338759481,
+        "baseline_rad_s2": 8.412856975629872,
+        "stribeck_rad_s2": 8.413367788296108,
+        "baseline_conditional_mnm": 1.9102363448148307,
+        "stribeck_conditional_mnm": 1.9103523307305863
+      },
+      {
+        "speed_rpm": 33.48681794087986,
+        "baseline_rad_s2": 8.451864181969778,
+        "stribeck_rad_s2": 8.45234624679674,
+        "baseline_conditional_mnm": 1.91909338154754,
+        "stribeck_conditional_mnm": 1.9192028399343501
+      },
+      {
+        "speed_rpm": 34.108042494164906,
+        "baseline_rad_s2": 8.490871388309685,
+        "stribeck_rad_s2": 8.49132465662753,
+        "baseline_conditional_mnm": 1.927950418280249,
+        "stribeck_conditional_mnm": 1.9280533380870648
+      },
+      {
+        "speed_rpm": 34.729267047449966,
+        "baseline_rad_s2": 8.529878594649592,
+        "stribeck_rad_s2": 8.530303019097625,
+        "baseline_conditional_mnm": 1.9368074550129581,
+        "stribeck_conditional_mnm": 1.9369038254859863
+      },
+      {
+        "speed_rpm": 35.35049160073501,
+        "baseline_rad_s2": 8.568885800989499,
+        "stribeck_rad_s2": 8.56928133552466,
+        "baseline_conditional_mnm": 1.9456644917456671,
+        "stribeck_conditional_mnm": 1.9457543024302995
+      },
+      {
+        "speed_rpm": 35.97171615402007,
+        "baseline_rad_s2": 8.607893007329407,
+        "stribeck_rad_s2": 8.608259607234091,
+        "baseline_conditional_mnm": 1.9545215284783763,
+        "stribeck_conditional_mnm": 1.9546047692209638
+      },
+      {
+        "speed_rpm": 36.592940707305125,
+        "baseline_rad_s2": 8.646900213669314,
+        "stribeck_rad_s2": 8.647237835558473,
+        "baseline_conditional_mnm": 1.9633785652110853,
+        "stribeck_conditional_mnm": 1.9634552261605518
+      },
+      {
+        "speed_rpm": 37.21416526059018,
+        "baseline_rad_s2": 8.68590742000922,
+        "stribeck_rad_s2": 8.686216021836788,
+        "baseline_conditional_mnm": 1.9722356019437943,
+        "stribeck_conditional_mnm": 1.972305673553095
+      },
+      {
+        "speed_rpm": 37.83538981387523,
+        "baseline_rad_s2": 8.724914626349127,
+        "stribeck_rad_s2": 8.725194167413736,
+        "baseline_conditional_mnm": 1.981092638676504,
+        "stribeck_conditional_mnm": 1.9811561117039225
+      },
+      {
+        "speed_rpm": 38.456614367160284,
+        "baseline_rad_s2": 8.763921832689034,
+        "stribeck_rad_s2": 8.764172273639053,
+        "baseline_conditional_mnm": 1.989949675409213,
+        "stribeck_conditional_mnm": 1.9900065409195073
+      },
+      {
+        "speed_rpm": 39.07783892044534,
+        "baseline_rad_s2": 8.802929039028943,
+        "stribeck_rad_s2": 8.80315034186681,
+        "baseline_conditional_mnm": 1.9988067121419224,
+        "stribeck_conditional_mnm": 1.9988569615073075
+      },
+      {
+        "speed_rpm": 39.69906347373039,
+        "baseline_rad_s2": 8.84193624536885,
+        "stribeck_rad_s2": 8.842128373454731,
+        "baseline_conditional_mnm": 2.007663748874631,
+        "stribeck_conditional_mnm": 2.00770737377561
+      },
+      {
+        "speed_rpm": 40.32028802701544,
+        "baseline_rad_s2": 8.880943451708756,
+        "stribeck_rad_s2": 8.88110636976351,
+        "baseline_conditional_mnm": 2.0165207856073404,
+        "stribeck_conditional_mnm": 2.0165577780333757
+      },
+      {
+        "speed_rpm": 40.941512580300504,
+        "baseline_rad_s2": 8.919950658048663,
+        "stribeck_rad_s2": 8.920084332156124,
+        "baseline_conditional_mnm": 2.0253778223400496,
+        "stribeck_conditional_mnm": 2.0254081745900843
+      },
+      {
+        "speed_rpm": 41.56273713358556,
+        "baseline_rad_s2": 8.95895786438857,
+        "stribeck_rad_s2": 8.959062261997156,
+        "baseline_conditional_mnm": 2.0342348590727584,
+        "stribeck_conditional_mnm": 2.0342585637555803
+      },
+      {
+        "speed_rpm": 42.18396168687061,
+        "baseline_rad_s2": 8.997965070728476,
+        "stribeck_rad_s2": 8.998040160652131,
+        "baseline_conditional_mnm": 2.0430918958054676,
+        "stribeck_conditional_mnm": 2.043108945839922
+      },
+      {
+        "speed_rpm": 42.80518624015566,
+        "baseline_rad_s2": 9.036972277068383,
+        "stribeck_rad_s2": 9.037018029486829,
+        "baseline_conditional_mnm": 2.0519489325381763,
+        "stribeck_conditional_mnm": 2.051959321153225
+      },
+      {
+        "speed_rpm": 43.426410793440716,
+        "baseline_rad_s2": 9.075979483408291,
+        "stribeck_rad_s2": 9.07599586986664,
+        "baseline_conditional_mnm": 2.060805969270886,
+        "stribeck_conditional_mnm": 2.0608096900055175
+      },
+      {
+        "speed_rpm": 44.04763534672576,
+        "baseline_rad_s2": 9.114986689748198,
+        "stribeck_rad_s2": 9.114973683155897,
+        "baseline_conditional_mnm": 2.069663006003595,
+        "stribeck_conditional_mnm": 2.069660052706587
+      },
+      {
+        "speed_rpm": 44.66885990001082,
+        "baseline_rad_s2": 9.153993896088105,
+        "stribeck_rad_s2": 9.153951470717224,
+        "baseline_conditional_mnm": 2.078520042736304,
+        "stribeck_conditional_mnm": 2.0785104095658324
+      },
+      {
+        "speed_rpm": 45.290084453295876,
+        "baseline_rad_s2": 9.193001102428013,
+        "stribeck_rad_s2": 9.192929233910895,
+        "baseline_conditional_mnm": 2.0873770794690136,
+        "stribeck_conditional_mnm": 2.0873607608921203
+      },
+      {
+        "speed_rpm": 45.91130900658093,
+        "baseline_rad_s2": 9.23200830876792,
+        "stribeck_rad_s2": 9.231906974094194,
+        "baseline_conditional_mnm": 2.0962341162017224,
+        "stribeck_conditional_mnm": 2.0962111069936378
+      },
+      {
+        "speed_rpm": 46.53253355986598,
+        "baseline_rad_s2": 9.271015515107827,
+        "stribeck_rad_s2": 9.270884692620784,
+        "baseline_conditional_mnm": 2.1050911529344316,
+        "stribeck_conditional_mnm": 2.1050614481777488
+      },
+      {
+        "speed_rpm": 47.153758113151035,
+        "baseline_rad_s2": 9.310022721447734,
+        "stribeck_rad_s2": 9.309862390840085,
+        "baseline_conditional_mnm": 2.1139481896671404,
+        "stribeck_conditional_mnm": 2.1139117847508553
+      },
+      {
+        "speed_rpm": 47.774982666436095,
+        "baseline_rad_s2": 9.34902992778764,
+        "stribeck_rad_s2": 9.348840070096655,
+        "baseline_conditional_mnm": 2.1228052263998496,
+        "stribeck_conditional_mnm": 2.1227621170182553
+      },
+      {
+        "speed_rpm": 48.39620721972114,
+        "baseline_rad_s2": 9.388037134127547,
+        "stribeck_rad_s2": 9.387817731729594,
+        "baseline_conditional_mnm": 2.131662263132559,
+        "stribeck_conditional_mnm": 2.131612445284006
+      },
+      {
+        "speed_rpm": 49.017431773006194,
+        "baseline_rad_s2": 9.427044340467454,
+        "stribeck_rad_s2": 9.426795377071933,
+        "baseline_conditional_mnm": 2.1405192998652676,
+        "stribeck_conditional_mnm": 2.1404627698507874
+      },
+      {
+        "speed_rpm": 49.63865632629125,
+        "baseline_rad_s2": 9.466051546807362,
+        "stribeck_rad_s2": 9.46577300745006,
+        "baseline_conditional_mnm": 2.149376336597977,
+        "stribeck_conditional_mnm": 2.1493130910197724
+      },
+      {
+        "speed_rpm": 50.2598808795763,
+        "baseline_rad_s2": 9.505058753147269,
+        "stribeck_rad_s2": 9.50475062418313,
+        "baseline_conditional_mnm": 2.158233373330686,
+        "stribeck_conditional_mnm": 2.1581634090904886
+      },
+      {
+        "speed_rpm": 50.88110543286137,
+        "baseline_rad_s2": 9.544065959487176,
+        "stribeck_rad_s2": 9.543728228582498,
+        "baseline_conditional_mnm": 2.167090410063395,
+        "stribeck_conditional_mnm": 2.167013724360696
+      },
+      {
+        "speed_rpm": 51.50232998614642,
+        "baseline_rad_s2": 9.583073165827084,
+        "stribeck_rad_s2": 9.58270582195117,
+        "baseline_conditional_mnm": 2.1759474467961044,
+        "stribeck_conditional_mnm": 2.1758640371262565
+      },
+      {
+        "speed_rpm": 52.12355453943146,
+        "baseline_rad_s2": 9.62208037216699,
+        "stribeck_rad_s2": 9.621683405583237,
+        "baseline_conditional_mnm": 2.1848044835288136,
+        "stribeck_conditional_mnm": 2.1847143476810085
+      },
+      {
+        "speed_rpm": 52.74477909271652,
+        "baseline_rad_s2": 9.661087578506898,
+        "stribeck_rad_s2": 9.660660980763362,
+        "baseline_conditional_mnm": 2.1936615202615233,
+        "stribeck_conditional_mnm": 2.1935646563166493
+      },
+      {
+        "speed_rpm": 53.36600364600157,
+        "baseline_rad_s2": 9.700094784846804,
+        "stribeck_rad_s2": 9.699638548766233,
+        "baseline_conditional_mnm": 2.202518556994232,
+        "stribeck_conditional_mnm": 2.2024149633226116
+      },
+      {
+        "speed_rpm": 53.987228199286626,
+        "baseline_rad_s2": 9.739101991186711,
+        "stribeck_rad_s2": 9.738616110856054,
+        "baseline_conditional_mnm": 2.2113755937269413,
+        "stribeck_conditional_mnm": 2.2112652689859473
+      },
+      {
+        "speed_rpm": 54.60845275257168,
+        "baseline_rad_s2": 9.778109197526618,
+        "stribeck_rad_s2": 9.777593668286048,
+        "baseline_conditional_mnm": 2.22023263045965,
+        "stribeck_conditional_mnm": 2.220115573591216
+      },
+      {
+        "speed_rpm": 55.22967730585673,
+        "baseline_rad_s2": 9.817116403866525,
+        "stribeck_rad_s2": 9.816571222297965,
+        "baseline_conditional_mnm": 2.2290896671923592,
+        "stribeck_conditional_mnm": 2.2289658774203707
+      },
+      {
+        "speed_rpm": 55.85090185914179,
+        "baseline_rad_s2": 9.856123610206433,
+        "stribeck_rad_s2": 9.855548774121589,
+        "baseline_conditional_mnm": 2.2379467039250684,
+        "stribeck_conditional_mnm": 2.237816180752648
+      },
+      {
+        "speed_rpm": 56.472126412426846,
+        "baseline_rad_s2": 9.89513081654634,
+        "stribeck_rad_s2": 9.89452632497429,
+        "baseline_conditional_mnm": 2.2468037406577777,
+        "stribeck_conditional_mnm": 2.246666483864466
+      },
+      {
+        "speed_rpm": 57.09335096571189,
+        "baseline_rad_s2": 9.934138022886247,
+        "stribeck_rad_s2": 9.933503876060557,
+        "baseline_conditional_mnm": 2.255660777390487,
+        "stribeck_conditional_mnm": 2.255516787029318
+      },
+      {
+        "speed_rpm": 57.714575518996945,
+        "baseline_rad_s2": 9.973145229226153,
+        "stribeck_rad_s2": 9.972481428571562,
+        "baseline_conditional_mnm": 2.2645178141231956,
+        "stribeck_conditional_mnm": 2.2643670905176734
+      },
+      {
+        "speed_rpm": 58.335800072282005,
+        "baseline_rad_s2": 10.012152435566062,
+        "stribeck_rad_s2": 10.011458983684737,
+        "baseline_conditional_mnm": 2.2733748508559053,
+        "stribeck_conditional_mnm": 2.2732173945968808
+      },
+      {
+        "speed_rpm": 58.95702462556706,
+        "baseline_rad_s2": 10.051159641905969,
+        "stribeck_rad_s2": 10.050436542563334,
+        "baseline_conditional_mnm": 2.282231887588614,
+        "stribeck_conditional_mnm": 2.2820676995310714
+      },
+      {
+        "speed_rpm": 59.57824917885211,
+        "baseline_rad_s2": 10.090166848245875,
+        "stribeck_rad_s2": 10.089414106356056,
+        "baseline_conditional_mnm": 2.2910889243213233,
+        "stribeck_conditional_mnm": 2.290918005581071
+      },
+      {
+        "speed_rpm": 60.199473732137164,
+        "baseline_rad_s2": 10.129174054585782,
+        "stribeck_rad_s2": 10.128391676196648,
+        "baseline_conditional_mnm": 2.299945961054032,
+        "stribeck_conditional_mnm": 2.299768313004309
+      },
+      {
+        "speed_rpm": 60.82069828542222,
+        "baseline_rad_s2": 10.168181260925689,
+        "stribeck_rad_s2": 10.167369253203521,
+        "baseline_conditional_mnm": 2.3088029977867413,
+        "stribeck_conditional_mnm": 2.308618622054734
+      },
+      {
+        "speed_rpm": 61.441922838707264,
+        "baseline_rad_s2": 10.207188467265595,
+        "stribeck_rad_s2": 10.206346838479398,
+        "baseline_conditional_mnm": 2.3176600345194505,
+        "stribeck_conditional_mnm": 2.3174689329827314
+      },
+      {
+        "speed_rpm": 62.063147391992324,
+        "baseline_rad_s2": 10.246195673605504,
+        "stribeck_rad_s2": 10.245324433110962,
+        "baseline_conditional_mnm": 2.3265170712521597,
+        "stribeck_conditional_mnm": 2.3263192460350464
+      },
+      {
+        "speed_rpm": 62.68437194527738,
+        "baseline_rad_s2": 10.28520287994541,
+        "stribeck_rad_s2": 10.284302038168521,
+        "baseline_conditional_mnm": 2.335374107984869,
+        "stribeck_conditional_mnm": 2.3351695614547037
+      },
+      {
+        "speed_rpm": 63.30559649856242,
+        "baseline_rad_s2": 10.324210086285317,
+        "stribeck_rad_s2": 10.323279654705688,
+        "baseline_conditional_mnm": 2.3442311447175777,
+        "stribeck_conditional_mnm": 2.344019879480938
+      },
+      {
+        "speed_rpm": 63.926821051847476,
+        "baseline_rad_s2": 10.363217292625224,
+        "stribeck_rad_s2": 10.362257283759076,
+        "baseline_conditional_mnm": 2.353088181450287,
+        "stribeck_conditional_mnm": 2.3528702003491255
+      },
+      {
+        "speed_rpm": 64.54804560513253,
+        "baseline_rad_s2": 10.402224498965131,
+        "stribeck_rad_s2": 10.401234926348005,
+        "baseline_conditional_mnm": 2.3619452181829956,
+        "stribeck_conditional_mnm": 2.361720524290714
+      },
+      {
+        "speed_rpm": 65.1692701584176,
+        "baseline_rad_s2": 10.44123170530504,
+        "stribeck_rad_s2": 10.440212583474217,
+        "baseline_conditional_mnm": 2.3708022549157053,
+        "stribeck_conditional_mnm": 2.3705708515331603
+      },
+      {
+        "speed_rpm": 65.79049471170265,
+        "baseline_rad_s2": 10.480238911644946,
+        "stribeck_rad_s2": 10.479190256121626,
+        "baseline_conditional_mnm": 2.3796592916484145,
+        "stribeck_conditional_mnm": 2.3794211822998736
+      },
+      {
+        "speed_rpm": 66.4117192649877,
+        "baseline_rad_s2": 10.519246117984853,
+        "stribeck_rad_s2": 10.518167945256051,
+        "baseline_conditional_mnm": 2.3885163283811237,
+        "stribeck_conditional_mnm": 2.3882715168101543
+      },
+      {
+        "speed_rpm": 67.03294381827274,
+        "baseline_rad_s2": 10.55825332432476,
+        "stribeck_rad_s2": 10.557145651824992,
+        "baseline_conditional_mnm": 2.397373365113833,
+        "stribeck_conditional_mnm": 2.397121855279143
+      },
+      {
+        "speed_rpm": 67.6541683715578,
+        "baseline_rad_s2": 10.597260530664666,
+        "stribeck_rad_s2": 10.5961233767574,
+        "baseline_conditional_mnm": 2.4062304018465417,
+        "stribeck_conditional_mnm": 2.4059721979177695
+      },
+      {
+        "speed_rpm": 68.27539292484286,
+        "baseline_rad_s2": 10.636267737004573,
+        "stribeck_rad_s2": 10.63510112096348,
+        "baseline_conditional_mnm": 2.415087438579251,
+        "stribeck_conditional_mnm": 2.414822544932705
+      },
+      {
+        "speed_rpm": 68.89661747812791,
+        "baseline_rad_s2": 10.67527494334448,
+        "stribeck_rad_s2": 10.674078885334477,
+        "baseline_conditional_mnm": 2.4239444753119597,
+        "stribeck_conditional_mnm": 2.423672896526319
+      },
+      {
+        "speed_rpm": 69.51784203141297,
+        "baseline_rad_s2": 10.714282149684387,
+        "stribeck_rad_s2": 10.713056670742517,
+        "baseline_conditional_mnm": 2.432801512044669,
+        "stribeck_conditional_mnm": 2.432523252896636
+      },
+      {
+        "speed_rpm": 70.13906658469801,
+        "baseline_rad_s2": 10.753289356024293,
+        "stribeck_rad_s2": 10.752034478040429,
+        "baseline_conditional_mnm": 2.441658548777378,
+        "stribeck_conditional_mnm": 2.4413736142373006
+      },
+      {
+        "speed_rpm": 70.76029113798307,
+        "baseline_rad_s2": 10.792296562364202,
+        "stribeck_rad_s2": 10.791012308061596,
+        "baseline_conditional_mnm": 2.4505155855100873,
+        "stribeck_conditional_mnm": 2.4502239807375434
+      },
+      {
+        "speed_rpm": 71.38151569126813,
+        "baseline_rad_s2": 10.83130376870411,
+        "stribeck_rad_s2": 10.829990161619818,
+        "baseline_conditional_mnm": 2.459372622242797,
+        "stribeck_conditional_mnm": 2.4590743525821463
+      },
+      {
+        "speed_rpm": 72.00274024455318,
+        "baseline_rad_s2": 10.870310975044017,
+        "stribeck_rad_s2": 10.86896803950918,
+        "baseline_conditional_mnm": 2.4682296589755057,
+        "stribeck_conditional_mnm": 2.4679247299514158
+      },
+      {
+        "speed_rpm": 72.62396479783824,
+        "baseline_rad_s2": 10.909318181383924,
+        "stribeck_rad_s2": 10.90794594250395,
+        "baseline_conditional_mnm": 2.477086695708215,
+        "stribeck_conditional_mnm": 2.4767751130211577
+      },
+      {
+        "speed_rpm": 73.24518935112329,
+        "baseline_rad_s2": 10.94832538772383,
+        "stribeck_rad_s2": 10.946923871358479,
+        "baseline_conditional_mnm": 2.4859437324409237,
+        "stribeck_conditional_mnm": 2.485625501962657
+      },
+      {
+        "speed_rpm": 73.86641390440835,
+        "baseline_rad_s2": 10.987332594063737,
+        "stribeck_rad_s2": 10.985901826807112,
+        "baseline_conditional_mnm": 2.494800769173633,
+        "stribeck_conditional_mnm": 2.4944758969426544
+      },
+      {
+        "speed_rpm": 74.4876384576934,
+        "baseline_rad_s2": 11.026339800403644,
+        "stribeck_rad_s2": 11.02487980956412,
+        "baseline_conditional_mnm": 2.503657805906342,
+        "stribeck_conditional_mnm": 2.503326298123334
+      },
+      {
+        "speed_rpm": 75.10886301097845,
+        "baseline_rad_s2": 11.06534700674355,
+        "stribeck_rad_s2": 11.06385782032364,
+        "baseline_conditional_mnm": 2.512514842639051,
+        "stribeck_conditional_mnm": 2.5121767056623074
+      },
+      {
+        "speed_rpm": 75.7300875642635,
+        "baseline_rad_s2": 11.104354213083457,
+        "stribeck_rad_s2": 11.102835859759642,
+        "baseline_conditional_mnm": 2.52137187937176,
+        "stribeck_conditional_mnm": 2.521027119712607
+      },
+      {
+        "speed_rpm": 76.35131211754856,
+        "baseline_rad_s2": 11.143361419423364,
+        "stribeck_rad_s2": 11.141813928525874,
+        "baseline_conditional_mnm": 2.530228916104469,
+        "stribeck_conditional_mnm": 2.529877540422674
+      },
+      {
+        "speed_rpm": 76.9725366708336,
+        "baseline_rad_s2": 11.18236862576327,
+        "stribeck_rad_s2": 11.180792027255865,
+        "baseline_conditional_mnm": 2.539085952837178,
+        "stribeck_conditional_mnm": 2.538727967936359
+      },
+      {
+        "speed_rpm": 77.59376122411865,
+        "baseline_rad_s2": 11.221375832103178,
+        "stribeck_rad_s2": 11.219770156562904,
+        "baseline_conditional_mnm": 2.547942989569887,
+        "stribeck_conditional_mnm": 2.5475784023929156
+      },
+      {
+        "speed_rpm": 78.21498577740373,
+        "baseline_rad_s2": 11.260383038443088,
+        "stribeck_rad_s2": 11.258748317040052,
+        "baseline_conditional_mnm": 2.556800026302597,
+        "stribeck_conditional_mnm": 2.5564288439270055
+      },
+      {
+        "speed_rpm": 78.83621033068877,
+        "baseline_rad_s2": 11.299390244782995,
+        "stribeck_rad_s2": 11.297726509260155,
+        "baseline_conditional_mnm": 2.565657063035306,
+        "stribeck_conditional_mnm": 2.5652792926687003
+      },
+      {
+        "speed_rpm": 79.45743488397383,
+        "baseline_rad_s2": 11.338397451122901,
+        "stribeck_rad_s2": 11.336704733775877,
+        "baseline_conditional_mnm": 2.574514099768015,
+        "stribeck_conditional_mnm": 2.5741297487434878
+      },
+      {
+        "speed_rpm": 80.07865943725888,
+        "baseline_rad_s2": 11.377404657462808,
+        "stribeck_rad_s2": 11.375682991119742,
+        "baseline_conditional_mnm": 2.583371136500724,
+        "stribeck_conditional_mnm": 2.5829802122722847
+      },
+      {
+        "speed_rpm": 80.69988399054392,
+        "baseline_rad_s2": 11.416411863802715,
+        "stribeck_rad_s2": 11.414661281804179,
+        "baseline_conditional_mnm": 2.5922281732334334,
+        "stribeck_conditional_mnm": 2.5918306833714433
+      },
+      {
+        "speed_rpm": 81.32110854382898,
+        "baseline_rad_s2": 11.455419070142622,
+        "stribeck_rad_s2": 11.453639606321596,
+        "baseline_conditional_mnm": 2.6010852099661426,
+        "stribeck_conditional_mnm": 2.6006811621527715
+      },
+      {
+        "speed_rpm": 81.94233309711404,
+        "baseline_rad_s2": 11.494426276482528,
+        "stribeck_rad_s2": 11.49261796514445,
+        "baseline_conditional_mnm": 2.6099422466988513,
+        "stribeck_conditional_mnm": 2.609531648723545
+      },
+      {
+        "speed_rpm": 82.56355765039909,
+        "baseline_rad_s2": 11.533433482822435,
+        "stribeck_rad_s2": 11.53159635872533,
+        "baseline_conditional_mnm": 2.6187992834315605,
+        "stribeck_conditional_mnm": 2.6183821431865297
+      },
+      {
+        "speed_rpm": 83.18478220368414,
+        "baseline_rad_s2": 11.572440689162342,
+        "stribeck_rad_s2": 11.570574787497062,
+        "baseline_conditional_mnm": 2.6276563201642698,
+        "stribeck_conditional_mnm": 2.6272326456400035
+      },
+      {
+        "speed_rpm": 83.8060067569692,
+        "baseline_rad_s2": 11.611447895502248,
+        "stribeck_rad_s2": 11.609553251872804,
+        "baseline_conditional_mnm": 2.6365133568969785,
+        "stribeck_conditional_mnm": 2.636083156177779
+      },
+      {
+        "speed_rpm": 84.42723131025424,
+        "baseline_rad_s2": 11.650455101842157,
+        "stribeck_rad_s2": 11.648531752246171,
+        "baseline_conditional_mnm": 2.645370393629688,
+        "stribeck_conditional_mnm": 2.6449336748892316
+      },
+      {
+        "speed_rpm": 85.0484558635393,
+        "baseline_rad_s2": 11.689462308182064,
+        "stribeck_rad_s2": 11.687510288991362,
+        "baseline_conditional_mnm": 2.654227430362397,
+        "stribeck_conditional_mnm": 2.653784201859327
+      },
+      {
+        "speed_rpm": 85.66968041682435,
+        "baseline_rad_s2": 11.72846951452197,
+        "stribeck_rad_s2": 11.726488862463299,
+        "baseline_conditional_mnm": 2.663084467095106,
+        "stribeck_conditional_mnm": 2.6626347371686534
+      },
+      {
+        "speed_rpm": 86.29090497010941,
+        "baseline_rad_s2": 11.767476720861877,
+        "stribeck_rad_s2": 11.765467472997758,
+        "baseline_conditional_mnm": 2.671941503827815,
+        "stribeck_conditional_mnm": 2.671485280893454
+      },
+      {
+        "speed_rpm": 86.91212952339446,
+        "baseline_rad_s2": 11.806483927201786,
+        "stribeck_rad_s2": 11.804446120911544,
+        "baseline_conditional_mnm": 2.6807985405605246,
+        "stribeck_conditional_mnm": 2.680335833105663
+      },
+      {
+        "speed_rpm": 87.5333540766795,
+        "baseline_rad_s2": 11.845491133541692,
+        "stribeck_rad_s2": 11.843424806502643,
+        "baseline_conditional_mnm": 2.689655577293234,
+        "stribeck_conditional_mnm": 2.68918639387294
+      },
+      {
+        "speed_rpm": 88.15457862996458,
+        "baseline_rad_s2": 11.884498339881599,
+        "stribeck_rad_s2": 11.882403530050393,
+        "baseline_conditional_mnm": 2.6985126140259426,
+        "stribeck_conditional_mnm": 2.698036963258714
+      },
+      {
+        "speed_rpm": 88.77580318324962,
+        "baseline_rad_s2": 11.923505546221506,
+        "stribeck_rad_s2": 11.921382291815675,
+        "baseline_conditional_mnm": 2.7073696507586518,
+        "stribeck_conditional_mnm": 2.7068875413222195
+      },
+      {
+        "speed_rpm": 89.39702773653468,
+        "baseline_rad_s2": 11.962512752561413,
+        "stribeck_rad_s2": 11.960361092041094,
+        "baseline_conditional_mnm": 2.7162266874913605,
+        "stribeck_conditional_mnm": 2.7157381281185433
+      },
+      {
+        "speed_rpm": 90.01825228981973,
+        "baseline_rad_s2": 12.00151995890132,
+        "stribeck_rad_s2": 11.99933993095117,
+        "baseline_conditional_mnm": 2.7250837242240697,
+        "stribeck_conditional_mnm": 2.7245887236986657
+      },
+      {
+        "speed_rpm": 90.63947684310479,
+        "baseline_rad_s2": 12.040527165241228,
+        "stribeck_rad_s2": 12.038318808752562,
+        "baseline_conditional_mnm": 2.733940760956779,
+        "stribeck_conditional_mnm": 2.7334393281095104
+      },
+      {
+        "speed_rpm": 91.26070139638983,
+        "baseline_rad_s2": 12.079534371581135,
+        "stribeck_rad_s2": 12.077297725634258,
+        "baseline_conditional_mnm": 2.742797797689488,
+        "stribeck_conditional_mnm": 2.7422899413939894
+      },
+      {
+        "speed_rpm": 91.8819259496749,
+        "baseline_rad_s2": 12.118541577921041,
+        "stribeck_rad_s2": 12.116276681767804,
+        "baseline_conditional_mnm": 2.7516548344221974,
+        "stribeck_conditional_mnm": 2.7511405635910546
+      },
+      {
+        "speed_rpm": 92.50315050295994,
+        "baseline_rad_s2": 12.157548784260948,
+        "stribeck_rad_s2": 12.155255677307526,
+        "baseline_conditional_mnm": 2.760511871154906,
+        "stribeck_conditional_mnm": 2.7599911947357465
+      },
+      {
+        "speed_rpm": 93.12437505624499,
+        "baseline_rad_s2": 12.196555990600856,
+        "stribeck_rad_s2": 12.19423471239077,
+        "baseline_conditional_mnm": 2.769368907887616,
+        "stribeck_conditional_mnm": 2.7688418348592525
+      },
+      {
+        "speed_rpm": 93.74559960953005,
+        "baseline_rad_s2": 12.235563196940763,
+        "stribeck_rad_s2": 12.23321378713812,
+        "baseline_conditional_mnm": 2.7782259446203246,
+        "stribeck_conditional_mnm": 2.777692483988951
+      },
+      {
+        "speed_rpm": 94.36682416281509,
+        "baseline_rad_s2": 12.27457040328067,
+        "stribeck_rad_s2": 12.272192901653659,
+        "baseline_conditional_mnm": 2.7870829813530342,
+        "stribeck_conditional_mnm": 2.7865431421484774
+      },
+      {
+        "speed_rpm": 94.98804871610018,
+        "baseline_rad_s2": 12.313577609620577,
+        "stribeck_rad_s2": 12.311172056025217,
+        "baseline_conditional_mnm": 2.795940018085743,
+        "stribeck_conditional_mnm": 2.795393809357773
+      },
+      {
+        "speed_rpm": 95.60927326938521,
+        "baseline_rad_s2": 12.352584815960483,
+        "stribeck_rad_s2": 12.350151250324611,
+        "baseline_conditional_mnm": 2.804797054818452,
+        "stribeck_conditional_mnm": 2.8042444856331445
+      },
+      {
+        "speed_rpm": 96.23049782267026,
+        "baseline_rad_s2": 12.39159202230039,
+        "stribeck_rad_s2": 12.389130484607918,
+        "baseline_conditional_mnm": 2.8136540915511614,
+        "stribeck_conditional_mnm": 2.813095170987325
+      },
+      {
+        "speed_rpm": 96.8517223759553,
+        "baseline_rad_s2": 12.430599228640297,
+        "stribeck_rad_s2": 12.428109758915737,
+        "baseline_conditional_mnm": 2.82251112828387,
+        "stribeck_conditional_mnm": 2.8219458654295333
+      },
+      {
+        "speed_rpm": 97.47294692924035,
+        "baseline_rad_s2": 12.469606434980204,
+        "stribeck_rad_s2": 12.46708907327345,
+        "baseline_conditional_mnm": 2.8313681650165794,
+        "stribeck_conditional_mnm": 2.830796568965533
+      },
+      {
+        "speed_rpm": 98.09417148252544,
+        "baseline_rad_s2": 12.508613641320112,
+        "stribeck_rad_s2": 12.506068427691496,
+        "baseline_conditional_mnm": 2.8402252017492886,
+        "stribeck_conditional_mnm": 2.839647281597694
+      },
+      {
+        "speed_rpm": 98.71539603581047,
+        "baseline_rad_s2": 12.547620847660019,
+        "stribeck_rad_s2": 12.545047822165657,
+        "baseline_conditional_mnm": 2.849082238481998,
+        "stribeck_conditional_mnm": 2.848498003325058
+      },
+      {
+        "speed_rpm": 99.33662058909555,
+        "baseline_rad_s2": 12.586628053999927,
+        "stribeck_rad_s2": 12.584027256677327,
+        "baseline_conditional_mnm": 2.857939275214707,
+        "stribeck_conditional_mnm": 2.857348734143402
+      },
+      {
+        "speed_rpm": 99.95784514238058,
+        "baseline_rad_s2": 12.625635260339834,
+        "stribeck_rad_s2": 12.623006731193799,
+        "baseline_conditional_mnm": 2.8667963119474162,
+        "stribeck_conditional_mnm": 2.866199474045297
+      },
+      {
+        "speed_rpm": 100.57906969566565,
+        "baseline_rad_s2": 12.66464246667974,
+        "stribeck_rad_s2": 12.661986245668555,
+        "baseline_conditional_mnm": 2.8756533486801255,
+        "stribeck_conditional_mnm": 2.8750502230201826
+      },
+      {
+        "speed_rpm": 101.2002942489507,
+        "baseline_rad_s2": 12.703649673019648,
+        "stribeck_rad_s2": 12.700965800041542,
+        "baseline_conditional_mnm": 2.884510385412834,
+        "stribeck_conditional_mnm": 2.8839009810544227
+      },
+      {
+        "speed_rpm": 101.82151880223573,
+        "baseline_rad_s2": 12.742656879359554,
+        "stribeck_rad_s2": 12.739945394239488,
+        "baseline_conditional_mnm": 2.8933674221455434,
+        "stribeck_conditional_mnm": 2.892751748131379
+      },
+      {
+        "speed_rpm": 102.4427433555208,
+        "baseline_rad_s2": 12.781664085699461,
+        "stribeck_rad_s2": 12.778925028176165,
+        "baseline_conditional_mnm": 2.902224458878252,
+        "stribeck_conditional_mnm": 2.9016025242314734
+      },
+      {
+        "speed_rpm": 103.06396790880584,
+        "baseline_rad_s2": 12.820671292039368,
+        "stribeck_rad_s2": 12.817904701752713,
+        "baseline_conditional_mnm": 2.9110814956109614,
+        "stribeck_conditional_mnm": 2.910453309332259
+      },
+      {
+        "speed_rpm": 103.68519246209091,
+        "baseline_rad_s2": 12.859678498379274,
+        "stribeck_rad_s2": 12.856884414857921,
+        "baseline_conditional_mnm": 2.9199385323436706,
+        "stribeck_conditional_mnm": 2.9193041034084826
+      },
+      {
+        "speed_rpm": 104.30641701537594,
+        "baseline_rad_s2": 12.898685704719181,
+        "stribeck_rad_s2": 12.89586416736853,
+        "baseline_conditional_mnm": 2.9287955690763794,
+        "stribeck_conditional_mnm": 2.928154906432158
+      },
+      {
+        "speed_rpm": 104.92764156866103,
+        "baseline_rad_s2": 12.93769291105909,
+        "stribeck_rad_s2": 12.934843959149536,
+        "baseline_conditional_mnm": 2.937652605809089,
+        "stribeck_conditional_mnm": 2.9370057183726304
+      },
+      {
+        "speed_rpm": 105.54886612194606,
+        "baseline_rad_s2": 12.976700117398995,
+        "stribeck_rad_s2": 12.973823790054485,
+        "baseline_conditional_mnm": 2.9465096425417974,
+        "stribeck_conditional_mnm": 2.945856539196646
+      },
+      {
+        "speed_rpm": 106.17009067523112,
+        "baseline_rad_s2": 13.015707323738905,
+        "stribeck_rad_s2": 13.01280365992579,
+        "baseline_conditional_mnm": 2.9553666792745075,
+        "stribeck_conditional_mnm": 2.954707368868423
+      },
+      {
+        "speed_rpm": 106.79131522851618,
+        "baseline_rad_s2": 13.054714530078812,
+        "stribeck_rad_s2": 13.051783568595017,
+        "baseline_conditional_mnm": 2.9642237160072162,
+        "stribeck_conditional_mnm": 2.963558207349716
+      },
+      {
+        "speed_rpm": 107.41253978180123,
+        "baseline_rad_s2": 13.093721736418718,
+        "stribeck_rad_s2": 13.090763515883193,
+        "baseline_conditional_mnm": 2.9730807527399254,
+        "stribeck_conditional_mnm": 2.972409054599887
+      },
+      {
+        "speed_rpm": 108.03376433508629,
+        "baseline_rad_s2": 13.132728942758625,
+        "stribeck_rad_s2": 13.129743501601121,
+        "baseline_conditional_mnm": 2.9819377894726347,
+        "stribeck_conditional_mnm": 2.981259910575978
+      },
+      {
+        "speed_rpm": 108.65498888837134,
+        "baseline_rad_s2": 13.171736149098532,
+        "stribeck_rad_s2": 13.168723525549664,
+        "baseline_conditional_mnm": 2.990794826205344,
+        "stribeck_conditional_mnm": 2.9901107752327714
+      },
+      {
+        "speed_rpm": 109.2762134416564,
+        "baseline_rad_s2": 13.210743355438439,
+        "stribeck_rad_s2": 13.207703587520065,
+        "baseline_conditional_mnm": 2.999651862938053,
+        "stribeck_conditional_mnm": 2.9989616485228665
+      },
+      {
+        "speed_rpm": 109.89743799494146,
+        "baseline_rad_s2": 13.249750561778347,
+        "stribeck_rad_s2": 13.246683687294237,
+        "baseline_conditional_mnm": 3.0085088996707623,
+        "stribeck_conditional_mnm": 3.0078125303967447
+      },
+      {
+        "speed_rpm": 110.51866254822649,
+        "baseline_rad_s2": 13.288757768118252,
+        "stribeck_rad_s2": 13.28566382464507,
+        "baseline_conditional_mnm": 3.017365936403471,
+        "stribeck_conditional_mnm": 3.016663420802838
+      },
+      {
+        "speed_rpm": 111.13988710151156,
+        "baseline_rad_s2": 13.32776497445816,
+        "stribeck_rad_s2": 13.324643999336736,
+        "baseline_conditional_mnm": 3.0262229731361803,
+        "stribeck_conditional_mnm": 3.0255143196875984
+      },
+      {
+        "speed_rpm": 111.7611116547966,
+        "baseline_rad_s2": 13.366772180798066,
+        "stribeck_rad_s2": 13.363624211124975,
+        "baseline_conditional_mnm": 3.035080009868889,
+        "stribeck_conditional_mnm": 3.034365226995564
+      },
+      {
+        "speed_rpm": 112.38233620808167,
+        "baseline_rad_s2": 13.405779387137976,
+        "stribeck_rad_s2": 13.402604459757415,
+        "baseline_conditional_mnm": 3.0439370466015987,
+        "stribeck_conditional_mnm": 3.043216142669431
+      },
+      {
+        "speed_rpm": 113.00356076136671,
+        "baseline_rad_s2": 13.444786593477883,
+        "stribeck_rad_s2": 13.441584744973838,
+        "baseline_conditional_mnm": 3.052794083334308,
+        "stribeck_conditional_mnm": 3.052067066650114
+      },
+      {
+        "speed_rpm": 113.62478531465177,
+        "baseline_rad_s2": 13.48379379981779,
+        "stribeck_rad_s2": 13.480565066506507,
+        "baseline_conditional_mnm": 3.061651120067017,
+        "stribeck_conditional_mnm": 3.0609179988768203
+      },
+      {
+        "speed_rpm": 114.24600986793682,
+        "baseline_rad_s2": 13.522801006157696,
+        "stribeck_rad_s2": 13.51954542408044,
+        "baseline_conditional_mnm": 3.070508156799726,
+        "stribeck_conditional_mnm": 3.0697689392871115
+      },
+      {
+        "speed_rpm": 114.86723442122188,
+        "baseline_rad_s2": 13.561808212497603,
+        "stribeck_rad_s2": 13.558525817413699,
+        "baseline_conditional_mnm": 3.079365193532435,
+        "stribeck_conditional_mnm": 3.0786198878169713
+      },
+      {
+        "speed_rpm": 115.48845897450693,
+        "baseline_rad_s2": 13.60081541883751,
+        "stribeck_rad_s2": 13.59750624621769,
+        "baseline_conditional_mnm": 3.088222230265144,
+        "stribeck_conditional_mnm": 3.0874708444008707
+      },
+      {
+        "speed_rpm": 116.10968352779196,
+        "baseline_rad_s2": 13.639822625177416,
+        "stribeck_rad_s2": 13.636486710197445,
+        "baseline_conditional_mnm": 3.097079266997853,
+        "stribeck_conditional_mnm": 3.0963218089718327
+      },
+      {
+        "speed_rpm": 116.73090808107703,
+        "baseline_rad_s2": 13.678829831517323,
+        "stribeck_rad_s2": 13.67546720905191,
+        "baseline_conditional_mnm": 3.1059363037305623,
+        "stribeck_conditional_mnm": 3.1051727814615004
+      },
+      {
+        "speed_rpm": 117.35213263436209,
+        "baseline_rad_s2": 13.717837037857231,
+        "stribeck_rad_s2": 13.714447742474206,
+        "baseline_conditional_mnm": 3.1147933404632715,
+        "stribeck_conditional_mnm": 3.114023761800194
+      },
+      {
+        "speed_rpm": 117.97335718764714,
+        "baseline_rad_s2": 13.756844244197136,
+        "stribeck_rad_s2": 13.753428310151936,
+        "baseline_conditional_mnm": 3.1236503771959803,
+        "stribeck_conditional_mnm": 3.122874749916979
+      },
+      {
+        "speed_rpm": 118.5945817409322,
+        "baseline_rad_s2": 13.795851450537047,
+        "stribeck_rad_s2": 13.792408911767442,
+        "baseline_conditional_mnm": 3.13250741392869,
+        "stribeck_conditional_mnm": 3.131725745739729
+      },
+      {
+        "speed_rpm": 119.21580629421724,
+        "baseline_rad_s2": 13.834858656876952,
+        "stribeck_rad_s2": 13.831389546998079,
+        "baseline_conditional_mnm": 3.1413644506613987,
+        "stribeck_conditional_mnm": 3.1405767491951817
+      },
+      {
+        "speed_rpm": 119.83703084750229,
+        "baseline_rad_s2": 13.873865863216858,
+        "stribeck_rad_s2": 13.870370215516495,
+        "baseline_conditional_mnm": 3.1502214873941075,
+        "stribeck_conditional_mnm": 3.1494277602090093
+      },
+      {
+        "speed_rpm": 120.45825540078735,
+        "baseline_rad_s2": 13.912873069556767,
+        "stribeck_rad_s2": 13.909350916990883,
+        "baseline_conditional_mnm": 3.159078524126817,
+        "stribeck_conditional_mnm": 3.158278778705871
+      },
+      {
+        "speed_rpm": 121.0794799540724,
+        "baseline_rad_s2": 13.951880275896674,
+        "stribeck_rad_s2": 13.94833165108525,
+        "baseline_conditional_mnm": 3.1679355608595263,
+        "stribeck_conditional_mnm": 3.1671298046094756
+      },
+      {
+        "speed_rpm": 121.70070450735746,
+        "baseline_rad_s2": 13.99088748223658,
+        "stribeck_rad_s2": 13.987312417459673,
+        "baseline_conditional_mnm": 3.176792597592235,
+        "stribeck_conditional_mnm": 3.1759808378426406
+      },
+      {
+        "speed_rpm": 122.3219290606425,
+        "baseline_rad_s2": 14.029894688576487,
+        "stribeck_rad_s2": 14.026293215770561,
+        "baseline_conditional_mnm": 3.1856496343249447,
+        "stribeck_conditional_mnm": 3.1848318783273477
+      },
+      {
+        "speed_rpm": 122.94315361392756,
+        "baseline_rad_s2": 14.068901894916394,
+        "stribeck_rad_s2": 14.065274045670899,
+        "baseline_conditional_mnm": 3.1945066710576535,
+        "stribeck_conditional_mnm": 3.193682925984805
+      },
+      {
+        "speed_rpm": 123.56437816721265,
+        "baseline_rad_s2": 14.107909101256302,
+        "stribeck_rad_s2": 14.104254906810493,
+        "baseline_conditional_mnm": 3.203363707790363,
+        "stribeck_conditional_mnm": 3.2025339807354958
+      },
+      {
+        "speed_rpm": 124.18560272049767,
+        "baseline_rad_s2": 14.146916307596207,
+        "stribeck_rad_s2": 14.14323579883622,
+        "baseline_conditional_mnm": 3.2122207445230715,
+        "stribeck_conditional_mnm": 3.21138504249924
+      },
+      {
+        "speed_rpm": 124.80682727378272,
+        "baseline_rad_s2": 14.185923513936116,
+        "stribeck_rad_s2": 14.182216721392267,
+        "baseline_conditional_mnm": 3.221077781255781,
+        "stribeck_conditional_mnm": 3.220236111195246
+      },
+      {
+        "speed_rpm": 125.42805182706778,
+        "baseline_rad_s2": 14.224930720276022,
+        "stribeck_rad_s2": 14.221197674120369,
+        "baseline_conditional_mnm": 3.2299348179884904,
+        "stribeck_conditional_mnm": 3.229087186742166
+      },
+      {
+        "speed_rpm": 126.04927638035282,
+        "baseline_rad_s2": 14.26393792661593,
+        "stribeck_rad_s2": 14.260178656660024,
+        "baseline_conditional_mnm": 3.238791854721199,
+        "stribeck_conditional_mnm": 3.2379382690581426
+      },
+      {
+        "speed_rpm": 126.67050093363791,
+        "baseline_rad_s2": 14.302945132955838,
+        "stribeck_rad_s2": 14.299159668648745,
+        "baseline_conditional_mnm": 3.247648891453909,
+        "stribeck_conditional_mnm": 3.2467893580608704
+      },
+      {
+        "speed_rpm": 127.29172548692293,
+        "baseline_rad_s2": 14.341952339295744,
+        "stribeck_rad_s2": 14.338140709722257,
+        "baseline_conditional_mnm": 3.2565059281866175,
+        "stribeck_conditional_mnm": 3.2556404536676355
+      },
+      {
+        "speed_rpm": 127.91295004020802,
+        "baseline_rad_s2": 14.380959545635651,
+        "stribeck_rad_s2": 14.377121779514736,
+        "baseline_conditional_mnm": 3.2653629649193268,
+        "stribeck_conditional_mnm": 3.264491555795374
+      },
+      {
+        "speed_rpm": 128.53417459349305,
+        "baseline_rad_s2": 14.419966751975558,
+        "stribeck_rad_s2": 14.41610287765901,
+        "baseline_conditional_mnm": 3.2742200016520355,
+        "stribeck_conditional_mnm": 3.2733426643607153
+      },
+      {
+        "speed_rpm": 129.1553991467781,
+        "baseline_rad_s2": 14.458973958315465,
+        "stribeck_rad_s2": 14.45508400378678,
+        "baseline_conditional_mnm": 3.2830770383847447,
+        "stribeck_conditional_mnm": 3.282193779280032
+      },
+      {
+        "speed_rpm": 129.77662370006317,
+        "baseline_rad_s2": 14.497981164655371,
+        "stribeck_rad_s2": 14.494065157528805,
+        "baseline_conditional_mnm": 3.291934075117454,
+        "stribeck_conditional_mnm": 3.2910449004694846
+      },
+      {
+        "speed_rpm": 130.3978482533482,
+        "baseline_rad_s2": 14.536988370995278,
+        "stribeck_rad_s2": 14.533046338515128,
+        "baseline_conditional_mnm": 3.3007911118501627,
+        "stribeck_conditional_mnm": 3.2998960278450697
+      },
+      {
+        "speed_rpm": 131.01907280663326,
+        "baseline_rad_s2": 14.575995577335185,
+        "stribeck_rad_s2": 14.572027546375246,
+        "baseline_conditional_mnm": 3.309648148582872,
+        "stribeck_conditional_mnm": 3.30874716132266
+      }
+    ],
+    "uncertainty": "No confidence intervals from a single trajectory; inertia and CPR uncertainty not propagated.",
+    "observed_speed_rpm": [
+      6.77416214962255,
+      131.01907280663326
+    ]
+  },
+  "plateau": {
+    "state": "settle",
+    "reason": "Speed window outside stability or target criteria",
+    "mean_rpm": 174.0376372917644,
+    "sd_rpm": 12.240980873991653,
+    "slope_rpm_s": 40.25379542545778,
+    "window_span_s": 1.0099798040000678,
+    "window_samples": 102,
+    "measurement_start_s": null,
+    "measurement_end_s": null
+  },
+  "fault_latched": false,
+  "reported_standstill_verified": true,
+  "terminal_reversal": {
+    "phase": "COAST_CANDIDATE",
+    "time_s": 4.258924628999921,
+    "frame_start_s": 1322.598356939,
+    "frame_end_s": 1322.601477378,
+    "encoder_time_s": 1322.598577189,
+    "encoder_raw": 37483,
+    "encoder_status_raw": 130,
+    "encoder_count": 37483,
+    "unwrapped_count": 37483,
+    "delta_count": -1,
+    "actual_dt_s": 0.010016427499976999,
+    "calculated_rpm": -2.9950798326118657,
+    "rolling_rpm": 1.3633328671474885,
+    "speed_raw": 150,
+    "speed_status_raw": 1,
+    "reported_rpm": -4.5,
+    "speed_time_s": 1322.599244558,
+    "command_raw": 0,
+    "commanded_duty_percent": 0.0,
+    "reported_pwm": 0,
+    "pwm_m2": 0,
+    "pwm_time_s": 1322.5998576954998,
+    "current_raw_ca": 0,
+    "current_m2_raw_ca": 0,
+    "current_A": 0.0,
+    "current_time_s": 1322.6003525835,
+    "voltage_raw_dv": 242,
+    "voltage_V": 24.2,
+    "voltage_time_s": 1322.6008173605,
+    "status_raw": 50331648,
+    "status_time_s": 1322.601243073
+  },
+  "capture_current_cutoffs_A": [
+    -1.78,
+    1.78
+  ],
+  "capture_complete": true,
+  "release_audit_scope": "Legacy forward-only audit: a terminal reversal can reject it without invalidating the earlier exploratory forward prefix or completed stopping record.",
+  "prefix_samples": 152,
+  "prefix_duration_s": 1.5100042250001025,
+  "configuration_provenance": "captured config snapshot",
+  "source_sha256": "328f8bcabdebd574337a630b4cd7261e094813ff4d784ca72c04f17c79cbdbcb",
+  "source_file": "combined.csv",
+  "analysis_config": {
+    "trajectory": {
+      "window_s": 0.15,
+      "min_samples": 7,
+      "max_gap_s": 0.04,
+      "min_coverage_fraction": 0.8,
+      "min_rpm": 5.0
+    },
+    "friction": {
+      "nominal_rotor_inertia_kg_m2": 7.06155e-06,
+      "min_duration_s": 0.5,
+      "min_samples": 30,
+      "min_speed_span_rpm": 10.0,
+      "max_viscous_per_s": 20.0
+    },
+    "stribeck": {
+      "min_duration_s": 1.0,
+      "min_samples": 60,
+      "min_speed_span_rpm": 20.0,
+      "max_coulomb_rad_s2": 1000.0,
+      "max_excess_rad_s2": 1000.0,
+      "min_transition_rad_s": 0.1,
+      "max_transition_rad_s": 100.0,
+      "integration_step_s": 0.005,
+      "max_iterations": 80,
+      "min_relative_rmse_improvement": 0.05
+    }
+  },
+  "calibration_config": {
+    "motor": {
+      "counts_per_revolution": null,
+      "current_offset_a": null,
+      "current_gain": null,
+      "torque_constant_nm_per_a": null,
+      "flywheel_inertia_kg_m2": 0.00022
+    },
+    "imu": {
+      "accelerometer_bias_g": null,
+      "gyroscope_bias_deg_s": [
+        -0.97290375,
+        -3.59988125,
+        -0.05994916666666667
+      ],
+      "shaft_axis_imu": null,
+      "fixture_zero_specific_force_g": [
+        0.009160065,
+        -0.009628341666666667,
+        -1.0028343066666667
+      ]
+    },
+    "thermistor": {
+      "fixed_resistance_ohm": null,
+      "temperature_offset_c": null
+    }
+  }
+}

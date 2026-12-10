@@ -1,0 +1,161 @@
+FAULT: Fault: controller status 0x23070000; independent stop required; do not rerun automatically.
+{
+  "revision": "3.2-idle-speed-direction",
+  "fault_latched": true,
+  "early_current_event": null,
+  "early_current_observations": 0,
+  "fault_observation_frames": 0,
+  "fault_observation_error": null,
+  "reported_standstill_confirmed_time_s": null,
+  "post_standstill_complete_time_s": null,
+  "release_observation_cap_s": 15.0,
+  "standstill_dwell_s": 1.0,
+  "post_standstill_dwell_s": 2.0,
+  "electrical_release_deadline_s": 1.0,
+  "terminal_reversal": null,
+  "terminal_travel_counts": 0,
+  "duty_summary": [],
+  "release_start": null,
+  "outcome": "fault",
+  "reason": "Fault: controller status 0x23070000",
+  "mode": "live",
+  "final_idle_verified": false,
+  "fault_zero_ack": null,
+  "breakaway_screen": null,
+  "plateau_screen": null,
+  "frames": 1,
+  "missed_slots": 0,
+  "peak_abs_reported_rpm": 0.0,
+  "peak_abs_rolling_rpm": 0,
+  "current_min_A": 0.0,
+  "current_max_A": 0.0,
+  "voltage_min_V": 24.1,
+  "voltage_max_V": 24.1,
+  "coast_screen": {
+    "moving_samples": 0,
+    "duration_s": 0,
+    "speed_span_rpm": 0,
+    "baseline_length_screen": false,
+    "stribeck_length_screen": false,
+    "passive_coast_verified": false,
+    "screen_only": true
+  },
+  "nominal_cpr": 2000,
+  "target_release_rpm": 120,
+  "max_drive_s": 2.5,
+  "max_duty_percent": 5,
+  "speed_trip_rpm": 220,
+  "current_cutoffs_A": [
+    -0.99,
+    1.78
+  ],
+  "voltage_window_V": [
+    21.7,
+    24.4
+  ],
+  "current_calibrated": false,
+  "hold_mode": false,
+  "commissioning_current_warning_A": [
+    -0.8,
+    1.6
+  ],
+  "terminal_speed_diagnostic_rpm": 15.0,
+  "experiment_policy": "research-matrix-1",
+  "fixed_duty_percent": 4,
+  "commissioning_current_policy": "warning_only",
+  "commissioning_current_warning_frames": 0,
+  "terminal_speed_policy": "diagnostic_after_electrical_idle",
+  "terminal_speed_warning_frames": 0,
+  "release_target_estimates": [
+    "rolling_rpm",
+    "reported_rpm"
+  ],
+  "hard_speed_estimates": [
+    "calculated_rpm",
+    "rolling_rpm",
+    "reported_rpm"
+  ],
+  "idle_speed_direction_policy": "diagnostic_only_in_qualified_terminal_settling",
+  "idle_speed_direction_conflict_frames": 0,
+  "physical_envelope_independently_verified": false,
+  "research_plan_sha256": "6f153109009b87040649a8ca701c6d8b2092556c12be272ef755b1dd8b276cd7",
+  "research_point": {
+    "id": "reference120",
+    "mode": "coast",
+    "duty_percent": 4,
+    "target_rpm": 120,
+    "drive_s": 2.5,
+    "trials": 5
+  },
+  "research_envelope": {
+    "qualified_by": "Andres",
+    "qualification_reference": "Andres",
+    "max_speed_rpm": 220,
+    "max_drive_s": 8,
+    "max_surface_temp_c": 40
+  },
+  "research_plan": {
+    "schema": "research-matrix-1",
+    "thermistor_attachment": "Thermal paste at motor surface; operator report, not calibrated winding temperature",
+    "orientations": [
+      0,
+      90,
+      30,
+      60
+    ],
+    "seed": 20261209,
+    "pause_s": 5,
+    "envelope": {
+      "qualified_by": "Andres",
+      "qualification_reference": "Andres",
+      "max_speed_rpm": 220,
+      "max_drive_s": 8,
+      "max_surface_temp_c": 40
+    },
+    "points": [
+      {
+        "id": "reference120",
+        "mode": "coast",
+        "duty_percent": 4,
+        "target_rpm": 120,
+        "drive_s": 2.5,
+        "trials": 5
+      },
+      {
+        "id": "long190",
+        "mode": "coast",
+        "duty_percent": 5,
+        "target_rpm": 190,
+        "drive_s": 4,
+        "trials": 5
+      },
+      {
+        "id": "plateau3",
+        "mode": "plateau",
+        "duty_percent": 3,
+        "target_rpm": 120,
+        "drive_s": 8,
+        "trials": 3
+      }
+    ]
+  },
+  "live_plateau": null,
+  "thermistor_attachment": "Thermal paste at motor surface; operator report, not calibrated winding temperature",
+  "integration_revision": "10-fixed-duty-experiment-1",
+  "operator_orientation_deg": 0,
+  "operator_encoder_qualified": true,
+  "operator_bench_qualified": true,
+  "combined_attempts": 1,
+  "combined_accepted": 0,
+  "combined_errors": [
+    "Fault: controller status 0x23070000"
+  ],
+  "orientation_screen": null,
+  "teensy_timeout_s": 0.015,
+  "timestamp_semantics": "Host transaction midpoints; Teensy device micros not synchronized to Pi clock",
+  "max_combined_ms": 0,
+  "max_host_midpoint_skew_ms": 0
+}
+Results: results/research_campaign_20261210T004254Z_d460990b/angle_00_reference120_01/combined_commissioning_20261210T004303Z_effaaffd
+IDLE NOT VERIFIED. Use independent stop. Do not rerun automatically.
+Offline analysis: results/research_campaign_20261210T004254Z_d460990b/angle_00_reference120_01/combined_commissioning_20261210T004303Z_effaaffd/offline_model_d0450da3
