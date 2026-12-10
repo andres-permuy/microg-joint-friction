@@ -1,0 +1,8 @@
+point_id,orientation_deg,completed,models_deferred,orientation_verified,baseline_count,baseline_boundary_count,nonlinear_count,preferred_count,plateau_count,mean_coast_s,common_min_rpm,common_max_rpm,torque50_n,torque50_mean_mNm,torque50_sd_mNm
+release1000,0,3,3,3,0,0,0,0,3,6.893262069666586,,,0,,
+release1000,30,3,3,3,0,0,0,0,3,6.946738730499722,,,0,,
+release1000,90,3,3,3,0,0,0,0,3,7.226559387499947,,,0,,
+release500,0,3,3,3,0,0,0,0,3,3.953463971333349,,,0,,
+release500,30,3,3,3,0,0,0,0,3,3.9232479405003082,,,0,,
+release500,60,1,1,1,0,0,0,0,1,4.160319775500284,,,0,,
+release500,90,3,3,3,0,0,0,0,3,4.043350511666783,,,0,,

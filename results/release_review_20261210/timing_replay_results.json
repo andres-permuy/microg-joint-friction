@@ -1,0 +1,38 @@
+[
+  {
+    "source": "results/matched24_bench_20261210/research_campaign_20261210T051002Z_94e783a3/angle_00_release500_01/combined_commissioning_20261210T051005Z_2c854a3c/events.jsonl",
+    "mode": "normal",
+    "replayed_events": 28443,
+    "retained_records": 6879,
+    "max_event_processing_ns": 16983446,
+    "worst_event": "read",
+    "slowest_journal_event": {
+      "kind": "read",
+      "start_ns": 3569122495528,
+      "elapsed_ns": 16872057,
+      "encode_ns": 89852,
+      "write_ns": 16782205
+    },
+    "collections": 122,
+    "longest_collection_ns": 6350813,
+    "peak_rss_kib": 61440
+  },
+  {
+    "source": "results/matched24_bench_20261210/research_campaign_20261210T051002Z_94e783a3/angle_00_release500_01/combined_commissioning_20261210T051005Z_2c854a3c/events.jsonl",
+    "mode": "deferred",
+    "replayed_events": 28443,
+    "retained_records": 6879,
+    "max_event_processing_ns": 3945950,
+    "worst_event": "frame",
+    "slowest_journal_event": {
+      "kind": "frame",
+      "start_ns": 3592869165517,
+      "elapsed_ns": 3754933,
+      "encode_ns": 134907,
+      "write_ns": 3620026
+    },
+    "collections": 0,
+    "longest_collection_ns": 0,
+    "peak_rss_kib": 61312
+  }
+]

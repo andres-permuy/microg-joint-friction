@@ -4,6 +4,7 @@ not inferred from successful runs. Only the explicitly qualified negative
 reported-current floor is configurable; defaults and hardware settings remain.
 """
 import argparse
+import gc
 from collections import deque
 from dataclasses import asdict
 import hashlib
@@ -23,7 +24,7 @@ RATED_RPM=3980
 NO_LOAD_RPM=4820
 
 def wide_profile(plan):
-    return plan.get('profile')=='wide-speed-1'
+    return plan.get('profile') in ('wide-speed-1', 'release-rate-1')
 
 def ramp_settings(plan):
     env=plan['envelope']
@@ -59,7 +60,18 @@ def load_plan(path, live=False):
 
 def validate_plan(plan,live=False):
     if plan.get('schema')!='research-matrix-1': raise ValueError('Unsupported matrix schema')
-    if plan.get('profile') not in (None,'wide-speed-1'): raise ValueError('Unknown research profile')
+    if plan.get('profile') not in (None,'wide-speed-1','release-rate-1'): raise ValueError('Unknown research profile')
+    if 'capture_timing_policy' in plan and (plan.get('profile') != 'release-rate-1'
+            or plan['capture_timing_policy'] != 'defer-cyclic-gc-v1'):
+        raise ValueError('Unknown capture timing policy for this profile')
+    if plan.get('profile') == 'release-rate-1':
+        rate = plan.get('release_accel_raw_s')
+        if type(rate) is not int or not 1 <= rate <= 655359:
+            raise ValueError('Command 52 release rate must be 1..655359 duty counts per second')
+        if not isinstance(plan.get('supply_description'), str) or not plan['supply_description'].strip():
+            raise ValueError('Record the supply configuration for this release plan')
+    elif 'release_accel_raw_s' in plan:
+        raise ValueError('Explicit release acceleration requires the release-rate-1 profile')
     wide=wide_profile(plan)
     angles=plan['orientations']; points=plan['points']; env=plan['envelope']
     current_floor_ca(env,live)
@@ -73,6 +85,10 @@ def validate_plan(plan,live=False):
         if p['mode'] not in ('coast','plateau') or type(p['duty_percent']) is not int or not (3<=p['duty_percent']<=100 if wide else p['duty_percent'] in (3,4,5)): raise ValueError('Invalid point mode/duty')
         if type(p['target_rpm']) is not int: raise ValueError('Integer RPM required')
         number(p['target_rpm'],30,RATED_RPM if wide else 280,'target RPM')
+        if 'max_speed_rpm' in p:
+            if plan.get('profile') != 'release-rate-1':
+                raise ValueError('Per-point speed limits require the release-rate-1 profile')
+            number(p['max_speed_rpm'], 60, NO_LOAD_RPM, 'point max_speed_rpm')
         number(p['drive_s'],.5,60 if wide else 12,'powered duration')
         if type(p['trials']) is not int or not 1<=p['trials']<=20: raise ValueError('Trials must be 1..20')
     number(plan['pause_s'],2 if wide else 5,600,'pause')
@@ -96,7 +112,8 @@ def validate_plan(plan,live=False):
                 if p['drive_s']<=p['duty_percent']/up+.35: raise ValueError('Point drive time shorter than ramp verification: '+p['id'])
                 if observe<=p['duty_percent']/down+.5+motor.STANDSTILL_S+motor.POST_STANDSTILL_S: raise ValueError('Release observation too short for ramp and stop: '+p['id'])
         for p in points:
-            if p['drive_s']>env['max_drive_s'] or p['target_rpm']>env['max_speed_rpm']-max(20,.1*env['max_speed_rpm']): raise ValueError('Point exceeds drive limit or lacks release headroom: '+p['id'])
+            limit = p.get('max_speed_rpm', env['max_speed_rpm'])
+            if limit > env['max_speed_rpm'] or p['drive_s']>env['max_drive_s'] or p['target_rpm']>limit-max(20,.1*limit): raise ValueError('Point exceeds drive limit or lacks release headroom: '+p['id'])
     return plan
 
 class ResearchRun(ExperimentRun):
@@ -107,7 +124,8 @@ class ResearchRun(ExperimentRun):
         super().__init__(*args,**kwargs)
         if self.duty_percent!=point['duty_percent'] or self.target!=point['target_rpm'] or self.orientation not in plan['orientations']: raise ValueError('Point differs from plan')
         self.plan,self.point=plan,point
-        self.speed_limit_rpm=plan['envelope']['max_speed_rpm']
+        self.release_accel_raw_s = plan.get('release_accel_raw_s')
+        self.speed_limit_rpm=point.get('max_speed_rpm', plan['envelope']['max_speed_rpm'])
         self.min_current_ca=current_floor_ca(plan['envelope'],True)
         self.drive_cap=point['drive_s']
         self.pwm_verify_s=.35
@@ -123,6 +141,10 @@ class ResearchRun(ExperimentRun):
         self.detector=SteadyStateDetector(args[3]['control'] if len(args)>3 else kwargs['cfg']['control'])
         self.plateau_result=None
         self.plateau_speed=(WideEncoderPlateauSpeed if wide_profile(plan) else EncoderPlateauSpeed)(motor.CPR)
+    def preflight(self):
+        if self.release_accel_raw_s is not None:
+            self.read('GetDefaultAccels', 4)  # Journal the actual defaults for comparison with release.
+        super().preflight()
     def frame(self,phase):
         r=super().frame(phase)
         # A slow or stuck PWM ramp must not merely wait out the extended
@@ -166,7 +188,21 @@ class ResearchRun(ExperimentRun):
             if self.clock()-self.last_write>=.10: self.write(duty)
         return 'drive_time_cap'
     def execute(self,live):
-        m=super().execute(live)
+        defer_gc = live and self.plan.get('capture_timing_policy') == 'defer-cyclic-gc-v1'
+        gc_was_enabled = gc.isenabled()
+        if defer_gc:
+            gc.disable()
+        try:
+            m=super().execute(live)
+        finally:
+            if defer_gc and gc_was_enabled:
+                gc.enable()
+        if defer_gc:
+            import resource  # Linux acquisition process; offline analysis is platform-independent.
+            m['capture_timing_policy'] = self.plan['capture_timing_policy']
+            m['gc_enabled_before_capture'] = gc_was_enabled
+            m['gc_enabled_after_capture'] = gc.isenabled()
+            m['process_peak_rss_kib_after_capture'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         m.update(experiment_policy='research-matrix-1',research_plan_sha256=digest(self.plan),research_point=self.point,
                  research_envelope=self.plan['envelope'],research_plan=self.plan,max_drive_s=self.drive_cap,live_plateau=self.plateau_result,
                  plateau_speed_policy=self.plateau_speed.POLICY if self.point['mode']=='plateau' else 'legacy-rolling',

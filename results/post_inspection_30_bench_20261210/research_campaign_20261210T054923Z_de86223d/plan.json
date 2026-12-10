@@ -1,0 +1,39 @@
+{
+  "schema": "research-matrix-1",
+  "profile": "release-rate-1",
+  "supply_description": "Adjustable Kungber supply set to 20 V upstream of boost; current knob reported at maximum, numeric setting unknown. S5 controls a 10 ohm dump resistor. Controller bus samples and latched status only; independent peak voltage unavailable.",
+  "release_accel_raw_s": 32768,
+  "thermistor_attachment": "Thermal paste at motor surface; not a calibrated winding temperature",
+  "orientations": [
+    0
+  ],
+  "seed": 20261210,
+  "pause_s": 2,
+  "envelope": {
+    "qualified_by": "Andres, operator, one 30% vertical pilot",
+    "qualification_reference": "Operator explicitly selected \u201cAuthorize one vertical 30% pilot\u201d. Supervised stationary setup, secured 0 degree latch, guard and independent switch; personal READY. One 30% drive only, 1750 RPM release ceiling, 2000 RPM hard cutoff. Fault ends trial.",
+    "max_speed_rpm": 2000,
+    "max_duty_percent": 30,
+    "max_drive_s": 15,
+    "max_surface_temp_c": 40,
+    "min_reported_current_a": -1.78,
+    "current_limit_reference": "Signed host cutoff \u00b11.78 A. Matched 20% release minima \u22121.15 to \u22121.02 A, compared with 10% median \u22120.51 A. Sampled bus 24.1\u201324.3 V. No independent peak measurement.",
+    "min_pwm_ramp_up_pp_s": 20,
+    "min_pwm_ramp_down_pp_s": 20,
+    "max_release_observation_s": 120,
+    "ramp_reference": "Command 52 with 32768 raw/s at target zero: 10% slope \u221299.99 pp/s; 20% slope \u2212100.42 pp/s. First zero PWM at 101/202 ms. Source configs and stop checks preserved."
+  },
+  "points": [
+    {
+      "id": "release1500",
+      "mode": "plateau",
+      "duty_percent": 30,
+      "target_rpm": 1750,
+      "drive_s": 15,
+      "trials": 1,
+      "max_speed_rpm": 2000
+    }
+  ],
+  "capture_timing_policy": "defer-cyclic-gc-v1",
+  "mechanical_configuration": "Post-matched-campaign operator inspection and tightening of four disk-to-collar bolts with lock washers, two clamp bolts and side fasteners. Metal two-bolt shaft clamp. Operator assesses assembled mechanical range through 4000 RPM."
+}

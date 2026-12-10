@@ -1,0 +1,15 @@
+{"utc": "2026-12-10T04:34:05.764462+00:00", "port": "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00", "sdk": "2.0.10", "address": 128, "baud": 38400}
+{"method": "ReadError", "start_ns": 975576178659, "reply": [1, 587661312], "end_ns": 975576561196}
+{"method": "ReadVersion", "start_ns": 975576650473, "reply": [true, "USB Roboclaw 2x7A v4.4.9\n"], "end_ns": 975577973396}
+{"method": "ReadPWMs", "start_ns": 975578046785, "reply": [true, 0, 0], "end_ns": 975578410710}
+{"method": "ReadCurrents", "start_ns": 975578459450, "reply": [true, 0, 0], "end_ns": 975578831412}
+{"method": "ReadSpeedM1", "start_ns": 975578876523, "reply": [1, 0, 0], "end_ns": 975579241022}
+{"method": "ReadMainBatteryVoltage", "start_ns": 975579290170, "reply": [1, 242], "end_ns": 975579830058}
+{"method": "GetPWMIdle", "start_ns": 975579874299, "reply": [true, 0.0, false, 1.0, false], "end_ns": 975580233872}
+{"method": "GetDefaultAccels", "start_ns": 975580285205, "reply": [1, 6553, 6553, 655360, 655360], "end_ns": 975580699723}
+{"method": "ReadPinFunctions", "start_ns": 975580744148, "reply": [1, 0, 0, 20, 0, 0], "end_ns": 975581202425}
+{"method": "ReadMinMaxMainVoltages", "start_ns": 975581249351, "reply": [1, 207, 244, 0], "end_ns": 975581642480}
+{"method": "ReadM1MaxCurrent", "start_ns": 975581688961, "reply": [1, 178, 199], "end_ns": 975582047923}
+{"method": "GetTimeout", "start_ns": 975582094330, "reply": [true, 1.0], "end_ns": 975582395385}
+{"method": "ReadEncoderModes", "start_ns": 975582444015, "reply": [1, 0, 0], "end_ns": 975583220994}
+{"method": "ReadPWMMode", "start_ns": 975583273698, "error": "PacketTimeoutError('Timeout reading from address 0x80, cmd 0x95 after 1 attempts')", "end_ns": 976585398759}

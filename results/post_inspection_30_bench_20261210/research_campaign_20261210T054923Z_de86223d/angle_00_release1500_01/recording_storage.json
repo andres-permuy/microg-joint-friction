@@ -1,0 +1,8 @@
+{
+  "recording": {
+    "plan_sha256": "44b6984bdef7d28490444c2640fac1a67a659ef3b8e0574aa67a76c5f9426196",
+    "storage": "tmpfs-trial-archive-v1"
+  },
+  "recording_config_sha256": "c444d5a95de60752770ef378d579bd6d3929cb756f8d851444f177bfeb22677e",
+  "temporary_directory": "/dev/shm/microg-trial-e_mfsv57"
+}

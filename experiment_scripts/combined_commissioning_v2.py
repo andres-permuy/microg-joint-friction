@@ -86,6 +86,8 @@ class CombinedRun(v3.Run):
     sensor I/O is attempted on a motor frame rejected by V3. An early current trip can permit bounded read-only
     observation after a zero ACK. The motor-only raw evidence still exists in events.jsonl and frames.csv in that case.
     """
+    max_drive_frame_age_s = MAX_COMBINED_S
+
     def __init__(self, rc, journal, teensy, cfg, orientation=None, **kwargs):
         self.evidence = EvidenceJournal(journal)
         super().__init__(rc,self.evidence,**kwargs)

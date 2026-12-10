@@ -1,0 +1,49 @@
+{
+  "schema": "research-matrix-1",
+  "profile": "release-rate-1",
+  "supply_description": "Adjustable Kungber supply set to 20 V upstream of boost; current knob reported at maximum, numeric setting unknown. S5 controls a 10 ohm dump resistor. Controller bus samples and latched status only; independent peak voltage unavailable.",
+  "release_accel_raw_s": 32768,
+  "thermistor_attachment": "Thermal paste at motor surface; not a calibrated winding temperature",
+  "orientations": [
+    0,
+    90,
+    30,
+    60
+  ],
+  "seed": 20261210,
+  "pause_s": 2,
+  "envelope": {
+    "qualified_by": "Andres (bench operator, supervised 24-trial matrix)",
+    "qualification_reference": "Explicit confirmation \u201cAuthorize the 24 supervised trials\u201d on December 10 EST. Three 10% and three 20% at each of 0, 90, 30, 60 degrees. Same per-point hard cutoffs 750/1500 RPM, preserved signed-current and voltage guards. Human READY at each fixture change; no automatic fault retry.",
+    "max_speed_rpm": 1500,
+    "max_duty_percent": 20,
+    "max_drive_s": 15,
+    "max_surface_temp_c": 40,
+    "min_reported_current_a": -1.78,
+    "current_limit_reference": "Signed host guard \u00b11.78 A; 135 reply [178,199] with second field unresolved. Completed individual 10% and 20% command-52 pilots 7438ce69 and dcf81d3a on this supply. Sampled minima \u22120.47 and \u22121.04 A, sampled voltage 24.1\u201324.3 V. Peak unmeasured.",
+    "min_pwm_ramp_up_pp_s": 20,
+    "min_pwm_ramp_down_pp_s": 20,
+    "max_release_observation_s": 120,
+    "ramp_reference": "Command 52 with 32768 raw/s at target zero: 10% slope \u221299.99 pp/s; 20% slope \u2212100.42 pp/s. First zero PWM at 101/202 ms. Source configs and stop checks preserved."
+  },
+  "points": [
+    {
+      "id": "release500",
+      "mode": "plateau",
+      "duty_percent": 10,
+      "target_rpm": 650,
+      "drive_s": 15,
+      "trials": 3,
+      "max_speed_rpm": 750
+    },
+    {
+      "id": "release1000",
+      "mode": "plateau",
+      "duty_percent": 20,
+      "target_rpm": 1250,
+      "drive_s": 15,
+      "trials": 3,
+      "max_speed_rpm": 1500
+    }
+  ]
+}

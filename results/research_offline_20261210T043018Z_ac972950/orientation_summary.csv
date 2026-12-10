@@ -1,0 +1,2 @@
+point_id,orientation_deg,completed,models_deferred,orientation_verified,baseline_count,baseline_boundary_count,nonlinear_count,preferred_count,plateau_count,mean_coast_s,common_min_rpm,common_max_rpm,torque50_n,torque50_mean_mNm,torque50_sd_mNm
+plateau500,0,1,0,1,1,0,1,0,1,2.479978660998313,9.176498929920918,257.8684556096021,1,2.3397384156305896,

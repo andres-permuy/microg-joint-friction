@@ -1,0 +1,16 @@
+{
+  "c_rad_s2": 10.327407832719585,
+  "b_per_s": 0.0023550654011719276,
+  "q_per_rad": 0.0014336101626476563,
+  "position_rmse_rad": 0.016131550332976877,
+  "active_bounds": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "baseline_rmse_rad": 0.016298093506529523,
+  "stribeck_rmse_rad": 0.015820297542341356,
+  "independent_releases": 1
+}

@@ -75,16 +75,26 @@ class Journal:
         self.root = root
         root.mkdir(parents=True, exist_ok=False)
         self.f = (root/'events.jsonl').open('x', buffering=1)
+        self.slowest_log = None
     def log(self, kind, **data):
-        self.f.write(json.dumps({'kind':kind, 'host_ns':time.monotonic_ns(), **data}, allow_nan=False)+'\n')
+        start = time.monotonic_ns()
+        line = json.dumps({'kind':kind, 'host_ns':start, **data}, allow_nan=False)+'\n'
+        encoded = time.monotonic_ns()
+        self.f.write(line)
+        elapsed = time.monotonic_ns()-start
+        if self.slowest_log is None or elapsed > self.slowest_log['elapsed_ns']:
+            self.slowest_log = dict(kind=kind, start_ns=start, elapsed_ns=elapsed,
+                                    encode_ns=encoded-start, write_ns=elapsed-(encoded-start))
     def finish(self, summary, rows):
         self.f.flush(); os.fsync(self.f.fileno()); self.f.close()
+        summary['slowest_journal_event'] = self.slowest_log
         if rows:
             with (self.root/'frames.csv').open('x', newline='') as f:
                 w=csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
         (self.root/'manifest.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
 
 class Run:
+    max_drive_frame_age_s = None
     # Legacy commissioning behavior remains the default. Experiment runners
     # may classify the extra commissioning margins as observations.
     speed_limit_rpm = SPEED_LIMIT
@@ -95,6 +105,7 @@ class Run:
     early_current_warning_only = False
     terminal_speed_warning_only = False
     idle_speed_direction_diagnostic = False
+    release_accel_raw_s = None
     def __init__(self, rc, journal, target=80, hold=False, clock=time.monotonic, sleep=time.sleep):
         self.rc, self.j, self.clock, self.sleep = rc,journal,clock,sleep
         self.target,self.hold=target,hold
@@ -125,8 +136,18 @@ class Run:
         if d and (self.release_latched or self.fault_latched): raise Fault('nonzero command after release or fault')
         t=self.clock(); self.attempted=True
         # Record intent before sending; never send a further nonzero after an exception.
-        self.j.log('command_intent',raw=d,start_s=t)
-        try: ack=self.rc.DutyM1(ADDRESS,d)
+        use_release_rate = d == 0 and self.release_latched and self.release_accel_raw_s is not None
+        method = 'DutyAccelM1' if use_release_rate else 'DutyM1'
+        self.j.log('command_intent',raw=d,start_s=t,method=method,
+                   accel_raw_s=self.release_accel_raw_s if use_release_rate else None)
+        try:
+            # A synchronous intent write can itself use the remaining freshness budget.
+            if d and self.max_drive_frame_age_s is not None and self.clock()-self.last['frame_start_s'] > self.max_drive_frame_age_s:
+                raise Fault('Stale telemetry after logging nonzero intent')
+            if use_release_rate:
+                ack = self.rc.DutyAccelM1(ADDRESS, self.release_accel_raw_s, 0)
+            else:
+                ack = self.rc.DutyM1(ADDRESS,d)
         except Exception as e:
             self.j.log('command_failure',raw=d,error=repr(e)); raise
         end=self.clock(); self.j.log('command_ack',raw=d,start_s=t,end_s=end,ack=ack)

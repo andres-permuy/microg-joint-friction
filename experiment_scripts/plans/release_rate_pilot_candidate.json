@@ -1,0 +1,27 @@
+{
+  "schema": "research-matrix-1",
+  "profile": "release-rate-1",
+  "supply_description": "Operator reports a 20 V bench supply replacing the battery upstream of the boost converter. Confirm installed route and supply current limit before qualification.",
+  "release_accel_raw_s": 32768,
+  "thermistor_attachment": "Thermal paste at motor surface; not a calibrated winding temperature",
+  "orientations": [0],
+  "seed": 20261210,
+  "pause_s": 2,
+  "envelope": {
+    "qualified_by": "",
+    "qualification_reference": "",
+    "max_speed_rpm": 220,
+    "max_duty_percent": 3,
+    "max_drive_s": 8,
+    "max_surface_temp_c": 40,
+    "min_reported_current_a": -1.78,
+    "current_limit_reference": "",
+    "min_pwm_ramp_up_pp_s": 20,
+    "min_pwm_ramp_down_pp_s": 20,
+    "max_release_observation_s": 120,
+    "ramp_reference": ""
+  },
+  "points": [
+    {"id": "release3", "mode": "plateau", "duty_percent": 3, "target_rpm": 120, "drive_s": 8, "trials": 1}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "research-matrix-1",
+  "profile": "release-rate-1",
+  "supply_description": "Adjustable Kungber supply set to 20 V upstream of boost; current knob reported at maximum, numeric setting unknown. S5 controls a 10 ohm dump resistor. Controller bus samples and latched status only; independent peak voltage unavailable.",
+  "release_accel_raw_s": 32768,
+  "thermistor_attachment": "Thermal paste at motor surface; not a calibrated winding temperature",
+  "orientations": [
+    0
+  ],
+  "seed": 20261210,
+  "pause_s": 2,
+  "envelope": {
+    "qualified_by": "Andres (bench operator, one 20% pilot only)",
+    "qualification_reference": "Operator explicitly selected “Authorize one 20% pilot” for vertical telemetry-only release, 1250 RPM release ceiling, 1500 RPM hard cutoff, 15 s drive, secured fixture, independent B+ switch and personal READY. No other point or repeat authorized.",
+    "max_speed_rpm": 1500,
+    "max_duty_percent": 20,
+    "max_drive_s": 15,
+    "max_surface_temp_c": 40,
+    "min_reported_current_a": -1.78,
+    "current_limit_reference": "Same signed host cutoff ±1.78 A, same 135 reply [178,199]. Second word semantics unresolved. 10% validation 7438ce69 had release min −0.42 A and sampled bus 24.1–24.3 V; true peak unknown. Separate operator authorization limited to this 20% pilot.",
+    "min_pwm_ramp_up_pp_s": 20,
+    "min_pwm_ramp_down_pp_s": 20,
+    "max_release_observation_s": 120,
+    "ramp_reference": "M1 default 6553 raw/s. Command 52 zero with 32768 raw/s verified at 3% (100.07 pp/s) and 10% (99.99 pp/s); first zero PWM at 101 ms for 10%. Check 20% performance and complete stop."
+  },
+  "points": [
+    {
+      "id": "release1000",
+      "mode": "plateau",
+      "duty_percent": 20,
+      "target_rpm": 1250,
+      "drive_s": 15,
+      "trials": 1
+    }
+  ]
+}

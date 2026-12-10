@@ -1,0 +1,36 @@
+{
+  "schema": "research-matrix-1",
+  "profile": "release-rate-1",
+  "supply_description": "Adjustable Kungber supply set to 20 V upstream of boost; current knob reported at maximum, numeric setting unknown. S5 controls a 10 ohm dump resistor. Controller bus samples and latched status only; independent peak voltage unavailable.",
+  "release_accel_raw_s": 32768,
+  "thermistor_attachment": "Thermal paste at motor surface; not a calibrated winding temperature",
+  "orientations": [
+    0
+  ],
+  "seed": 20261210,
+  "pause_s": 2,
+  "envelope": {
+    "qualified_by": "Andres (bench operator, one 10% pilot only)",
+    "qualification_reference": "Operator explicitly selected “Authorize one 10% pilot” for this 0 degree telemetry-only plan, 650 RPM release, 750 RPM hard cutoff, 15 s drive, independent switch, secured fixture and personal READY. No other point or repeat authorized.",
+    "max_speed_rpm": 750,
+    "max_duty_percent": 10,
+    "max_drive_s": 15,
+    "max_surface_temp_c": 40,
+    "min_reported_current_a": -1.78,
+    "current_limit_reference": "Existing host signed cutoff ±1.78 A and installed 135 reply [178,199]. Raw limits and protection retained. Second word semantics unresolved; authorization limited to this single pilot.",
+    "min_pwm_ramp_up_pp_s": 20,
+    "min_pwm_ramp_down_pp_s": 20,
+    "max_release_observation_s": 120,
+    "ramp_reference": "M1 default rates [6553,6553]. At 3% the zero-target command 52 with 32768 raw/s produced a measured 100.07 percentage points/s ramp. Verify anew at 10%. Original 10% default-rate capture 3a924b3e measured 19.99 percentage points/s."
+  },
+  "points": [
+    {
+      "id": "release500",
+      "mode": "plateau",
+      "duty_percent": 10,
+      "target_rpm": 650,
+      "drive_s": 15,
+      "trials": 1
+    }
+  ]
+}

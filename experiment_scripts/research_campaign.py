@@ -7,14 +7,18 @@ import argparse
 import csv
 from datetime import datetime, timezone
 import hashlib
+from functools import partial
 import json
 import math
+import os
 from pathlib import Path
 import random
+import shutil
 import signal
 from statistics import mean, median, stdev
 import subprocess
 import sys
+import tempfile
 import time
 from uuid import uuid4
 from experiment_scripts.research_trial import load_plan,validate_plan,digest
@@ -213,9 +217,58 @@ def selected_schedule(plan,rows,pilot=False,defer_points=()):
     if pilot and deferred: raise ValueError('Cannot defer a required pilot point')
     return [j for j in schedule(plan,rows,pilot) if j[1]['id'] not in deferred]
 
-def launch(root,plan,angle,point,index):
+def sync_directory(directory):
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def archive_staged_trial(staged, destination):
+    # Called only after the trial child exits. Keep the RAM copy on any error.
+    pending = destination/'archive.pending'
+    shutil.copytree(staged, pending)
+    digests = {}
+    for path in sorted(staged.rglob('*')):
+        if path.is_file():
+            relative = path.relative_to(staged)
+            with path.open('rb') as source, (pending/relative).open('rb') as archived:
+                checksum = hashlib.file_digest(source, 'sha256').hexdigest()
+                if hashlib.file_digest(archived, 'sha256').hexdigest() != checksum:
+                    raise OSError(f'Archive checksum mismatch for {relative}. RAM source: {staged}')
+                os.fsync(archived.fileno())
+            digests[str(relative)] = checksum
+    for directory in sorted((d for d in pending.rglob('*') if d.is_dir()), reverse=True):
+        sync_directory(directory)
+    for item in pending.iterdir():
+        target = destination/item.name
+        if target.exists():
+            raise FileExistsError(target)
+        item.rename(target)
+    pending.rmdir()
+    with (destination/'archive_sha256.json').open('x') as file:
+        json.dump(digests,file,indent=2)
+        file.flush()
+        os.fsync(file.fileno())
+    sync_directory(destination)
+    shutil.rmtree(staged)
+
+
+def launch(root,plan,angle,point,index,stage_in_ram=False):
     dest=root/f'angle_{angle:02d}_{point["id"]}_{index:02d}';dest.mkdir()
-    cmd=[sys.executable,'-u','-m','experiment_scripts.research_trial','--run','--bench-qualified','--encoder-qualified','--plan',str(root/'plan.json'),'--point',point['id'],'--orientation-deg',str(angle),'--output',str(dest)]
+    output = dest
+    if stage_in_ram:
+        output = Path(tempfile.mkdtemp(prefix='microg-trial-',dir='/dev/shm'))
+        recording = dict(plan_sha256=digest(plan),storage='tmpfs-trial-archive-v1')
+        locator = dict(recording=recording, recording_config_sha256=digest(recording), temporary_directory=str(output))
+        with (dest/'recording_storage.json').open('x') as file:
+            json.dump(locator,file,indent=2)
+            file.flush()
+            os.fsync(file.fileno())
+        sync_directory(dest)
+        sync_directory(root)
+    cmd=[sys.executable,'-u','-m','experiment_scripts.research_trial','--run','--bench-qualified','--encoder-qualified','--plan',str(root/'plan.json'),'--point',point['id'],'--orientation-deg',str(angle),'--output',str(output)]
     with (dest/'console.log').open('w') as log:
         child=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True,text=True,bufsize=1,errors='replace')
         try:
@@ -230,7 +283,10 @@ def launch(root,plan,angle,point,index):
                 try: child.wait(timeout=10)
                 except subprocess.TimeoutExpired: print('Child still running; maintain independent stop.',file=sys.stderr)
             raise
-        finally: child.stdout.close()
+        finally:
+            child.stdout.close()
+            if stage_in_ram and child.poll() is not None:
+                archive_staged_trial(output,dest)
     dirs=list(dest.glob('combined_commissioning_*'))
     if code or len(dirs)!=1: raise RuntimeError(f'Trial failed ({code}); see {dest}/console.log. No retry.')
     return summarize_trial(dirs[0],plan,angle,point)
@@ -270,6 +326,8 @@ def run_campaign(root,plan,rows,attempts,launcher=launch,ask=input,sleep=time.sl
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path);p.add_argument('--resume',type=Path);p.add_argument('--existing',type=Path,nargs='+',default=[],help='Import completed research pilot trials matching the identical plan');p.add_argument('--run',action='store_true');p.add_argument('--pilot',action='store_true',help='First orientation only, one of each point, operator confirmation before every point');p.add_argument('--output',type=Path,default=Path('results'));p.add_argument('--analyze-existing',type=Path,nargs='+',help='Offline-only list of complete trial directories (including legacy Campaign A)')
     p.add_argument('--defer-point',action='append',default=[],help='Leave a named point outstanding in this session; does not change the plan, bypass faults, or retry. Repeat for multiple points.')
+    p.add_argument('--stage-trial-in-ram', action='store_true',
+                   help='Record the active trial in /dev/shm; after child exit verify and sync all files to the output disk before continuing.')
     a=p.parse_args();rows=[];attempts=[]
     if a.analyze_existing:
         if a.run or a.resume or a.plan or a.existing or a.pilot or a.defer_point:p.error('Offline analysis is a separate mode')
@@ -316,7 +374,8 @@ def main():
     root=a.output/('research_campaign_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid4().hex[:8]);root.mkdir(parents=True)
     (root/'plan.json').write_text(json.dumps(plan,indent=2)+'\n');print('Campaign directory:',root,flush=True)
     if a.analyze_existing:save(root,plan,rows,attempts,'offline_complete');return 0
-    try:run_campaign(root,plan,rows,attempts,pilot=a.pilot,defer_points=a.defer_point)
+    try:run_campaign(root,plan,rows,attempts,launcher=partial(launch,stage_in_ram=True) if a.stage_trial_in_ram else launch,
+                     pilot=a.pilot,defer_points=a.defer_point)
     except (Exception,KeyboardInterrupt) as e:print(f'Stopped: {e}. Independent stop and review; no automatic retry.',file=sys.stderr);return 1
     remaining=len(schedule(plan,rows))
     print(('Pilot complete' if a.pilot else 'Session complete; '+str(remaining)+' trials still outstanding' if remaining else 'Campaign complete')+':',root/'orientation_summary.csv');return 0

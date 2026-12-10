@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-10T04:46:10.558428+00:00",
+  "port": "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00",
+  "request": "8095",
+  "response": "",
+  "start_ns": 1700357663324,
+  "end_ns": 1701358976195,
+  "crc_ok": false,
+  "payload_hex": null
+}

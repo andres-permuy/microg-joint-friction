@@ -1,5 +1,6 @@
 """Offline guards and lifecycle for expanded duty/speed; not a physical model."""
 import json
+import gc
 from pathlib import Path
 import tempfile
 import unittest
@@ -19,6 +20,161 @@ def wide_fixture():
     return p
 
 class WideSpeedTests(unittest.TestCase):
+    def test_staged_fault_is_archived_before_return(self):
+        import hashlib
+        import io
+        from experiment_scripts import research_campaign as campaign
+        class StoppedChild:
+            def __init__(self, cmd, **kwargs):
+                self.stdout = io.StringIO('FAULT: mock\n')
+                path = Path(cmd[cmd.index('--output')+1])/'combined_commissioning_mock'
+                path.mkdir()
+                (path/'events.jsonl').write_bytes(b'fault evidence\n')
+            def wait(self):
+                return 1
+            def poll(self):
+                return 1
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            spool = root/'ram'
+            spool.mkdir()
+            with patch.object(campaign.subprocess, 'Popen', StoppedChild), patch.object(campaign.tempfile, 'mkdtemp', return_value=str(spool)):
+                with self.assertRaisesRegex(RuntimeError, 'No retry'):
+                    campaign.launch(root,wide_fixture(),0,{'id':'test'},1,stage_in_ram=True)
+            dest = root/'angle_00_test_01'
+            name = 'combined_commissioning_mock/events.jsonl'
+            raw = (dest/name).read_bytes()
+            self.assertEqual(raw,b'fault evidence\n')
+            self.assertEqual(json.loads((dest/'archive_sha256.json').read_text())[name],hashlib.sha256(raw).hexdigest())
+            self.assertFalse(spool.exists())
+            self.assertEqual(json.loads((dest/'recording_storage.json').read_text())['temporary_directory'],str(spool))
+
+    def test_staged_archive_failure_preserves_ram_copy(self):
+        from experiment_scripts.research_campaign import archive_staged_trial
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            spool, destination = root/'ram',root/'disk'
+            spool.mkdir()
+            destination.mkdir()
+            for path, value in ((spool,b'new'), (destination,b'old')):
+                (path/'events.jsonl').write_bytes(value)
+            with self.assertRaises(FileExistsError):
+                archive_staged_trial(spool,destination)
+            self.assertEqual((spool/'events.jsonl').read_bytes(),b'new')
+            self.assertEqual((destination/'events.jsonl').read_bytes(),b'old')
+
+    def test_slow_intent_journal_prevents_stale_drive(self):
+        clock = motor.FakeClock()
+        class SlowJournal(motor.MemoryJournal):
+            def log(self, kind, **data):
+                super().log(kind, **data)
+                if kind == 'command_intent' and data['raw']:
+                    clock.sleep(.06)
+        p = wide_fixture()
+        rc = motor.FakeController(clock, 'normal')
+        run = ResearchRun(rc, SlowJournal(), FakeTeensy(clock, rc), configs(), orientation=0,
+                          target=1600, duty_percent=60, clock=clock, sleep=clock.sleep,
+                          plan=p, point=p['points'][0])
+        result = run.execute(True)
+        self.assertIn('Stale telemetry after logging nonzero intent', result['reason'])
+        self.assertTrue(result['fault_zero_ack'])
+        self.assertEqual(rc.writes, [0])
+
+    def test_bounded_gc_policy_restores_on_exception(self):
+        from experiment_scripts.friction_experiment import ExperimentRun
+        plan = dict(wide_fixture(), profile='release-rate-1', release_accel_raw_s=32768,
+                    supply_description='offline fixture', capture_timing_policy='defer-cyclic-gc-v1')
+        with self.assertRaises(ValueError):
+            validate_plan(dict(plan, capture_timing_policy='unknown'))
+        clock = motor.FakeClock()
+        rc = motor.FakeController(clock, 'normal')
+        run = ResearchRun(rc, motor.MemoryJournal(), FakeTeensy(clock, rc), configs(), orientation=0,
+                          target=1600, duty_percent=60, clock=clock, sleep=clock.sleep,
+                          plan=plan, point=plan['points'][0])
+        enabled = gc.isenabled()
+        try:
+            for before in (True, False):
+                (gc.enable if before else gc.disable)()
+                def interrupted(live):
+                    self.assertFalse(gc.isenabled())
+                    raise OSError('simulated interruption')
+                with patch.object(ExperimentRun, 'execute', side_effect=interrupted):
+                    with self.assertRaises(OSError):
+                        run.execute(True)
+                self.assertEqual(gc.isenabled(), before)
+        finally:
+            (gc.enable if enabled else gc.disable)()
+
+    def test_per_point_speed_cutoff(self):
+        p = dict(wide_fixture(), profile='release-rate-1', release_accel_raw_s=32768,
+                 supply_description='offline fixture')
+        point = p['points'][0]
+        for invalid in (None, 1700, 2001):
+            point['max_speed_rpm'] = invalid
+            with self.assertRaises(ValueError):
+                validate_plan(p, live=True)
+        point['max_speed_rpm'] = 1800
+        clock = motor.FakeClock()
+        rc = motor.FakeController(clock, 'normal')
+        run = ResearchRun(rc, motor.MemoryJournal(), FakeTeensy(clock, rc), configs(),
+                          orientation=0, target=1600, duty_percent=60, clock=clock,
+                          sleep=clock.sleep, plan=p, point=point)
+        self.assertEqual(run.speed_limit_rpm, 1800)
+
+    def test_release_rate_plan_is_separate_and_unqualified(self):
+        plan = load_plan('experiment_scripts/plans/release_rate_pilot_candidate.json')
+        self.assertEqual(len(schedule(plan, [])), 1)
+        with self.assertRaises(ValueError):
+            validate_plan(plan, live=True)
+        for rate in (None, True, 0, -1, 1.5, 655360):
+            with self.subTest(rate=rate), self.assertRaises(ValueError):
+                validate_plan(dict(plan, release_accel_raw_s=rate))
+        with self.assertRaises(ValueError):
+            validate_plan(dict(plan, profile='wide-speed-1'))
+
+    def test_release_rate_zero_refresh_and_failure_latch(self):
+        class ReleaseController(motor.FakeController):
+            def GetDefaultAccels(self, address):
+                return (True, 6553, 6553, 655360, 655360)
+
+            def DutyAccelM1(self, address, accel, duty):
+                self.release_packets.append((address, accel, duty))
+                if self.scenario == 'release_nack':
+                    return False
+                return super().DutyM1(address, duty)
+
+            def ReadCurrents(self, address):
+                if self.scenario == 'release_current' and self.release_packets:
+                    return (True, -182, 0)
+                return super().__getattr__('ReadCurrents')(address)
+
+        plan = dict(wide_fixture(), profile='release-rate-1', release_accel_raw_s=32768,
+                    supply_description='offline fixture')
+        plan['capture_timing_policy'] = 'defer-cyclic-gc-v1'
+        for scenario in ('normal', 'release_nack', 'release_current'):
+            with self.subTest(scenario=scenario):
+                clock = motor.FakeClock()
+                rc = ReleaseController(clock, scenario)
+                rc.release_packets = []
+                run = ResearchRun(rc, motor.MemoryJournal(), FakeTeensy(clock, rc), configs(),
+                                  orientation=0, target=1600, duty_percent=60, clock=clock,
+                                  sleep=clock.sleep, plan=plan, point=plan['points'][0])
+                result = run.execute(True)
+                self.assertEqual(result['gc_enabled_after_capture'], result['gc_enabled_before_capture'])
+                self.assertEqual(result['capture_timing_policy'], plan['capture_timing_policy'])
+                self.assertTrue(rc.release_packets)
+                self.assertEqual(set(rc.release_packets), {(128, 32768, 0)})
+                self.assertTrue(all(duty == 0 for duty in rc.writes[rc.writes.index(0):]))
+                if scenario == 'normal':
+                    self.assertGreater(len(rc.release_packets), 1)
+                    self.assertTrue(result['final_idle_verified'])
+                else:
+                    self.assertEqual(len(rc.release_packets), 1)
+                    self.assertTrue(result['fault_zero_ack'])
+                    self.assertFalse(result['final_idle_verified'])
+                    reason = 'command failed' if scenario == 'release_nack' else '-1.82 A'
+                    self.assertIn(reason, result['reason'])
+
     def test_candidate_plan_is_not_live(self):
         p=load_plan(Path('experiment_scripts/plans/research_wide_speed.json'))
         self.assertEqual(len(schedule(p,[])),48)

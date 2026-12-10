@@ -1,0 +1,18 @@
+{
+  "source": "results/matched24_timed_20261210/research_campaign_20261210T052157Z_6407c26c/angle_60_release1000_01/combined_commissioning_20261210T052848Z_30eba67e/events.jsonl",
+  "mode": "deferred",
+  "replayed_events": 47370,
+  "retained_records": 11562,
+  "max_event_processing_ns": 929034,
+  "worst_event": "start",
+  "slowest_journal_event": {
+    "kind": "start",
+    "start_ns": 4497683621570,
+    "elapsed_ns": 492813,
+    "encode_ns": 420295,
+    "write_ns": 72518
+  },
+  "collections": 0,
+  "longest_collection_ns": 0,
+  "peak_rss_kib": 91776
+}

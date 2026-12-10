@@ -1,0 +1,36 @@
+{
+  "schema": "research-matrix-1",
+  "profile": "release-rate-1",
+  "supply_description": "Operator reports a fixed 20 V rectangular bench adapter replacing the battery ahead of the boost stage. Output/current-limit rating unknown. Stationary upstream draw reported 0.33 A. Branch switch opens B+ and retains common B−. S5 controls the load-side dump resistor.",
+  "release_accel_raw_s": 32768,
+  "thermistor_attachment": "Thermal paste at motor surface; not a calibrated winding temperature",
+  "orientations": [
+    0
+  ],
+  "seed": 20261210,
+  "pause_s": 2,
+  "envelope": {
+    "qualified_by": "Andres (bench operator, one trial only)",
+    "qualification_reference": "Session confirmation on December 9 EST: “Confirmed; I authorize one 3% pilot”. Guard, 0° latch, independent positive motor branch switch and personal READY confirmed. No higher point, repeat or subsequent group authorized.",
+    "max_speed_rpm": 220,
+    "max_duty_percent": 3,
+    "max_drive_s": 8,
+    "max_surface_temp_c": 40,
+    "min_reported_current_a": -1.78,
+    "current_limit_reference": "Retained signed host cutoff −1.78/+1.78 A from Campaign B and C; installed command 135 reply [1,178,199]. Second field semantics unresolved. No added current allowance. Operator authorization is for this one pilot only.",
+    "min_pwm_ramp_up_pp_s": 20,
+    "min_pwm_ramp_down_pp_s": 20,
+    "max_release_observation_s": 120,
+    "ramp_reference": "Installed command 81 M1 defaults 6553/6553 raw per second. Campaign C observed about 20 percentage points/s. Command 52 requests 32768 raw/s during release only. Achieved release slope is under test."
+  },
+  "points": [
+    {
+      "id": "release3",
+      "mode": "plateau",
+      "duty_percent": 3,
+      "target_rpm": 120,
+      "drive_s": 8,
+      "trials": 1
+    }
+  ]
+}

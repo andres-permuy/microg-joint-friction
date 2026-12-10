@@ -1,0 +1,36 @@
+{
+  "schema": "research-matrix-1",
+  "profile": "release-rate-1",
+  "supply_description": "Adjustable Kungber bench supply at 20 V upstream of boost, current control reported at maximum, numerical limit and sink capability unknown. S5 controls the 10 ohm dump resistor. Record independent controller-side peak measurement.",
+  "release_accel_raw_s": 32768,
+  "thermistor_attachment": "Thermal paste at motor surface; not a calibrated winding temperature",
+  "orientations": [
+    0
+  ],
+  "seed": 20261210,
+  "pause_s": 2,
+  "envelope": {
+    "qualified_by": "",
+    "qualification_reference": "",
+    "max_speed_rpm": 750,
+    "max_duty_percent": 10,
+    "max_drive_s": 15,
+    "max_surface_temp_c": 40,
+    "min_reported_current_a": -1.78,
+    "current_limit_reference": "",
+    "min_pwm_ramp_up_pp_s": 20,
+    "min_pwm_ramp_down_pp_s": 20,
+    "max_release_observation_s": 120,
+    "ramp_reference": ""
+  },
+  "points": [
+    {
+      "id": "release500",
+      "mode": "plateau",
+      "duty_percent": 10,
+      "target_rpm": 650,
+      "drive_s": 15,
+      "trials": 1
+    }
+  ]
+}

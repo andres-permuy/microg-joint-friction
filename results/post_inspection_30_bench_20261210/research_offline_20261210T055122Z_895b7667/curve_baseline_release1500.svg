@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="470" viewBox="0 0 820 470">
+<rect width="820" height="470" fill="white"/>
+<text x="80" y="28" font-size="18" font-family="sans-serif">release1500: conditional retarding torque</text>
+<text x="80" y="48" font-size="12" font-family="sans-serif">Baseline fits; shaded sample SD; common measured domain only</text>
+<path d="M80 390.00 H730" stroke="#ddd"/>
+<text x="72" y="394.00" text-anchor="end" font-size="12">0.00</text>
+<text x="80.00" y="409" text-anchor="middle" font-size="12">5.8</text>
+<path d="M80 326.00 H730" stroke="#ddd"/>
+<text x="72" y="330.00" text-anchor="end" font-size="12">0.61</text>
+<text x="210.00" y="409" text-anchor="middle" font-size="12">202.6</text>
+<path d="M80 262.00 H730" stroke="#ddd"/>
+<text x="72" y="266.00" text-anchor="end" font-size="12">1.22</text>
+<text x="340.00" y="409" text-anchor="middle" font-size="12">399.3</text>
+<path d="M80 198.00 H730" stroke="#ddd"/>
+<text x="72" y="202.00" text-anchor="end" font-size="12">1.83</text>
+<text x="470.00" y="409" text-anchor="middle" font-size="12">596.1</text>
+<path d="M80 134.00 H730" stroke="#ddd"/>
+<text x="72" y="138.00" text-anchor="end" font-size="12">2.44</text>
+<text x="600.00" y="409" text-anchor="middle" font-size="12">792.8</text>
+<path d="M80 70.00 H730" stroke="#ddd"/>
+<text x="72" y="74.00" text-anchor="end" font-size="12">3.05</text>
+<text x="730.00" y="409" text-anchor="middle" font-size="12">989.5</text>
+<polyline points="80.00,147.23 86.50,146.46 93.00,145.69 99.50,144.92 106.00,144.14 112.50,143.37 119.00,142.60 125.50,141.83 132.00,141.05 138.50,140.28 145.00,139.51 151.50,138.74 158.00,137.97 164.50,137.19 171.00,136.42 177.50,135.65 184.00,134.88 190.50,134.10 197.00,133.33 203.50,132.56 210.00,131.79 216.50,131.01 223.00,130.24 229.50,129.47 236.00,128.70 242.50,127.92 249.00,127.15 255.50,126.38 262.00,125.61 268.50,124.84 275.00,124.06 281.50,123.29 288.00,122.52 294.50,121.75 301.00,120.97 307.50,120.20 314.00,119.43 320.50,118.66 327.00,117.88 333.50,117.11 340.00,116.34 346.50,115.57 353.00,114.80 359.50,114.02 366.00,113.25 372.50,112.48 379.00,111.71 385.50,110.93 392.00,110.16 398.50,109.39 405.00,108.62 411.50,107.84 418.00,107.07 424.50,106.30 431.00,105.53 437.50,104.75 444.00,103.98 450.50,103.21 457.00,102.44 463.50,101.67 470.00,100.89 476.50,100.12 483.00,99.35 489.50,98.58 496.00,97.80 502.50,97.03 509.00,96.26 515.50,95.49 522.00,94.71 528.50,93.94 535.00,93.17 541.50,92.40 548.00,91.63 554.50,90.85 561.00,90.08 567.50,89.31 574.00,88.54 580.50,87.76 587.00,86.99 593.50,86.22 600.00,85.45 606.50,84.67 613.00,83.90 619.50,83.13 626.00,82.36 632.50,81.58 639.00,80.81 645.50,80.04 652.00,79.27 658.50,78.50 665.00,77.72 671.50,76.95 678.00,76.18 684.50,75.41 691.00,74.63 697.50,73.86 704.00,73.09 710.50,72.32 717.00,71.54 723.50,70.77 730.00,70.00" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<text x="750" y="90.0" fill="#2563eb" font-size="13">0°</text>
+<path d="M80 70 V390 H730" fill="none" stroke="#333"/>
+<text x="405" y="440" text-anchor="middle" font-size="14">Speed (RPM)</text>
+<text transform="translate(19 230) rotate(-90)" text-anchor="middle" font-size="14">Conditional torque (mNm)</text>
+</svg>
