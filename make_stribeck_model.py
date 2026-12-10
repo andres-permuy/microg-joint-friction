@@ -126,6 +126,9 @@ def read_coasts(data_dir, mode, selected):
                 index = commands.index(first_command)
                 row["prior_command_percent"] = steps[index-1] if index else 0.
                 row["onset_command_percent"] = steps[index]
+                confirmed = window["event"]["confirmed"]
+                row["confirmation_pwm_percent"] = 100 * confirmed["reported_pwm"] / 32767
+                row["confirmation_delay_s"] = confirmed["encoder_time_s"] - window["event"]["first"]["encoder_time_s"]
             if raw_hash in seen:
                 row["reason"] = "Duplicate combined recording"
                 continue
@@ -368,13 +371,17 @@ def render(report, observations, path):
                 x = angle + (i-(len(group)-1)/2)*min(2,10/len(group))
                 level = event["applied_pwm_percent"] if event else entry["peak_applied_pwm_percent"]
                 is_pilot = "step_percent" in entry["protocol"]
+                if event:
+                    confirmed = row["confirmation_pwm_percent"]
+                    ax.vlines(x,level,confirmed,color=ORANGE if is_pilot else BLUE,lw=1.5)
+                    ax.plot(x,confirmed,marker="_",ms=9,color=ORANGE if is_pilot else BLUE)
                 ax.scatter(x,level,marker=("s" if is_pilot else "o") if event else "^",
                            facecolor="white" if is_pilot else BLUE, edgecolor=ORANGE if is_pilot else BLUE,s=32)
         ax.set(xlim=(-10,100),ylim=(0,1.15*max(r["onset"]["peak_applied_pwm_percent"] for r in onset_rows)+.015),xticks=list(ANGLES),xlabel="Fixture angle (°)",ylabel="Applied PWM (%)")
         ax.grid(axis="y",alpha=.22)
         fig.text(.68,.235,"Circle   Fine ramp, detected onset\nSquare   Coarse pilot, detected onset\nTriangle   No confirmed onset at cap",
                  va="top",fontsize=9,linespacing=1.6)
-        fig.text(.68,.179,"One marker per ramp. Each schedule is\nrecorded with its raw PWM and counts.",
+        fig.text(.68,.179,"Bar ends at the PWM sampled at confirmation.\nAn overlapping bar indicates the same PWM.",
                  va="top",fontsize=9)
     caption = (f"Torque uses provisional total inertia J = {inertia:.7g} kg·m²." if inertia is not None
                else "The recorded calibration supplies no total inertia.")
