@@ -23,6 +23,7 @@ This repository runs the Pittman motor and flywheel experiment from a Raspberry 
 - [Teensy Firmware Setup](#teensy-firmware-setup)
 - [Performing the Experiment](#performing-the-experiment)
 - [Recordings and Replay](#recordings-and-replay)
+- [Final Stribeck Figure](#final-stribeck-figure)
 - [Troubleshooting](#troubleshooting)
 
 ---
@@ -169,6 +170,23 @@ python run_parabola.py --slot 1 --replay recordings/ground/pass_01/capture
 ```
 
 New recordings use their captured phase times. Historical ground trials use a simulated 20 s window from the first preflight sample. The IMU measures specific force at the fixture, including vibration. The coast measures net retardation. Isolating mechanical friction or reporting absolute breakaway torque or peak transient bus voltage requires additional evidence. The earlier matched ground campaign and cross-trial validation are maintained on [stribeck_testing](https://github.com/andres-permuy/microg-joint-friction/tree/stribeck_testing).
+
+## Final Stribeck Figure
+
+After the last pass, run the offline analysis from the checkout root. Install the analysis packages once on the computer that will make the figure.
+
+```bash
+.venv/bin/python -m pip install -r requirements-analysis.txt
+.venv/bin/python make_stribeck_model.py --mode ground
+```
+
+For flight data, use `--mode reduced-g`. The script reads every published pass in the selected environment and verifies its checksums. Each eligible release, including a backup, contributes equal weight within its fixture angle. To select a single collection, add `--series recordings/SERIES_NAME`. This also includes nested attempts. A faulted or duplicate recording is listed with its exclusion reason.
+
+Open **Stribeck_Model.svg** in `model_results/ground/` or `model_results/reduced-g/`. The companion **Stribeck_Model.json** lists the input digests, coefficients in angular units, fit flags and errors for each held-out release. A series selection gets its own subfolder. The script prints both output paths. [Ground figure](model_results/ground/Stribeck_Model.svg) · [Ground coefficients and validation](model_results/ground/Stribeck_Model.json)
+
+The four panels plot conditional net retarding torque against forward shaft speed on shared axes. The small signed diagram shows the idealized friction law. For each release, the fit uses encoder position and the local speed from the existing, screened coast window. It integrates the moving loss law twice on the recorded timestamps and estimates an initial position and velocity separately for each release. Each angle gets one set of shared coefficients. The dashed line fits Coulomb and viscous loss alone. Both laws use the same positions. The Stribeck excess can reach zero.
+
+The circles summarize the encoder data. Within each of 20 equal-width speed bins, each release contributes its median local deceleration. The circle is the mean of those medians, and the whisker spans them. The held-out check refits the other releases and predicts each omitted release's binned loss at its measured speeds. Read the error comparison alongside the curves. The transition-coverage flag checks whether the shared speed band reaches from 0.7 to 1.5 times the fitted transition speed. A repeatable dip needs support across releases and measurements on both sides of the transition. Static breakaway, reverse motion and the mechanical share of the measured net torque require separate measurements.
 
 ## Troubleshooting
 

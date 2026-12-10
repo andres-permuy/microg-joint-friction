@@ -6,6 +6,10 @@ Open **model.svg** to see the measured encoder trajectory, residuals and loss ve
 
 The full combined sensor CSV, capture manifest, window bounds and SHA-256 checksums accompany each result. Eligible fits also include `positions.csv`, `derivatives.csv` and `curve.csv`. The source recorder retains its complete transaction journal under the selected recordings directory. Faulted or ineligible attempts receive a status record; plots require an eligible fit.
 
+## Final ground figure
+
+The pooled figure includes all 14 eligible ground releases, including the earlier 0° rehearsal and backup 13. Fourteen distinct input recordings contribute across 0° (4), 30° (3), 60° (4) and 90° (3). Each chart compares two fits to the same encoder positions. Over the shared measured speed bands, the nonlinear fit reduced mean held-out loss error only at 0°. The 90° nonlinear fit reached the zero bound on its Coulomb term. The JSON contains the fold-level scores and parameter flags. [Stribeck model](ground/Stribeck_Model.svg) · [Fit report](ground/Stribeck_Model.json) · [How to regenerate](../README.md#final-stribeck-figure)
+
 ## Ground verification
 
 On December 10, 2026 the rig completed three nominal 500 RPM ground releases at each latch. Backup 13 repeated pass 12 at 60°. Measured plateaus ranged from 481.4 to 495.6 RPM. Every pass verified standstill within its 20 s window, 13.82–16.46 s after START. The stationary IMU check matched every selected latch within 2°. Per-pass median motor-surface temperatures ranged from 28.61 to 28.79 °C. Temperature is recorded as an experimental condition. These rehearsals did not vary it independently.
