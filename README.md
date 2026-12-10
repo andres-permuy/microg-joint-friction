@@ -4,7 +4,7 @@
 >
 > Install and check the software with the wheel stationary. Each powered pass requires an operator at the guarded fixture with the independent motor-branch switch within reach. Use that switch if drive must be interrupted independently of the Pi.
 
-This repository runs the Pittman motor and flywheel experiment from a Raspberry Pi. Each primary pass spins the wheel to a measured plateau near 500 RPM, releases it and records the coast and standstill. One entry script selects the pass, fixture angle and operating mode.
+This repository runs the Pittman motor and flywheel experiment from a Raspberry Pi. Each primary pass spins the wheel to a measured plateau near 500 RPM, releases it and records the coast and standstill. One entry script selects the pass, fixture angle and operating mode. For a new Pi, start with [Installation and Setup](#installation-and-setup).
 
 | Component | Role |
 |---|---|
@@ -36,10 +36,10 @@ microg-parabola/
 ├── acquisition/              # Device checks, capture, release and window review
 ├── src/                      # Hardware interfaces and sensor conversion
 ├── config/                   # Hardware readbacks, calibration and the 500 RPM profile
-├── setup_roboclaw.sh         # Installs and checks the experiment runtime
+├── setup_roboclaw.sh         # Installs BasicMicro, Python dependencies and USB access
 ├── setup_platformio.sh       # Builds the Teensy firmware
 ├── requirements.txt          # Pinned Python runtime
-├── requirements-firmware.txt # Optional firmware build dependencies
+├── requirements-firmware.txt # Pinned PlatformIO build dependencies
 ├── teensy_motor_testing/     # PlatformIO project and Teensy firmware source
 └── tests/                    # Hardware-free pass and fault tests
 ```
@@ -57,30 +57,49 @@ The expected persistent RoboClaw settings and fixture reference are tracked in [
 
 ## Installation and Setup
 
-### Clone on the Pi
+### 1. Install Git and clone the branch
 
-Log in to the Pi, for example with `ssh microg-pi`. Run the following in the directory where you want the checkout.
+Start in a terminal on the Pi, logged in as your normal user. On the team's bench network you can also connect with `ssh stribeck@192.168.8.10`. On a fresh Ubuntu 24.04 installation, install Git and HTTPS certificates first.
 
 ```bash
-git clone --single-branch --branch parabola-experiments git@github.com:andres-permuy/microg-joint-friction.git microg-parabola
+sudo apt-get update
+sudo apt-get install -y git ca-certificates
+cd ~
+git clone --single-branch --branch parabola-experiments https://github.com/andres-permuy/microg-joint-friction.git microg-parabola
 cd microg-parabola
-./setup_roboclaw.sh
 ```
 
-The clone command uses an SSH key with repository access. For HTTPS, use `https://github.com/andres-permuy/microg-joint-friction.git` as the clone URL. After this branch is merged into the default branch, omit `--branch parabola-experiments` to clone the default. On a new Ubuntu installation that lacks Git, run `sudo apt-get update` and `sudo apt-get install git` first. For an existing checkout of this branch, start with `./setup_roboclaw.sh` in its root.
+The HTTPS clone works without a GitHub SSH key. If you already have this branch checked out, open its root and continue with step 2. After the branch merges into the default branch, omit `--branch parabola-experiments` from the clone command.
 
-Setup creates `.venv/` **inside this clone**, installs BasicMicro 2.0.10, pySerial 3.5 and PyYAML 6.0.3, checks the SDK methods and configuration, and runs the offline test suite. Look for `Runtime and offline checks passed.` If setup adds your account to `dialout`, log out of the Pi and start a new login before opening either USB port.
+### 2. Run both setup scripts
 
-### Check the environment
+From the checkout root, run the following block once. Use your normal login and enter your sudo password if the installers request it.
 
-In each new terminal, run these commands from the checkout root.
+```bash
+./setup_roboclaw.sh && ./setup_platformio.sh
+```
+
+| Installer | What it installs and verifies |
+|---|---|
+| [setup_roboclaw.sh](setup_roboclaw.sh) | Installs the Ubuntu USB and Python prerequisites, sets up `dialout` access and creates `.venv/` in this clone. It runs `.venv/bin/python -m pip install -r requirements.txt` to install the BasicMicro 2.0.10 RoboClaw SDK, pySerial 3.5 and PyYAML 6.0.3. It then checks the SDK methods and runs the offline tests. [Runtime requirements](requirements.txt) |
+| [setup_platformio.sh](setup_platformio.sh) | Rechecks the runtime, installs PlatformIO Core 6.2.0 in the same environment, downloads the pinned Teensy toolchain, builds `firmware.hex` and installs the Linux USB rules if needed. Its requirements file includes `requirements.txt`. [Firmware requirements](requirements-firmware.txt) |
+
+Look for `Runtime and offline checks passed.` followed by a successful Teensy build. Building the image leaves the connected Teensy's existing firmware in place. If setup added your user to `dialout`, log out and reconnect before the USB checks. Reconnect the Teensy USB cable if the installer reports new USB rules.
+
+The earlier testing-branch installer ran `motor_velocity_trial_v8_1.py --self-test`, which imported `motor_velocity_trial_v5.py`. Those files are preserved with the [legacy bench tools](https://github.com/andres-permuy/microg-joint-friction/tree/26887be684330b09af44e5320928fae3bb487f18/legacy_code/roboclaw-motor-testing). This branch imports the SDK from its own `.venv/` and uses the tests shipped in this checkout.
+
+### 3. Activate and verify the installation
+
+From the checkout root in each new terminal, activate the environment. For the fresh clone above, the path is `~/microg-parabola`.
 
 ```bash
 source .venv/bin/activate
+python -m pip show basicmicro
+python -m pip check
 python run_parabola.py --slot 1 --preview
 ```
 
-The preview should show pass 01, the 0° latch and a nominal 500 RPM release. To repeat just the software checks, run `./setup_roboclaw.sh --check-only`.
+Expect `Version: 2.0.10`, a package location under this clone's `.venv/`, and a preview of pass 01 at the 0° latch. Continue with the USB check below. To repeat the software checks later, run `./setup_roboclaw.sh --check-only`.
 
 ## USB and Sensor Checks
 
@@ -93,19 +112,13 @@ python -m acquisition.check_devices
 
 Expect one `usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00` and one Teensyduino USB Serial device. The check reads five Teensy samples and the RoboClaw's persistent configuration. It prints the IMU specific-force magnitude, A0 count, surface temperature and firmware match, then `USB setup check passed.` It leaves controller warning history intact. With only the sensor branch available, use `python -m acquisition.check_devices --teensy-only`.
 
-A working sensor protocol returns `PONG`, `TEENSY_OK`, `IMU_OK` and 14 fields per sample. A board that passes this check is ready for acquisition with the runtime installation above.
+A working sensor protocol returns `PONG`, `TEENSY_OK`, `IMU_OK` and 14 fields per sample. When the combined check passes on the installed bench, continue to [Performing the Experiment](#performing-the-experiment).
 
 ## Teensy Firmware Setup
 
-Use this section for a replacement Teensy or to rebuild the tracked sensor firmware. The PlatformIO installer also sets up the runtime, so it can run directly in a fresh clone.
+Use this step for a replacement Teensy or to install a reviewed firmware change. The first-time setup already built `teensy_motor_testing/.pio/build/teensy40/firmware.hex`. After editing the firmware, rebuild it with `./setup_platformio.sh`.
 
-```bash
-./setup_platformio.sh
-```
-
-This installs PlatformIO Core 6.2.0, builds the pinned `teensy40` environment and installs the Core's Linux USB rules if needed. The firmware image is `teensy_motor_testing/.pio/build/teensy40/firmware.hex`. Building leaves the connected board's firmware intact.
-
-**To program the board**, first confirm physical standstill, isolate the motor branch with its independent switch, and identify the intended Teensy. The upload replaces the application on that board. Reconnect its USB cable if setup installed new rules. Upload the image and check the sensor protocol.
+**To program the board**, first confirm physical standstill, isolate the motor branch with its independent switch, and identify the intended Teensy. The upload replaces the application on that board. Upload the image and check the sensor protocol.
 
 ```bash
 .venv/bin/pio run -d teensy_motor_testing -e teensy40 -t upload
