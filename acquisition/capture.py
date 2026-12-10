@@ -16,6 +16,7 @@ from acquisition.window import Window, WindowRun
 from src.teensy_interface import TeensyInterface
 
 
+DEVICE_LOCK = '\0microg-parabola-acquisition'
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -55,7 +56,7 @@ def capture(slot, primary, angle, output, max_g, operator):
     except (OSError, subprocess.CalledProcessError):
         revision = None
     with socket.socket(socket.AF_UNIX) as owner:
-        owner.bind('\0microg-parabola-acquisition')  # Pi-wide single owner for this launcher.
+        owner.bind(DEVICE_LOCK)  # Pi-wide single owner for this launcher.
         dest.mkdir()  # Reserve once, also after an interrupted pass.
         tmp = Path(tempfile.mkdtemp(prefix='microg-pass-', dir='/dev/shm'))
         write_record(dest / 'attempt.json', dict(slot=slot, primary=primary, angle_deg=angle,
