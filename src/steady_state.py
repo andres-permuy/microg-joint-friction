@@ -178,3 +178,14 @@ class EncoderPlateauSpeed:
         if span < self.WINDOW_S:
             return None
         return 60 * (count - c0) / (self.cpr * span)
+
+
+class WideEncoderPlateauSpeed(EncoderPlateauSpeed):
+    """One-second encoder displacement for wide-speed scientific plateaus.
+
+    Same gap policy and independent hard overspeed guards as the short-window
+    estimator. The longer averaging interval reduces asynchronous count-update
+    noise; it does not redefine instantaneous speed or physical safety limits.
+    """
+    WINDOW_S = 1.0
+    POLICY = "encoder-displacement-1000ms-v1"

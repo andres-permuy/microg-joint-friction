@@ -1,0 +1,28 @@
+{
+  "schema": "research-matrix-1",
+  "profile": "wide-speed-1",
+  "thermistor_attachment": "Thermal paste at motor surface; not a calibrated winding temperature",
+  "orientations": [0, 90, 30, 60],
+  "seed": 20261210,
+  "pause_s": 2,
+  "envelope": {
+    "qualified_by": "",
+    "qualification_reference": "",
+    "max_speed_rpm": null,
+    "max_duty_percent": null,
+    "max_drive_s": null,
+    "max_surface_temp_c": null,
+    "min_reported_current_a": -1.78,
+    "current_limit_reference": "",
+    "min_pwm_ramp_up_pp_s": null,
+    "min_pwm_ramp_down_pp_s": null,
+    "max_release_observation_s": null,
+    "ramp_reference": ""
+  },
+  "points": [
+    {"id": "plateau500", "mode": "plateau", "duty_percent": 10, "target_rpm": 650, "drive_s": 15, "trials": 3},
+    {"id": "plateau1000", "mode": "plateau", "duty_percent": 20, "target_rpm": 1250, "drive_s": 15, "trials": 3},
+    {"id": "plateau2000", "mode": "plateau", "duty_percent": 40, "target_rpm": 2350, "drive_s": 20, "trials": 3},
+    {"id": "plateau3000", "mode": "plateau", "duty_percent": 60, "target_rpm": 3400, "drive_s": 20, "trials": 3}
+  ]
+}

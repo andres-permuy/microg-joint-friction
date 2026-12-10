@@ -1,0 +1,141 @@
+{
+  "source_outcome": "complete",
+  "passive_coast_verified": false,
+  "cpr_calibrated": false,
+  "inertia_provisional": true,
+  "accepted_scientific_trial": false,
+  "analysis_scope": "exploratory forward prefix; not a qualified friction measurement",
+  "release_audit": {
+    "outcome": "rejected",
+    "reason": "Unexpected reverse speed in forward trial",
+    "release_row_count": 702,
+    "audited_duration_s": 3.1043743369991716,
+    "first_zero_pwm_s": 0.504339635001088,
+    "coast_candidate_s": 0.6043691205013602,
+    "coast_candidate_rpm": 296.37,
+    "standstill_observed_s": null,
+    "standstill_confirmed_s": null,
+    "fresh_electrical_rows": 312,
+    "last_rpm": -14.04,
+    "last_pwm_raw": 0,
+    "first_negative_speed_rpm": -14.04,
+    "first_negative_speed_s": 3.1043743369991716,
+    "passive_coast_verified": false
+  },
+  "model": null,
+  "plateau": {
+    "state": "complete",
+    "reason": "Speed plateau criteria satisfied",
+    "mean_rpm": 479.59294715683626,
+    "sd_rpm": 1.737978210648261,
+    "slope_rpm_s": -1.371580597051248,
+    "window_span_s": 1.0043752134988608,
+    "window_samples": 101,
+    "measurement_start_s": 10364.953400411501,
+    "measurement_end_s": 10365.957775625
+  },
+  "fault_latched": false,
+  "reported_standstill_verified": true,
+  "terminal_reversal": {
+    "phase": "COAST_CANDIDATE",
+    "time_s": 16.6982348499987,
+    "frame_start_s": 10369.072848527,
+    "frame_end_s": 10369.075737023,
+    "encoder_time_s": 10369.073046036,
+    "encoder_raw": 668707,
+    "encoder_status_raw": 130,
+    "encoder_count": 668707,
+    "unwrapped_count": 668707,
+    "delta_count": -1,
+    "actual_dt_s": 0.010024199000326917,
+    "calculated_rpm": -2.9927578252408615,
+    "rolling_rpm": 5.3967943041975355,
+    "speed_raw": 468,
+    "speed_status_raw": 1,
+    "reported_rpm": -14.04,
+    "speed_time_s": 10369.073524100499,
+    "command_raw": 0,
+    "commanded_duty_percent": 0.0,
+    "reported_pwm": 0,
+    "pwm_m2": 0,
+    "pwm_time_s": 10369.073952377501,
+    "current_raw_ca": 0,
+    "current_m2_raw_ca": 0,
+    "current_A": 0.0,
+    "current_time_s": 10369.074508942,
+    "voltage_raw_dv": 242,
+    "voltage_V": 24.2,
+    "voltage_time_s": 10369.0750841445,
+    "status_raw": 50331648,
+    "status_time_s": 10369.075501486499
+  },
+  "capture_current_cutoffs_A": [
+    -1.78,
+    1.78
+  ],
+  "plateau_speed_policy": "encoder-displacement-250ms-v1",
+  "capture_complete": true,
+  "release_audit_scope": "Legacy forward-only audit: a terminal reversal can reject it without invalidating the earlier exploratory forward prefix or completed stopping record.",
+  "prefix_samples": 249,
+  "prefix_duration_s": 2.479978660998313,
+  "model_fit_deferred": true,
+  "reason": "Model fitting deferred; prefix and plateau screening complete",
+  "configuration_provenance": "captured config snapshot",
+  "source_sha256": "a3431cece87c34a3c0998501f7a81445b58e9d74a2f039536168d00f85bacae5",
+  "source_file": "combined.csv",
+  "analysis_config": {
+    "trajectory": {
+      "window_s": 0.15,
+      "min_samples": 7,
+      "max_gap_s": 0.04,
+      "min_coverage_fraction": 0.8,
+      "min_rpm": 5.0
+    },
+    "friction": {
+      "nominal_rotor_inertia_kg_m2": 7.06155e-06,
+      "min_duration_s": 0.5,
+      "min_samples": 30,
+      "min_speed_span_rpm": 10.0,
+      "max_viscous_per_s": 20.0
+    },
+    "stribeck": {
+      "min_duration_s": 1.0,
+      "min_samples": 60,
+      "min_speed_span_rpm": 20.0,
+      "max_coulomb_rad_s2": 1000.0,
+      "max_excess_rad_s2": 1000.0,
+      "min_transition_rad_s": 0.1,
+      "max_transition_rad_s": 100.0,
+      "integration_step_s": 0.005,
+      "max_iterations": 80,
+      "min_relative_rmse_improvement": 0.05
+    }
+  },
+  "calibration_config": {
+    "motor": {
+      "counts_per_revolution": null,
+      "current_offset_a": null,
+      "current_gain": null,
+      "torque_constant_nm_per_a": null,
+      "flywheel_inertia_kg_m2": 0.00022
+    },
+    "imu": {
+      "accelerometer_bias_g": null,
+      "gyroscope_bias_deg_s": [
+        -0.97290375,
+        -3.59988125,
+        -0.05994916666666667
+      ],
+      "shaft_axis_imu": null,
+      "fixture_zero_specific_force_g": [
+        0.009160065,
+        -0.009628341666666667,
+        -1.0028343066666667
+      ]
+    },
+    "thermistor": {
+      "fixed_resistance_ohm": null,
+      "temperature_offset_c": null
+    }
+  }
+}

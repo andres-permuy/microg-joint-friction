@@ -14,9 +14,23 @@ from statistics import median
 from experiment_scripts import motor_commissioning_v3 as motor
 from experiment_scripts.friction_experiment import ExperimentRun
 from experiment_scripts.combined_commissioning_v2 import main as combined_main
-from src.steady_state import SteadyStateDetector, PlateauObservation, PlateauState, EncoderPlateauSpeed
+from src.steady_state import SteadyStateDetector, PlateauObservation, PlateauState, EncoderPlateauSpeed, WideEncoderPlateauSpeed
 
 ANGLES=(0,30,60,90)
+# Software scope, NOT assembly ratings. Rated-load and no-load values from
+# Ametek_Pittman_9236S009.pdf. Explicit extended profile required.
+RATED_RPM=3980
+NO_LOAD_RPM=4820
+
+def wide_profile(plan):
+    return plan.get('profile')=='wide-speed-1'
+
+def ramp_settings(plan):
+    env=plan['envelope']
+    return (number(env['min_pwm_ramp_up_pp_s'],1,1000,'min_pwm_ramp_up_pp_s'),
+            number(env['min_pwm_ramp_down_pp_s'],1,1000,'min_pwm_ramp_down_pp_s'),
+            number(env['max_release_observation_s'],15,120,'max_release_observation_s'))
+
 
 def digest(obj):
     return hashlib.sha256(json.dumps(obj,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
@@ -45,6 +59,8 @@ def load_plan(path, live=False):
 
 def validate_plan(plan,live=False):
     if plan.get('schema')!='research-matrix-1': raise ValueError('Unsupported matrix schema')
+    if plan.get('profile') not in (None,'wide-speed-1'): raise ValueError('Unknown research profile')
+    wide=wide_profile(plan)
     angles=plan['orientations']; points=plan['points']; env=plan['envelope']
     current_floor_ca(env,live)
     if not angles or any(type(a) is not int or a not in ANGLES for a in angles) or len(set(angles))!=len(angles): raise ValueError('Invalid orientations')
@@ -54,20 +70,31 @@ def validate_plan(plan,live=False):
         key=p['id']
         if not isinstance(key,str) or not key or not key.isascii() or not all(c.isalnum() or c in '_-' for c in key) or key in ids: raise ValueError('Invalid/duplicate point ID')
         ids.add(key)
-        if p['mode'] not in ('coast','plateau') or type(p['duty_percent']) is not int or p['duty_percent'] not in (3,4,5): raise ValueError('Invalid point mode/duty')
+        if p['mode'] not in ('coast','plateau') or type(p['duty_percent']) is not int or not (3<=p['duty_percent']<=100 if wide else p['duty_percent'] in (3,4,5)): raise ValueError('Invalid point mode/duty')
         if type(p['target_rpm']) is not int: raise ValueError('Integer RPM required')
-        number(p['target_rpm'],30,280,'target RPM')
-        number(p['drive_s'],.5,12,'powered duration')
+        number(p['target_rpm'],30,RATED_RPM if wide else 280,'target RPM')
+        number(p['drive_s'],.5,60 if wide else 12,'powered duration')
         if type(p['trials']) is not int or not 1<=p['trials']<=20: raise ValueError('Trials must be 1..20')
-    number(plan['pause_s'],5,600,'pause')
+    number(plan['pause_s'],2 if wide else 5,600,'pause')
     if type(plan['seed']) is not int: raise ValueError('Integer ordering seed required')
     # Bounds are software scope only; never an assembly rating. A qualified
     # envelope is explicit even for the demonstrated operating point.
-    for key,lo,hi in [('max_speed_rpm',60,300),('max_drive_s',.5,12),('max_surface_temp_c',10,100)]:
+    for key,lo,hi in [('max_speed_rpm',60,NO_LOAD_RPM if wide else 300),('max_drive_s',.5,60 if wide else 12),('max_surface_temp_c',10,100)]:
         if env.get(key) is not None: number(env[key],lo,hi,key)
+    if wide:
+        for key,lo,hi in [('max_duty_percent',3,100),('min_pwm_ramp_up_pp_s',1,1000),('min_pwm_ramp_down_pp_s',1,1000),('max_release_observation_s',15,120)]:
+            if env.get(key) is not None: number(env[key],lo,hi,key)
     if live:
         if not all(isinstance(env.get(k),str) and env[k].strip() for k in ('qualified_by','qualification_reference')): raise ValueError('Team qualification name and evidence reference required')
         if any(env.get(k) is None for k in ('max_speed_rpm','max_drive_s','max_surface_temp_c')): raise ValueError('Complete the team-qualified speed, time and surface-temperature envelope before powered execution')
+        if wide:
+            if any(env.get(k) is None for k in ('max_duty_percent','min_pwm_ramp_up_pp_s','min_pwm_ramp_down_pp_s','max_release_observation_s')) or not isinstance(env.get('ramp_reference'),str) or not env['ramp_reference'].strip():
+                raise ValueError('Wide-speed profile requires qualified duty, measured ramp rates, release observation and ramp reference')
+            up,down,observe=ramp_settings(plan)
+            for p in points:
+                if p['duty_percent']>env['max_duty_percent']: raise ValueError('Point exceeds qualified duty: '+p['id'])
+                if p['drive_s']<=p['duty_percent']/up+.35: raise ValueError('Point drive time shorter than ramp verification: '+p['id'])
+                if observe<=p['duty_percent']/down+.5+motor.STANDSTILL_S+motor.POST_STANDSTILL_S: raise ValueError('Release observation too short for ramp and stop: '+p['id'])
         for p in points:
             if p['drive_s']>env['max_drive_s'] or p['target_rpm']>env['max_speed_rpm']-max(20,.1*env['max_speed_rpm']): raise ValueError('Point exceeds drive limit or lacks release headroom: '+p['id'])
     return plan
@@ -76,18 +103,35 @@ class ResearchRun(ExperimentRun):
     def __init__(self,*args,plan,point,**kwargs):
         validate_plan(plan,True)
         if point not in plan['points']: raise ValueError('Point not in approved matrix')
+        if wide_profile(plan): self.allowed_duty_percent=(point['duty_percent'],)
         super().__init__(*args,**kwargs)
         if self.duty_percent!=point['duty_percent'] or self.target!=point['target_rpm'] or self.orientation not in plan['orientations']: raise ValueError('Point differs from plan')
         self.plan,self.point=plan,point
         self.speed_limit_rpm=plan['envelope']['max_speed_rpm']
         self.min_current_ca=current_floor_ca(plan['envelope'],True)
         self.drive_cap=point['drive_s']
+        self.pwm_verify_s=.35
+        self.ramp_down_pp_s=None
+        if wide_profile(plan):
+            up,down,observe=ramp_settings(plan)
+            self.max_duty_percent=point['duty_percent']
+            self.pwm_verify_s=point['duty_percent']/up+.35
+            self.release_idle_deadline_s=max(motor.RELEASE_IDLE_DEADLINE_S,point['duty_percent']/down+.5)
+            self.release_observe_s=observe
+            self.ramp_down_pp_s=down
         self.temp_window=deque()
         self.detector=SteadyStateDetector(args[3]['control'] if len(args)>3 else kwargs['cfg']['control'])
         self.plateau_result=None
-        self.plateau_speed=EncoderPlateauSpeed(motor.CPR)
+        self.plateau_speed=(WideEncoderPlateauSpeed if wide_profile(plan) else EncoderPlateauSpeed)(motor.CPR)
     def frame(self,phase):
         r=super().frame(phase)
+        # A slow or stuck PWM ramp must not merely wait out the extended
+        # stopping deadline. Compare against the qualified minimum ramp slope.
+        if self.ramp_down_pp_s is not None and phase=='RELEASE' and self.release_time is not None:
+            elapsed=self.clock()-self.release_time
+            maximum=max(0,self.duty_percent-self.ramp_down_pp_s*max(0,elapsed-.25))
+            if r['reported_pwm']>motor.raw_duty(maximum)+2:
+                raise motor.Fault('applied PWM not decreasing within qualified release ramp')
         temp=self.combined[-1]['thermistor']['temperature_c']
         t=r['time_s']; self.temp_window.append((t,temp))
         while self.temp_window and self.temp_window[0][0]<t-1: self.temp_window.popleft()
@@ -105,7 +149,7 @@ class ResearchRun(ExperimentRun):
             if self.breakaway is None and r['unwrapped_count']-base>=20 and rpm>=5:
                 self.breakaway=dict(time_s=r['time_s'],command_raw=duty,reported_pwm=r['reported_pwm'],displacement_counts=r['unwrapped_count']-base,rolling_rpm=rpm)
                 self.j.log('breakaway_screen',**self.breakaway)
-            if elapsed>=.35 and abs(r['reported_pwm']-duty)>1: raise motor.Fault('applied PWM did not reach commanded step')
+            if elapsed>=self.pwm_verify_s and abs(r['reported_pwm']-duty)>1: raise motor.Fault('applied PWM did not reach commanded step')
             if max(rpm,r['reported_rpm'])>=self.target: return 'target_release' if self.point['mode']=='coast' else 'plateau_speed_ceiling_release'
             if self.point['mode']=='plateau':
                 plateau_rpm=self.plateau_speed.update(r['encoder_time_s'],r['unwrapped_count'])
@@ -125,10 +169,12 @@ class ResearchRun(ExperimentRun):
         m=super().execute(live)
         m.update(experiment_policy='research-matrix-1',research_plan_sha256=digest(self.plan),research_point=self.point,
                  research_envelope=self.plan['envelope'],research_plan=self.plan,max_drive_s=self.drive_cap,live_plateau=self.plateau_result,
-                 plateau_speed_policy=EncoderPlateauSpeed.POLICY if self.point['mode']=='plateau' else 'legacy-rolling',
+                 plateau_speed_policy=self.plateau_speed.POLICY if self.point['mode']=='plateau' else 'legacy-rolling',
                  thermistor_attachment=self.plan.get('thermistor_attachment','unspecified'),
                  reported_current_policy='research-profile-floor-1',
                  current_limit_reference=self.plan['envelope'].get('current_limit_reference'),
+                 pwm_verification_deadline_s=self.pwm_verify_s,
+                 release_ramp_min_pp_s=self.ramp_down_pp_s,
                  current_limit_is_calibrated_armature_or_bus_measurement=False)
         return m
 
@@ -144,6 +190,6 @@ def main():
     if not a.run: print('PLAN ONLY:',json.dumps(point)); return 0
     if not (a.bench_qualified and a.encoder_qualified): p.error('Bench and encoder qualification required')
     argv=['--run','--bench-qualified','--encoder-qualified','--orientation-deg',str(a.orientation_deg),'--duty-percent',str(point['duty_percent']),'--target-rpm',str(point['target_rpm']),'--output',str(a.output)]
-    return combined_main(ResearchRun,experiment=True,argv=argv,target_choices=(point['target_rpm'],),run_options=dict(plan=plan,point=point))
+    return combined_main(ResearchRun,experiment=True,argv=argv,target_choices=(point['target_rpm'],),run_options=dict(plan=plan,point=point),duty_choices=(point['duty_percent'],),defer_models=wide_profile(plan))
 
 if __name__=='__main__': raise SystemExit(main())

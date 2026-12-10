@@ -88,6 +88,9 @@ class Run:
     # Legacy commissioning behavior remains the default. Experiment runners
     # may classify the extra commissioning margins as observations.
     speed_limit_rpm = SPEED_LIMIT
+    max_duty_percent = MAX_DUTY
+    release_observe_s = RELEASE_OBSERVE_S
+    release_idle_deadline_s = RELEASE_IDLE_DEADLINE_S
     min_current_ca = DEFAULT_MIN_CURRENT_CA
     early_current_warning_only = False
     terminal_speed_warning_only = False
@@ -118,7 +121,7 @@ class Run:
         if end-t>.05: raise Fault('slow '+name)
         return tuple(r[1:]),(t+end)/2
     def write(self,d):
-        if not 0<=d<=raw_duty(MAX_DUTY): raise Fault('command out of bounds')
+        if not 0<=d<=raw_duty(self.max_duty_percent): raise Fault('command out of bounds')
         if d and (self.release_latched or self.fault_latched): raise Fault('nonzero command after release or fault')
         t=self.clock(); self.attempted=True
         # Record intent before sending; never send a further nonzero after an exception.
@@ -182,7 +185,7 @@ class Run:
                        current_cutoffs_A=[self.min_current_ca/100,MAX_CURRENT_CA/100],voltage_window_V=[21.7,24.4])
             raise Fault('electrical cutoff: '+'; '.join(violations))
         if pwm2!=0 or abs(ca2)>5: raise Fault('unexpected M2 activity')
-        if pwm<0 or pwm>raw_duty(MAX_DUTY)+1: raise Fault('unexpected applied PWM')
+        if pwm<0 or pwm>raw_duty(self.max_duty_percent)+1: raise Fault('unexpected applied PWM')
         if max(abs(srpm),abs(irpm or 0),abs(roll or 0))>=self.speed_limit_rpm:
             self.j.log('speed_cutoff',frame=row,limit_rpm=self.speed_limit_rpm)
             raise Fault(f'speed cutoff: instantaneous={irpm or 0:.2f}, rolling={roll or 0:.2f}, controller={srpm:.2f} RPM; limit={self.speed_limit_rpm:.2f} RPM')
@@ -287,7 +290,7 @@ class Run:
         idle_since=None; stopped_since=None; seen_idle=False
         self.idle_qualified=False
         started=self.release_time if self.release_time is not None else self.clock()
-        while self.clock()-started<RELEASE_OBSERVE_S:
+        while self.clock()-started<self.release_observe_s:
             phase=('FAULT_OBSERVE' if fault_only else
                    'POST_STANDSTILL' if self.stop_confirmed_time is not None else
                    'TERMINAL_SETTLING' if self.settling_started else
@@ -303,7 +306,7 @@ class Run:
             else:
                 if seen_idle or self.settling_started: raise Fault('electrical activity resumed after observed idle')
                 idle_since=None; self.idle_qualified=False
-                if now-started>=RELEASE_IDLE_DEADLINE_S: raise Fault('electrical release deadline exceeded')
+                if now-started>=self.release_idle_deadline_s: raise Fault('electrical release deadline exceeded')
             if self.stationary(r) and self.idle_qualified:
                 if stopped_since is None:
                     stopped_since=now; self.settling_started=True
@@ -377,11 +380,11 @@ class Run:
         duration=contiguous[-1]['time_s']-contiguous[0]['time_s'] if len(contiguous)>1 else 0
         span=max((r['rolling_rpm'] for r in contiguous),default=0)-min((r['rolling_rpm'] for r in contiguous),default=0)
         duty_summary=[]
-        for duty in (3,4,5):
+        for duty in sorted({3,4,5,getattr(self,"duty_percent",5)}):
             raw=raw_duty(duty); rows=[r for r in self.rows if r['phase']=='DRIVE' and r['command_raw']==raw]; full=[r for r in rows if abs(r['reported_pwm']-raw)<=1]
             if rows:
                 duty_summary.append({'requested_duty_percent':duty,'drive_frames':len(rows),'full_pwm_frames':len(full),'net_encoder_counts':sum(r['delta_count'] for r in rows),'peak_reported_rpm':max(r['reported_rpm'] for r in rows),'full_pwm_current_mean_A':statistics.mean(r['current_A'] for r in full) if full else None,'full_pwm_current_min_A':min((r['current_A'] for r in full),default=None),'full_pwm_current_max_A':max((r['current_A'] for r in full),default=None)})
-        return {'revision':REVISION,'fault_latched':self.fault_latched,'early_current_event':self.early_current_event,'early_current_observations':self.early_current_observations,'fault_observation_frames':self.observation_frames,'fault_observation_error':self.observation_error,'reported_standstill_confirmed_time_s':self.stop_confirmed_time,'post_standstill_complete_time_s':self.post_stop_complete_time,'release_observation_cap_s':RELEASE_OBSERVE_S,'standstill_dwell_s':STANDSTILL_S,'post_standstill_dwell_s':POST_STANDSTILL_S,'terminal_speed_limit_rpm':TERMINAL_SPEED_RPM,'electrical_release_deadline_s':RELEASE_IDLE_DEADLINE_S,'terminal_reversal':self.terminal_reversal,'terminal_travel_counts':self.terminal_travel,'duty_summary':duty_summary,'release_start':self.release_start,'outcome':outcome,'reason':reason,'mode':'live' if live else 'stationary','final_idle_verified':self.final_idle,'fault_zero_ack':stop_ack,'breakaway_screen':self.breakaway,'plateau_screen':self.plateau,'frames':len(self.rows),'missed_slots':self.missed,'peak_abs_reported_rpm':max((abs(r['reported_rpm']) for r in self.rows),default=0),'peak_abs_rolling_rpm':max((abs(r['rolling_rpm'] or 0) for r in self.rows),default=0),'current_min_A':min((r['current_A'] for r in self.rows),default=None),'current_max_A':max((r['current_A'] for r in self.rows),default=None),'voltage_min_V':min((r['voltage_V'] for r in self.rows),default=None),'voltage_max_V':max((r['voltage_V'] for r in self.rows),default=None),'coast_screen':{'moving_samples':len(contiguous),'duration_s':duration,'speed_span_rpm':span,'baseline_length_screen':len(contiguous)>=30 and duration>=.5 and span>=10,'stribeck_length_screen':len(contiguous)>=60 and duration>=1 and span>=20,'passive_coast_verified':False,'screen_only':True},'nominal_cpr':CPR,'target_release_rpm':self.target,'max_drive_s':MAX_DRIVE,'max_duty_percent':MAX_DUTY,'speed_trip_rpm':self.speed_limit_rpm,'current_cutoffs_A':[self.min_current_ca/100,MAX_CURRENT_CA/100],'early_current_trip_A':[-.8,1.6],'voltage_window_V':[21.7,24.4],'current_calibrated':False,'hold_mode':self.hold}
+        return {'revision':REVISION,'fault_latched':self.fault_latched,'early_current_event':self.early_current_event,'early_current_observations':self.early_current_observations,'fault_observation_frames':self.observation_frames,'fault_observation_error':self.observation_error,'reported_standstill_confirmed_time_s':self.stop_confirmed_time,'post_standstill_complete_time_s':self.post_stop_complete_time,'release_observation_cap_s':self.release_observe_s,'standstill_dwell_s':STANDSTILL_S,'post_standstill_dwell_s':POST_STANDSTILL_S,'terminal_speed_limit_rpm':TERMINAL_SPEED_RPM,'electrical_release_deadline_s':self.release_idle_deadline_s,'terminal_reversal':self.terminal_reversal,'terminal_travel_counts':self.terminal_travel,'duty_summary':duty_summary,'release_start':self.release_start,'outcome':outcome,'reason':reason,'mode':'live' if live else 'stationary','final_idle_verified':self.final_idle,'fault_zero_ack':stop_ack,'breakaway_screen':self.breakaway,'plateau_screen':self.plateau,'frames':len(self.rows),'missed_slots':self.missed,'peak_abs_reported_rpm':max((abs(r['reported_rpm']) for r in self.rows),default=0),'peak_abs_rolling_rpm':max((abs(r['rolling_rpm'] or 0) for r in self.rows),default=0),'current_min_A':min((r['current_A'] for r in self.rows),default=None),'current_max_A':max((r['current_A'] for r in self.rows),default=None),'voltage_min_V':min((r['voltage_V'] for r in self.rows),default=None),'voltage_max_V':max((r['voltage_V'] for r in self.rows),default=None),'coast_screen':{'moving_samples':len(contiguous),'duration_s':duration,'speed_span_rpm':span,'baseline_length_screen':len(contiguous)>=30 and duration>=.5 and span>=10,'stribeck_length_screen':len(contiguous)>=60 and duration>=1 and span>=20,'passive_coast_verified':False,'screen_only':True},'nominal_cpr':CPR,'target_release_rpm':self.target,'max_drive_s':MAX_DRIVE,'max_duty_percent':self.max_duty_percent,'speed_trip_rpm':self.speed_limit_rpm,'current_cutoffs_A':[self.min_current_ca/100,MAX_CURRENT_CA/100],'early_current_trip_A':[-.8,1.6],'voltage_window_V':[21.7,24.4],'current_calibrated':False,'hold_mode':self.hold}
 
 
 # Reuse the original deterministic test fixtures (not hardware models).

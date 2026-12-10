@@ -25,7 +25,7 @@ from src.thermistor import Thermistor
 from src.teensy_interface import TeensyInterface
 from src.roboclaw_interface import MotorFrame
 from src.motor_telemetry import MotorTelemetry
-from src.steady_state import SteadyStateDetector, PlateauObservation, EncoderPlateauSpeed
+from src.steady_state import SteadyStateDetector, PlateauObservation, EncoderPlateauSpeed, WideEncoderPlateauSpeed
 from src.coastdown import ReleaseSample, assess_release
 from src.trajectory import EncoderObservation, reconstruct
 from src.model_report import compare_models, write_tables, write_svg
@@ -201,7 +201,7 @@ def export_combined(records, motor_rows, path):
             w=csv.DictWriter(f,fieldnames=keys); w.writeheader(); w.writerows(rows)
 
 
-def analyze_rows(rows, manifest, cfg, output):
+def analyze_rows(rows, manifest, cfg, output, *, fit_models=True):
     """Offline only. Audit entire release; explicitly separate faulted prefix fits.
 
     Never promote a rejected release to an accepted physical friction result.
@@ -234,9 +234,11 @@ def analyze_rows(rows, manifest, cfg, output):
     def number(r,k): return float(r[k])
     def integer(r,k): return int(r[k])
     policy=manifest.get('plateau_speed_policy','legacy-rolling')
-    if policy not in ('legacy-rolling',EncoderPlateauSpeed.POLICY):
+    estimators={EncoderPlateauSpeed.POLICY:EncoderPlateauSpeed,
+                WideEncoderPlateauSpeed.POLICY:WideEncoderPlateauSpeed}
+    if policy != 'legacy-rolling' and policy not in estimators:
         raise ValueError('Unknown captured plateau speed policy')
-    plateau_speed=EncoderPlateauSpeed(manifest['nominal_cpr']) if policy==EncoderPlateauSpeed.POLICY else None
+    plateau_speed=estimators[policy](manifest['nominal_cpr']) if policy in estimators else None
     report['plateau_speed_policy']=policy
     for r in rows:
         if r['phase']!='DRIVE': continue
@@ -297,7 +299,10 @@ def analyze_rows(rows, manifest, cfg, output):
             'without invalidating the earlier exploratory forward prefix or completed stopping record.')
     report['prefix_samples']=len(prefix)
     report['prefix_duration_s']=prefix[-1].time_s-prefix[0].time_s if len(prefix)>1 else 0
-    if prefix:
+    report['model_fit_deferred']=not fit_models
+    if prefix and not fit_models:
+        report['reason']='Model fitting deferred; prefix and plateau screening complete'
+    elif prefix:
         points=reconstruct(prefix,int(manifest.get('nominal_cpr',v3.CPR)),maxgap)
         model=compare_models(points,cfg['analysis'],cfg['calibration'])
         report['model']=model
@@ -308,7 +313,7 @@ def analyze_rows(rows, manifest, cfg, output):
     return report
 
 
-def offline_analysis(directory, cfg):
+def offline_analysis(directory, cfg, *, fit_models=True):
     """Separate derived folder; never alter the original manifest or frames."""
     path=directory/('combined.csv' if (directory/'combined.csv').exists() else 'frames.csv')
     manifest=json.loads((directory/'manifest.json').read_text())
@@ -318,7 +323,7 @@ def offline_analysis(directory, cfg):
     if saved is not None:
         for name in ('hardware','calibration','control','analysis'): validate_config(name,saved[name])
         cfg=saved
-    report=analyze_rows(rows,manifest,cfg,output)
+    report=analyze_rows(rows,manifest,cfg,output,fit_models=fit_models)
     report['configuration_provenance']='captured config snapshot' if saved is not None else 'current YAML, not recorded at capture'
     report['source_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
     report['source_file']=path.name
@@ -328,13 +333,13 @@ def offline_analysis(directory, cfg):
     return report
 
 
-def main(run_class=CombinedRun, experiment=False, *, argv=None, target_choices=None, run_options=None):
+def main(run_class=CombinedRun, experiment=False, *, argv=None, target_choices=None, run_options=None, duty_choices=None, defer_models=False):
     p=argparse.ArgumentParser(description=run_class.__doc__ if experiment else __doc__)
     mode=p.add_mutually_exclusive_group(); mode.add_argument('--preflight',action='store_true'); mode.add_argument('--run',action='store_true'); mode.add_argument('--analyze',type=Path)
     p.add_argument('--bench-qualified',action='store_true',help='Operator confirms independent protection and the original electrical envelope at selected duty/speed'); p.add_argument('--encoder-qualified',action='store_true',help='Physically verified M1 feedback remains connected and operative')
     p.add_argument('--orientation-deg',type=int,choices=(0,30,60,90)); p.add_argument('--target-rpm',type=int,choices=target_choices or ((60,80,100,110,120) if experiment else (60,80,100)),default=100)
     if experiment:
-        p.add_argument('--duty-percent',type=int,choices=(3,4,5),default=3,help='Fixed duty for one trial; use only a team-qualified operating point')
+        p.add_argument('--duty-percent',type=int,choices=duty_choices or (3,4,5),default=3,help='Fixed duty for one trial; use only a team-qualified operating point')
     p.add_argument('--output',type=Path,default=Path('results'))
     args=p.parse_args(argv); cfg=configs(); check_envelope(cfg)
     if args.analyze: offline_analysis(args.analyze,cfg); return 0
@@ -386,7 +391,7 @@ def main(run_class=CombinedRun, experiment=False, *, argv=None, target_choices=N
     # Motor and Teensy handles are closed; analysis cannot delay a stop.
     analysis_failed=False
     if experiment and args.run and run is not None:
-        try: offline_analysis(root,cfg)
+        try: offline_analysis(root,cfg,fit_models=not defer_models)
         except Exception as exc:
             analysis_failed=True
             print(f'Offline analysis failed (raw capture preserved): {exc}',file=sys.stderr)

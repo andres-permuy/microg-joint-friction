@@ -10,13 +10,14 @@ from experiment_scripts.combined_commissioning_v2 import CombinedRun, main
 
 class ExperimentRun(CombinedRun):
     """Single fixed-duty trial, release, full stopping record, offline analysis."""
+    allowed_duty_percent = (3, 4, 5)
     early_current_warning_only = True
     terminal_speed_warning_only = True
     idle_speed_direction_diagnostic = True
 
     def __init__(self, *args, duty_percent=3, **kwargs):
-        if type(duty_percent) is not int or duty_percent not in (3, 4, 5):
-            raise ValueError('Fixed duty must be 3, 4 or 5 percent')
+        if type(duty_percent) is not int or duty_percent not in self.allowed_duty_percent:
+            raise ValueError('Fixed duty outside runner scope')
         super().__init__(*args, **kwargs)
         self.duty_percent = duty_percent
 

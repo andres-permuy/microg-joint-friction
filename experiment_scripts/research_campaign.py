@@ -86,12 +86,12 @@ def summarize_trial(directory,plan=None,angle=None,point=None):
         release_rolling_rpm=(m.get('release_start') or {}).get('rolling_rpm'),peak_rpm=m.get('peak_abs_rolling_rpm'),min_current_a=m.get('current_min_A'),missed_slots=m.get('missed_slots'),
         max_combined_ms=m.get('max_combined_ms'),max_host_midpoint_skew_ms=m.get('max_host_midpoint_skew_ms'),
         coast_samples=report.get('prefix_samples'),coast_duration_s=report.get('prefix_duration_s'),
-        baseline_present=bool(b),stribeck_present=bool(s),stribeck_preferred=model.get('preference')=='stribeck_screening_preferred',stribeck_flags='; '.join(s.get('interpretation_flags',[])),stribeck_error=model.get('stribeck_error'),
+        model_fit_deferred=bool(report.get('model_fit_deferred')),baseline_present=bool(b),stribeck_present=bool(s),stribeck_preferred=model.get('preference')=='stribeck_screening_preferred',stribeck_flags='; '.join(s.get('interpretation_flags',[])),stribeck_error=model.get('stribeck_error'),
         speed_min_rpm=lo,speed_max_rpm=hi,coulomb_mNm=None if b.get('equivalent_coulomb_nm') is None else b['equivalent_coulomb_nm']*1000,
         viscous_mNm_s_rad=None if b.get('equivalent_viscous_nm_s_rad') is None else b['equivalent_viscous_nm_s_rad']*1000,
         baseline_boundary_hit=b.get('boundary_hit'),baseline_c_rad_s2=b.get('coulomb_rad_s2'),baseline_beta_per_s=b.get('viscous_per_s'),baseline_rmse_rad=b.get('position_rmse_rad'),
         stribeck_transition_rad_s=s.get('transition_rad_s'),stribeck_c_rad_s2=s.get('coulomb_rad_s2'),stribeck_excess_rad_s2=s.get('excess_rad_s2'),stribeck_beta_per_s=s.get('viscous_per_s'),inertia_kg_m2=b.get('total_inertia_kg_m2'),plateau_complete=bool(plateau),live_plateau_complete=liveplateau.get('state')=='complete',
-        plateau_mean_rpm=plateau.get('mean_rpm'),plateau_sd_rpm=plateau.get('sd_rpm'),plateau_slope_rpm_s=plateau.get('slope_rpm_s'),plateau_current_mean_a=mean(current) if current else None,
+        plateau_speed_policy=m.get('plateau_speed_policy','legacy-rolling'),plateau_mean_rpm=plateau.get('mean_rpm'),plateau_sd_rpm=plateau.get('sd_rpm'),plateau_slope_rpm_s=plateau.get('slope_rpm_s'),plateau_current_mean_a=mean(current) if current else None,
         accepted_scientific_trial=report.get('accepted_scientific_trial',False),passive_coast_verified=report.get('passive_coast_verified',False))
     return row
 
@@ -125,7 +125,7 @@ def summaries(rows):
         for angle in sorted({r['orientation_deg'] for r in allrows}):
             rr=[r for r in allrows if r['orientation_deg']==angle]; ee=[r for r in eligible if r['orientation_deg']==angle]
             vals=[v for r in ee if (v:=torque(r,50)) is not None]
-            groups.append(dict(point_id=point,orientation_deg=angle,completed=len(rr),orientation_verified=sum(r['orientation_verified_both'] for r in rr),baseline_count=len(ee),baseline_boundary_count=sum(bool(r.get('baseline_boundary_hit')) for r in ee),nonlinear_count=sum(r['stribeck_present'] for r in rr),preferred_count=sum(r['stribeck_preferred'] for r in rr),plateau_count=sum(r['plateau_complete'] for r in rr),mean_coast_s=mean(r['coast_duration_s'] for r in rr if r['coast_duration_s'] is not None) if any(r['coast_duration_s'] is not None for r in rr) else None,common_min_rpm=lo,common_max_rpm=hi,torque50_n=len(vals),torque50_mean_mNm=mean(vals) if vals else None,torque50_sd_mNm=stdev(vals) if len(vals)>1 else None))
+            groups.append(dict(point_id=point,orientation_deg=angle,completed=len(rr),models_deferred=sum(bool(r.get('model_fit_deferred')) for r in rr),orientation_verified=sum(r['orientation_verified_both'] for r in rr),baseline_count=len(ee),baseline_boundary_count=sum(bool(r.get('baseline_boundary_hit')) for r in ee),nonlinear_count=sum(r['stribeck_present'] for r in rr),preferred_count=sum(r['stribeck_preferred'] for r in rr),plateau_count=sum(r['plateau_complete'] for r in rr),mean_coast_s=mean(r['coast_duration_s'] for r in rr if r['coast_duration_s'] is not None) if any(r['coast_duration_s'] is not None for r in rr) else None,common_min_rpm=lo,common_max_rpm=hi,torque50_n=len(vals),torque50_mean_mNm=mean(vals) if vals else None,torque50_sd_mNm=stdev(vals) if len(vals)>1 else None))
             if ee and lo is not None and hi>lo:
                 for i in range(101):
                     speed=lo+(hi-lo)*i/100; v=[torque(r,speed) for r in ee]; v=[x for x in v if x is not None]
@@ -184,10 +184,13 @@ def plot_curves(root,curves,model='baseline'):
         (root/f'curve_{model}_{point}.svg').write_text('\n'.join(s))
 
 def save(root,plan,rows,attempts,status,reason=None):
-    groups,curves,thermal=summaries(rows)
-    table(root,'trials.csv',rows);table(root,'orientation_summary.csv',groups);table(root,'common_domain_curves.csv',curves);table(root,'thermal_associations.csv',thermal);plot_curves(root,curves)
-    nonlinear=nonlinear_curves(rows);table(root,'preferred_nonlinear_curves.csv',nonlinear);plot_curves(root,nonlinear,'stribeck')
     temp=root/'campaign.json.tmp';temp.write_text(json.dumps(dict(schema='research-matrix-1',plan=plan,plan_sha256=digest(plan),status=status,reason=reason,trials=rows,attempts=attempts,interpretation='Exploratory net retarding torque, surface temperature associations, no passivity/calibration certificate.'),indent=2,allow_nan=False)+'\n');temp.replace(root/'campaign.json')
+    # Keep checkpoints lightweight; generate aggregate artifacts at a group
+    # boundary or session end. Individual raw records/reports are unchanged.
+    if status!='running':
+        groups,curves,thermal=summaries(rows)
+        table(root,'trials.csv',rows);table(root,'orientation_summary.csv',groups);table(root,'common_domain_curves.csv',curves);table(root,'thermal_associations.csv',thermal);plot_curves(root,curves)
+        nonlinear=nonlinear_curves(rows);table(root,'preferred_nonlinear_curves.csv',nonlinear);plot_curves(root,nonlinear,'stribeck')
 
 def schedule(plan,rows,pilot=False):
     rng=random.Random(plan['seed']); out=[]
@@ -236,7 +239,7 @@ def run_campaign(root,plan,rows,attempts,launcher=launch,ask=input,sleep=time.sl
     jobs=selected_schedule(plan,rows,pilot,defer_points)
     last_angle=None; save(root,plan,rows,attempts,'running')
     try:
-        for a,p,i in jobs:
+        for job_index,(a,p,i) in enumerate(jobs):
             if a!=last_angle or pilot:
                 print(f'Fixture {a}°; next point {p["id"]}: secure fixture, confirm standstill, encoder, independent stop and qualified envelope; remain at bench.',flush=True)
                 while True:
@@ -248,10 +251,14 @@ def run_campaign(root,plan,rows,attempts,launcher=launch,ask=input,sleep=time.sl
             attempt=dict(orientation_deg=a,point_id=p['id'],index=i,status='started',directory=str(root/f'angle_{a:02d}_{p["id"]}_{i:02d}'));attempts.append(attempt);save(root,plan,rows,attempts,'running')
             print(f'{a}° {p["id"]} trial {i}/{p["trials"]}',flush=True)
             row=launcher(root,plan,a,p,i);add(rows,row);attempt['status']='complete';attempt['source_sha256']=row['source_sha256'];save(root,plan,rows,attempts,'running')
-            print(f'Complete: coast {row["coast_duration_s"]} s; baseline {row["baseline_present"]}; Stribeck preferred {row["stribeck_preferred"]}; plateau {row["plateau_complete"]}; surface {row["coast_temp_c"]} C',flush=True)
+            model_status=('models deferred' if row.get('model_fit_deferred') else f'baseline {row["baseline_present"]}; Stribeck preferred {row["stribeck_preferred"]}')
+            print(f'Complete: coast {row["coast_duration_s"]} s; {model_status}; plateau {row["plateau_complete"]}; surface {row["coast_temp_c"]} C',flush=True)
             if not row['orientation_verified_both']: raise RuntimeError('Post-stop orientation not verified; completed recording retained, review fixture before continuing')
             # Fixture movement only after child has exited and stop was verified.
-            sleep(plan['pause_s'])
+            if job_index+1<len(jobs) and jobs[job_index+1][0]==a:
+                sleep(plan['pause_s'])
+            elif job_index+1<len(jobs):
+                save(root,plan,rows,attempts,'orientation_complete')
         remaining=schedule(plan,rows)
         if pilot: save(root,plan,rows,attempts,'pilot_complete')
         elif remaining: save(root,plan,rows,attempts,'partial_deferred',f'{len(remaining)} outstanding trials; deferred point(s): '+', '.join(sorted(set(defer_points))))
